@@ -1,31 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guitar Song Analyst Reports</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161b22'/%3E%3Cpath d='M9 22 Q19 22 19 10' fill='none' stroke='%23f0b429' stroke-width='3' stroke-linecap='round'/%3E%3Cpolygon points='14,13 19,6 24,13' fill='%23f0b429'/%3E%3C/svg%3E">
+<title>結他歌曲分析報告</title>
 <style>
-  body { margin: 0; padding: 24px 16px; background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; padding: 24px 16px; background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width: 680px; margin: 0 auto; }
   h1 { font-size: 1.4rem; margin: 0 0 6px; }
-  p { color: #9da7b3; margin: 0 0 20px; font-size: 0.95rem; }
+  p { color: #9da7b3; margin: 0 0 20px; font-size: 0.95rem; line-height: 1.5; }
   a.card { display: block; background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 16px; margin-bottom: 12px; color: #e6edf3; text-decoration: none; }
   a.card:hover { border-color: #58a6ff; background: #1c222b; }
   .title { font-weight: 700; font-size: 1.05rem; color: #58a6ff; margin-bottom: 4px; }
-  .meta { font-size: 0.85rem; color: #9da7b3; }
+  .meta { font-size: 0.85rem; color: #9da7b3; line-height: 1.45; }
+  .badge { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; color: #ffd98a; background: rgba(240, 180, 41, 0.16); border: 1px solid #f0b429; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Guitar Song Analyst Reports</h1>
-  <p>Interactive offline-ready analysis reports optimized for iPhone Safari and desktop.</p>
+  <h1>結他歌曲分析報告</h1>
+  <p>專為 iPhone Safari 與桌面版優化的離線互動分析工作台：指板 Fretboard 與 Mini-TAB 固定顯示，支援左右滑動切換小節並同步對齊分析內容，完整標示 Bend 推弦記號。</p>
   <a class="card" href="./under-a-glass-moon-solo.html">
     <div class="title">Dream Theater — Under A Glass Moon (Lead Guitar Solo)</div>
-    <div class="meta">John Petrucci &bull; Score mm. 161–192 (Bars 1–32) &bull; 4/4 &bull; 143 BPM &bull; B major / E Lydian</div>
+    <div class="meta">John Petrucci &bull; 原譜 mm. 161–192 (Bars 1–32) &bull; 4/4 &bull; 143 BPM &bull; B major / E Lydian</div>
+    <span class="badge">&#10548; 含 34 個 Bend 推弦標記</span>
   </a>
   <a class="card" href="./mock-report.html">
-    <div class="title">Obsidian Pulse 7/8 (Demo Workbench v3)</div>
-    <div class="meta">16 bars &bull; 7/8 (2+2+3 / 3+2+2) &bull; 138 BPM &bull; E minor</div>
+    <div class="title">Obsidian Pulse 7/8 (合成測試範本 v3)</div>
+    <div class="meta">16 小節 &bull; 7/8 (2+2+3 / 3+2+2) &bull; 138 BPM &bull; E minor</div>
+    <span class="badge">&#10548; 含 2 個 Bend 推弦標記</span>
   </a>
 </div>
 </body>
