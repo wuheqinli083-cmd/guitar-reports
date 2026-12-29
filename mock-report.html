@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obsidian Pulse (7/8 Study) — Workbench Synthetic Fixture | Guitar Song Analyst Workbench</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-card: #1c222b;
+    --bg-soft: #212834;
+    --border: #30363d;
+    --border-bright: #485363;
+    --text: #e6edf3;
+    --text-muted: #9da7b3;
+    --accent: #58a6ff;
+    --accent-bg: rgba(88, 166, 255, 0.16);
+    --amber: #f0b429;
+    --amber-bg: rgba(240, 180, 41, 0.15);
+    --emerald: #3fb950;
+    --emerald-bg: rgba(63, 185, 80, 0.15);
+    --coral: #ff7b72;
+    --coral-bg: rgba(255, 123, 114, 0.16);
+    --violet: #d2a8ff;
+    --violet-bg: rgba(210, 168, 255, 0.16);
+    --cyan: #56d4dd;
+    --radius: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(145deg, #161b22 0%, #111824 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    word-wrap: break-word;
+  }
+
+  .hero-sub {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .pill.accent { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+  .pill.amber { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+  .pill.emerald { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-bg); }
+
+  .epistemic-banner {
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-left: 3px solid var(--amber);
+    border-radius: 6px;
+    background: rgba(240, 180, 41, 0.1);
+    font-size: 0.8rem;
+    color: #f6d57a;
+  }
+
+  .epistemic-banner summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 2px;
+  }
+
+  .epistemic-banner summary::-webkit-details-marker { display: none; }
+  .epistemic-banner summary::after {
+    content: "Details \25be";
+    font-size: 0.74rem;
+    color: var(--amber);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .epistemic-banner[open] summary::after { content: "Hide \25b4"; }
+
+  .epistemic-detail {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(240, 180, 41, 0.25);
+    color: var(--text-muted);
+    font-size: 0.79rem;
+    line-height: 1.45;
+  }
+
+  /* Main layout: vertical stack at 390px, dual-pane at >= 960px */
+  .workbench-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  @media (min-width: 960px) {
+    .app-shell {
+      padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    }
+    .hero-top { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(430px, 47%) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .visual-pane {
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-bright) transparent;
+    }
+    .visual-pane .panel-card {
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+  }
+
+  .panel-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+
+  .panel-card:last-child { margin-bottom: 0; }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Controls — mandatory >= 44x44 touch targets */
+  button, select {
+    font-family: inherit;
+    color: var(--text);
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  button:hover, select:hover {
+    background: var(--bg-soft);
+    border-color: var(--accent);
+  }
+
+  button:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button.active, .toggle-btn.active {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #9ecbff;
+    font-weight: 600;
+  }
+
+  .selector-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .selector-row select {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 100%;
+    padding-right: 10px;
+  }
+
+  .stepper-group {
+    display: flex;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .toggle-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    flex: 0 0 auto;
+  }
+
+  .range-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .range-stat {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-family: var(--font-mono);
+    color: var(--text);
+  }
+
+  /* SVG Containers */
+  .svg-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: #0a0e14;
+    border: 1px solid var(--border);
+  }
+
+  .svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .svg-wrap.full-neck svg {
+    width: 980px;
+    min-width: 980px;
+  }
+
+  .note-inspector {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .tab-btn {
+    flex: 1 1 calc(50% - 6px);
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 640px) {
+    .tab-btn { flex: 1 1 auto; }
+  }
+
+  @media (min-width: 960px) {
+    .tab-bar { flex-wrap: nowrap; }
+    .tab-btn {
+      flex: 1 1 auto;
+      white-space: nowrap;
+      font-size: 0.79rem;
+      padding: 8px 8px;
+    }
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #9ecbff;
+  }
+
+  .tab-panel { display: none; min-width: 0; }
+  .tab-panel.active { display: block; }
+
+  /* Content cards */
+  .item-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .item-card.synced-highlight {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    background: #1a2433;
+  }
+
+  .item-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .item-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .item-card p {
+    margin: 6px 0;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .muted { color: var(--text-muted); }
+
+  .kv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin: 8px 0;
+    font-size: 0.86rem;
+  }
+
+  @media (min-width: 560px) {
+    .kv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .kv-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .kv-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-soft);
+    color: var(--text-muted);
+  }
+
+  .badge.hypothesis { border-color: var(--violet); color: var(--violet); background: var(--violet-bg); }
+  .badge.fact { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-bg); }
+  .badge.counterfactual { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+  .badge.diff-foundation { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-bg); }
+  .badge.diff-intermediate { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+  .badge.diff-advanced { border-color: var(--coral); color: var(--coral); background: var(--coral-bg); }
+
+  /* Clickable [Bars X–Y] jump chips */
+  .bar-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 4px 10px;
+    margin: 2px 2px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent-bg);
+    color: #9ecbff;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .bar-chip.active {
+    background: var(--accent);
+    color: #0d1117;
+  }
+
+  /* Compact mid-sentence bar reference links */
+  .inline-bar-link {
+    display: inline;
+    min-height: 0;
+    min-width: 0;
+    padding: 1px 6px;
+    margin: 0 1px;
+    border-radius: 5px;
+    border: 1px solid rgba(88, 166, 255, 0.55);
+    background: rgba(88, 166, 255, 0.12);
+    color: #9ecbff;
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .inline-bar-link:hover {
+    background: rgba(88, 166, 255, 0.25);
+    border-color: var(--accent);
+  }
+
+  .inline-bar-link:focus-visible {
+    background: rgba(88, 166, 255, 0.25);
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .inline-bar-link.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d1117;
+  }
+
+  /* Clickable chord anchor pills inside range stats */
+  .chord-anchors {
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .chord-anchors-label {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+
+  .chord-anchor-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-card);
+    color: var(--text);
+  }
+
+  .chord-anchor-btn.active {
+    border-color: var(--coral);
+    background: var(--coral-bg);
+    color: #ffb3ad;
+  }
+
+  /* Collapsible audit evidence drawers */
+  .ev-drawer {
+    margin-top: 8px;
+    border-top: 1px dashed var(--border);
+    padding-top: 6px;
+  }
+
+  .ev-drawer summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 0;
+  }
+
+  .ev-drawer summary::-webkit-details-marker { display: none; }
+  .ev-drawer summary::before { content: "\25b8"; font-size: 0.7rem; color: var(--accent); }
+  .ev-drawer[open] summary::before { content: "\25be"; }
+
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .ev-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 6px;
+  }
+
+  .list-tight {
+    margin: 6px 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+  }
+
+  .list-tight li { margin-bottom: 4px; }
+
+  .sub-heading {
+    margin: 14px 0 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .sub-heading:first-child { margin-top: 2px; }
+
+  .panel-title-main {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .one-liner {
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.14), rgba(210, 168, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .svg-node { cursor: pointer; }
+  .svg-bar-hit { cursor: pointer; }
+  .svg-tab-ev { cursor: pointer; }
+  .svg-tab-ev .ev-bg { fill: transparent; transition: fill 0.12s ease; }
+  .svg-tab-ev:hover .ev-bg { fill: rgba(88, 166, 255, 0.1); }
+  .svg-tab-ev.selected .ev-bg { fill: rgba(88, 166, 255, 0.22); }
+  .svg-tab-ev.playing .ev-bg { fill: rgba(240, 180, 41, 0.26); }
+
+  /* Offline Web Audio mini-player bar */
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .rate-group {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .audio-status {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    margin-left: auto;
+  }
+
+  .fallback-box {
+    padding: 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  .groove-callout {
+    border-left: 3px solid var(--cyan);
+    background: rgba(86, 212, 221, 0.08);
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+  }
+
+  .ref-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .ref-head-row .toggle-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .ref-head-row .toggle-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .app-footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  /* Mobile Sync Toast (only visible < 960px) */
+  .mobile-sync-toast {
+    display: none;
+    position: fixed;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 50;
+    background: #141c28;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 8px 10px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .toast-msg {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.3;
+    color: var(--text);
+    min-width: 0;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .toast-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .toast-actions button {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: #9ecbff;
+  }
+
+  @media (max-width: 959px) {
+    .range-stats { min-height: 204px; align-content: flex-start; }
+    .ref-head-row .toggle-row { min-height: 96px; align-content: flex-start; }
+    .mobile-sync-toast.visible { display: flex; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title" id="song-title">Loading Report...</h1>
+        <p class="hero-sub" id="song-subtitle"></p>
+      </div>
+      <div class="meta-pills" id="meta-pills"></div>
+    </div>
+    <details class="epistemic-banner" id="epistemic-banner">
+      <summary>Facts from score &middot; Composer intent labeled as hypotheses</summary>
+      <div class="epistemic-detail" id="epistemic-detail"></div>
+    </details>
+  </header>
+
+  <main class="workbench-grid">
+    <!-- VISUAL PANE -->
+    <section class="visual-pane" id="visual-pane" aria-label="Interactive Guitar Visualizer">
+      <div class="panel-card">
+        <div class="section-head">
+          <h2 class="section-label">Active Range &amp; Phrase Selector</h2>
+          <span class="pill accent" id="active-range-pill">Bars 1–4</span>
+        </div>
+        <div class="selector-row">
+          <select id="phrase-select" aria-label="Select phrase or bar range"></select>
+          <div class="stepper-group">
+            <button type="button" id="btn-prev-bar" aria-label="Previous bar">&larr; Bar</button>
+            <button type="button" id="btn-next-bar" aria-label="Next bar">Bar &rarr;</button>
+          </div>
+        </div>
+        <div class="range-stats" id="range-stats"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <h2 class="section-label">Inline SVG Fretboard</h2>
+          <span class="pill amber" id="ref-mode-pill">Ref: Key</span>
+        </div>
+        <div class="ref-head-row">
+          <div class="toggle-row" style="margin-bottom:0">
+            <button type="button" class="toggle-btn active" data-overlay="intervals">Intervals</button>
+            <button type="button" class="toggle-btn" data-overlay="notes">Notes</button>
+            <button type="button" class="toggle-btn" data-overlay="frets">Frets</button>
+            <button type="button" class="toggle-btn" id="btn-ref-mode" aria-pressed="false" title="Toggle Key vs. Chord interval reference">Ref: Key</button>
+            <button type="button" class="toggle-btn" id="btn-neck-zoom" data-zoom="auto">Full Neck</button>
+          </div>
+        </div>
+        <div class="svg-wrap" id="fretboard-wrap"></div>
+        <div class="note-inspector" id="note-inspector">Tap any fretboard dot or Mini-TAB column to inspect string, fret, pitch, interval, and articulation.</div>
+        <div class="legend-row">
+          <span class="legend-dot"><span class="legend-swatch" style="background:#f0b429"></span>R / 1</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#58a6ff"></span>b3 / 3</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#3fb950"></span>4 / 5</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#ff7b72"></span>#11 / b5 / b2</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#d2a8ff"></span>7 / 9 / 13</span>
+          <span class="legend-dot"><span class="legend-swatch" style="border:2px solid #56d4dd;background:transparent"></span>Open Pedal</span>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <h2 class="section-label">Odd-Meter Subdivision &amp; Focus-Bar Mini-TAB</h2>
+          <span class="pill amber" id="subdiv-pill">—</span>
+        </div>
+        <div class="svg-wrap" id="subdivision-wrap"></div>
+        <div class="audio-bar">
+          <button type="button" class="toggle-btn" id="btn-play-bar" aria-label="Play focus bar preview">&#9654; Play Bar</button>
+          <div class="rate-group" role="group" aria-label="Playback speed">
+            <button type="button" class="toggle-btn" data-rate="0.5">0.5&times;</button>
+            <button type="button" class="toggle-btn" data-rate="0.75">0.75&times;</button>
+            <button type="button" class="toggle-btn active" data-rate="1">1.0&times;</button>
+          </div>
+          <span class="muted audio-status" id="audio-status"></span>
+        </div>
+        <div class="svg-wrap" id="minitab-wrap" style="margin-top:8px"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <h2 class="section-label">Tension &amp; Note Density Curve</h2>
+          <span class="muted" style="font-size:0.78rem">Tap any bar to jump</span>
+        </div>
+        <div class="svg-wrap" id="tension-wrap"></div>
+      </div>
+    </section>
+
+    <!-- REPORT PANE (5 TABS) -->
+    <section class="report-pane" aria-label="Song Analysis Report">
+      <nav class="tab-bar" role="tablist" aria-label="Analysis sections">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="big-picture">Big Picture</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="phrases">Phrase Walkthrough</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="composers-mind">Composer's Mind</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mechanics">Guitar Mechanics</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="drills">Practice Drills</button>
+      </nav>
+
+      <div class="tab-panel active" id="tab-big-picture" role="tabpanel"></div>
+      <div class="tab-panel" id="tab-phrases" role="tabpanel"></div>
+      <div class="tab-panel" id="tab-composers-mind" role="tabpanel"></div>
+      <div class="tab-panel" id="tab-mechanics" role="tabpanel"></div>
+      <div class="tab-panel" id="tab-drills" role="tabpanel"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span class="muted">Offline zero-CDN report &middot; Deterministic facts + labeled hypotheses</span>
+    <button type="button" id="btn-toggle-tags">Show all audit tags</button>
+  </footer>
+</div>
+
+<div class="mobile-sync-toast" id="mobile-sync-toast" role="status" aria-live="polite">
+  <span class="toast-msg" id="mobile-sync-toast-msg"></span>
+  <div class="toast-actions">
+    <button type="button" id="btn-jump-visual">View Fretboard &uarr;</button>
+    <button type="button" id="btn-close-toast" aria-label="Dismiss sync notice">&times;</button>
+  </div>
+</div>
+
+<script type="application/json" id="facts-data">{"schema_version": "1.0.0", "source": {"file": "data/mock.facts.json", "format": "mock", "slug": "obsidian-pulse-7-8", "parser": "mock-fixture", "extracted_at": "2026-12-28T00:00:00Z"}, "metadata": {"title": "Obsidian Pulse (7/8 Study)", "artist": "Workbench Synthetic Fixture", "album": "QC Test Suite", "track_name": "Lead & Rhythm Guitar", "total_bars": 16, "tempo_bpm": 138.0, "tempo_map": [{"bar": 1, "bpm": 138.0}], "time_signature_initial": "7/8", "key_estimate": {"tonic": "E", "mode": "minor", "scale_pitch_classes": ["E", "F#", "G", "A", "B", "C", "D"], "confidence": 0.9}, "has_tab_positions": true, "fingering_source": "score_tab"}, "instrument": {"type": "guitar", "string_count": 6, "fret_count": 24, "capo": 0, "tuning": {"name": "Standard E", "strings": [{"string": 1, "note": "E4", "midi": 64, "pitch_class": "E"}, {"string": 2, "note": "B3", "midi": 59, "pitch_class": "B"}, {"string": 3, "note": "G3", "midi": 55, "pitch_class": "G"}, {"string": 4, "note": "D3", "midi": 50, "pitch_class": "D"}, {"string": 5, "note": "A2", "midi": 45, "pitch_class": "A"}, {"string": 6, "note": "E2", "midi": 40, "pitch_class": "E"}]}}, "sections": [{"id": "sec-a", "name": "A: Opening Pulse", "bars": [1, 4]}, {"id": "sec-b", "name": "B: Lydian Bloom", "bars": [5, 8]}, {"id": "sec-c", "name": "C: Regrouped Climax", "bars": [9, 12]}, {"id": "sec-d", "name": "D: Open Resolution", "bars": [13, 16]}], "bars": [{"bar": 1, "section_id": "sec-a", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["palm_mute", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": []}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["palm_mute", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 4, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": []}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b7", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["palm_mute", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 2, "midi": 66, "pitch": "F#4", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["D", "E", "F#", "G", "B"], "chord_candidates": [{"symbol": "Em9", "root": "E", "bass": "E", "quality": "min9", "intervals": ["R", "9", "b3", "5", "b7"], "scale_degrees": ["R", "2", "b3", "5", "b7"], "roman_numeral": "i9", "confidence": 0.96}, {"symbol": "Em7", "root": "E", "bass": "E", "quality": "min7", "intervals": ["R", "b3", "5", "b7"], "scale_degrees": ["R", "b3", "5", "b7"], "roman_numeral": "i7", "confidence": 0.82}, {"symbol": "Emadd9", "root": "E", "bass": "E", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["R", "2", "b3", "5"], "roman_numeral": "iadd9", "confidence": 0.82}], "interval_set": ["b7", "R", "2", "b3", "5"], "scale_degrees_present": ["b7", "R", "2", "b3", "5"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 66, "top_pitch": "F#4", "bass_motion_semitones": null, "top_motion_semitones": null, "contour": "static"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.347, "frets_used": [0, 2, 3, 4, 5], "strings_used": [1, 2, 3, 4, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 3, "ratio": 0.375}], "fret_min_fretted": 2, "fret_max_fretted": 5, "stretch_span": 3, "max_simultaneous_stretch": 1, "position_zone": "low (1-4)", "techniques": ["accent", "let_ring", "palm_mute"]}}, {"bar": 2, "section_id": "sec-a", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "3", "articulations": ["let_ring"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 2, "midi": 57, "pitch": "A3", "pitch_class": "A", "interval_from_root": "5", "articulations": []}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "R", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 0, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "R", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["D", "E", "F#", "A"], "chord_candidates": [{"symbol": "Dadd9/E", "root": "D", "bass": "E", "quality": "add9", "intervals": ["R", "9", "3", "5"], "scale_degrees": ["b7", "R", "2", "4"], "roman_numeral": "bVIIadd9", "confidence": 0.8}, {"symbol": "D/E", "root": "D", "bass": "E", "quality": "major", "intervals": ["R", "3", "5"], "scale_degrees": ["b7", "2", "4"], "roman_numeral": "bVII", "confidence": 0.59}, {"symbol": "F#m7/E", "root": "F#", "bass": "E", "quality": "min7", "intervals": ["R", "b3", "b7"], "scale_degrees": ["2", "4", "R"], "roman_numeral": "ii7", "confidence": 0.59}], "interval_set": ["R", "2", "3", "5"], "scale_degrees_present": ["b7", "R", "2", "4"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 64, "top_pitch": "E4", "bass_motion_semitones": 0, "top_motion_semitones": -2, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.264, "frets_used": [0, 2, 3, 4], "strings_used": [1, 2, 3, 4, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 3, "ratio": 0.375}], "fret_min_fretted": 2, "fret_max_fretted": 4, "stretch_span": 2, "max_simultaneous_stretch": 1, "position_zone": "low (1-4)", "techniques": ["accent", "let_ring", "palm_mute"]}}, {"bar": 3, "section_id": "sec-a", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["palm_mute", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": []}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["palm_mute", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 4, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": []}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b7", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["palm_mute", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 2, "midi": 66, "pitch": "F#4", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["D", "E", "F#", "G", "B"], "chord_candidates": [{"symbol": "Em9", "root": "E", "bass": "E", "quality": "min9", "intervals": ["R", "9", "b3", "5", "b7"], "scale_degrees": ["R", "2", "b3", "5", "b7"], "roman_numeral": "i9", "confidence": 0.96}, {"symbol": "Em7", "root": "E", "bass": "E", "quality": "min7", "intervals": ["R", "b3", "5", "b7"], "scale_degrees": ["R", "b3", "5", "b7"], "roman_numeral": "i7", "confidence": 0.82}, {"symbol": "Emadd9", "root": "E", "bass": "E", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["R", "2", "b3", "5"], "roman_numeral": "iadd9", "confidence": 0.82}], "interval_set": ["b7", "R", "2", "b3", "5"], "scale_degrees_present": ["b7", "R", "2", "b3", "5"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 66, "top_pitch": "F#4", "bass_motion_semitones": 0, "top_motion_semitones": 2, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.347, "frets_used": [0, 2, 3, 4, 5], "strings_used": [1, 2, 3, 4, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 3, "ratio": 0.375}], "fret_min_fretted": 2, "fret_max_fretted": 5, "stretch_span": 3, "max_simultaneous_stretch": 1, "position_zone": "low (1-4)", "techniques": ["accent", "let_ring", "palm_mute"]}}, {"bar": 4, "section_id": "sec-a", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "3", "articulations": ["let_ring"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 2, "midi": 57, "pitch": "A3", "pitch_class": "A", "interval_from_root": "5", "articulations": []}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "R", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 0, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "R", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["D", "E", "F#", "A"], "chord_candidates": [{"symbol": "Dadd9/E", "root": "D", "bass": "E", "quality": "add9", "intervals": ["R", "9", "3", "5"], "scale_degrees": ["b7", "R", "2", "4"], "roman_numeral": "bVIIadd9", "confidence": 0.8}, {"symbol": "D/E", "root": "D", "bass": "E", "quality": "major", "intervals": ["R", "3", "5"], "scale_degrees": ["b7", "2", "4"], "roman_numeral": "bVII", "confidence": 0.59}, {"symbol": "F#m7/E", "root": "F#", "bass": "E", "quality": "min7", "intervals": ["R", "b3", "b7"], "scale_degrees": ["2", "4", "R"], "roman_numeral": "ii7", "confidence": 0.59}], "interval_set": ["R", "2", "3", "5"], "scale_degrees_present": ["b7", "R", "2", "4"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 64, "top_pitch": "E4", "bass_motion_semitones": 0, "top_motion_semitones": -2, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.264, "frets_used": [0, 2, 3, 4], "strings_used": [1, 2, 3, 4, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 3, "ratio": 0.375}], "fret_min_fretted": 2, "fret_max_fretted": 4, "stretch_span": 2, "max_simultaneous_stretch": 1, "position_zone": "low (1-4)", "techniques": ["accent", "let_ring", "palm_mute"]}}, {"bar": 5, "section_id": "sec-b", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 5, "fret": 3, "midi": 48, "pitch": "C3", "pitch_class": "C", "interval_from_root": "b6", "articulations": ["hammer_on"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["slide", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 0, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}, {"string": 2, "fret": 0, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": ["let_ring"]}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 0, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 7, "midi": 71, "pitch": "B4", "pitch_class": "B", "interval_from_root": "5", "articulations": ["slide"]}]}], "harmony": {"pitch_classes": ["C", "E", "F#", "G", "B"], "chord_candidates": [{"symbol": "Emadd9", "root": "E", "bass": "E", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["R", "2", "b3", "5"], "roman_numeral": "iadd9", "confidence": 0.82}, {"symbol": "Cmaj7#11/E", "root": "C", "bass": "E", "quality": "maj7#11", "intervals": ["R", "3", "#11", "5", "7"], "scale_degrees": ["b6", "R", "2", "b3", "5"], "roman_numeral": "bVImaj7#11", "confidence": 0.8}, {"symbol": "Cmaj7/E", "root": "C", "bass": "E", "quality": "maj7", "intervals": ["R", "3", "5", "7"], "scale_degrees": ["b6", "R", "b3", "5"], "roman_numeral": "bVImaj7", "confidence": 0.66}], "interval_set": ["b6", "R", "2", "b3", "5"], "scale_degrees_present": ["b6", "R", "2", "b3", "5"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 71, "top_pitch": "B4", "bass_motion_semitones": 0, "top_motion_semitones": 7, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.312, "frets_used": [0, 3, 4, 7], "strings_used": [1, 2, 3, 4, 5, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 2, "ratio": 0.25}], "fret_min_fretted": 3, "fret_max_fretted": 7, "stretch_span": 4, "max_simultaneous_stretch": 0, "position_zone": "mid (5-9)", "techniques": ["accent", "hammer_on", "let_ring", "slide"]}}, {"bar": 6, "section_id": "sec-b", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "3", "articulations": ["hammer_on"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 2, "midi": 57, "pitch": "A3", "pitch_class": "A", "interval_from_root": "5", "articulations": []}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "R", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 0, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "R", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["D", "E", "F#", "A"], "chord_candidates": [{"symbol": "Dadd9/E", "root": "D", "bass": "E", "quality": "add9", "intervals": ["R", "9", "3", "5"], "scale_degrees": ["b7", "R", "2", "4"], "roman_numeral": "bVIIadd9", "confidence": 0.8}, {"symbol": "D/E", "root": "D", "bass": "E", "quality": "major", "intervals": ["R", "3", "5"], "scale_degrees": ["b7", "2", "4"], "roman_numeral": "bVII", "confidence": 0.59}, {"symbol": "F#m7/E", "root": "F#", "bass": "E", "quality": "min7", "intervals": ["R", "b3", "b7"], "scale_degrees": ["2", "4", "R"], "roman_numeral": "ii7", "confidence": 0.59}], "interval_set": ["R", "2", "3", "5"], "scale_degrees_present": ["b7", "R", "2", "4"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 64, "top_pitch": "E4", "bass_motion_semitones": 0, "top_motion_semitones": -7, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.264, "frets_used": [0, 2, 3, 4], "strings_used": [1, 2, 3, 4, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 3, "ratio": 0.375}], "fret_min_fretted": 2, "fret_max_fretted": 4, "stretch_span": 2, "max_simultaneous_stretch": 1, "position_zone": "low (1-4)", "techniques": ["accent", "hammer_on", "let_ring", "palm_mute"]}}, {"bar": 7, "section_id": "sec-b", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 5, "fret": 3, "midi": 48, "pitch": "C3", "pitch_class": "C", "interval_from_root": "b6", "articulations": ["hammer_on"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["slide", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 0, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}, {"string": 2, "fret": 0, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": ["let_ring"]}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 0, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 7, "midi": 71, "pitch": "B4", "pitch_class": "B", "interval_from_root": "5", "articulations": ["slide"]}]}], "harmony": {"pitch_classes": ["C", "E", "F#", "G", "B"], "chord_candidates": [{"symbol": "Emadd9", "root": "E", "bass": "E", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["R", "2", "b3", "5"], "roman_numeral": "iadd9", "confidence": 0.82}, {"symbol": "Cmaj7#11/E", "root": "C", "bass": "E", "quality": "maj7#11", "intervals": ["R", "3", "#11", "5", "7"], "scale_degrees": ["b6", "R", "2", "b3", "5"], "roman_numeral": "bVImaj7#11", "confidence": 0.8}, {"symbol": "Cmaj7/E", "root": "C", "bass": "E", "quality": "maj7", "intervals": ["R", "3", "5", "7"], "scale_degrees": ["b6", "R", "b3", "5"], "roman_numeral": "bVImaj7", "confidence": 0.66}], "interval_set": ["b6", "R", "2", "b3", "5"], "scale_degrees_present": ["b6", "R", "2", "b3", "5"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 71, "top_pitch": "B4", "bass_motion_semitones": 0, "top_motion_semitones": 7, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.312, "frets_used": [0, 3, 4, 7], "strings_used": [1, 2, 3, 4, 5, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 2, "ratio": 0.25}], "fret_min_fretted": 3, "fret_max_fretted": 7, "stretch_span": 4, "max_simultaneous_stretch": 0, "position_zone": "mid (5-9)", "techniques": ["accent", "hammer_on", "let_ring", "slide"]}}, {"bar": 8, "section_id": "sec-b", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "3", "articulations": ["hammer_on"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 2, "midi": 57, "pitch": "A3", "pitch_class": "A", "interval_from_root": "5", "articulations": []}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "R", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "2", "articulations": ["palm_mute", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 0, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "R", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["D", "E", "F#", "A"], "chord_candidates": [{"symbol": "Dadd9/E", "root": "D", "bass": "E", "quality": "add9", "intervals": ["R", "9", "3", "5"], "scale_degrees": ["b7", "R", "2", "4"], "roman_numeral": "bVIIadd9", "confidence": 0.8}, {"symbol": "D/E", "root": "D", "bass": "E", "quality": "major", "intervals": ["R", "3", "5"], "scale_degrees": ["b7", "2", "4"], "roman_numeral": "bVII", "confidence": 0.59}, {"symbol": "F#m7/E", "root": "F#", "bass": "E", "quality": "min7", "intervals": ["R", "b3", "b7"], "scale_degrees": ["2", "4", "R"], "roman_numeral": "ii7", "confidence": 0.59}], "interval_set": ["R", "2", "3", "5"], "scale_degrees_present": ["b7", "R", "2", "4"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 64, "top_pitch": "E4", "bass_motion_semitones": 0, "top_motion_semitones": -7, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.264, "frets_used": [0, 2, 3, 4], "strings_used": [1, 2, 3, 4, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 3, "ratio": 0.375}], "fret_min_fretted": 2, "fret_max_fretted": 4, "stretch_span": 2, "max_simultaneous_stretch": 1, "position_zone": "low (1-4)", "techniques": ["accent", "hammer_on", "let_ring", "palm_mute"]}}, {"bar": 9, "section_id": "sec-c", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [3, 2, 2], "subdivision_label": "3+2+2", "accent_positions": [1, 4, 6], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 5, "fret": 0, "midi": 45, "pitch": "A2", "pitch_class": "A", "interval_from_root": "R", "articulations": ["accent", "palm_mute"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b7", "articulations": []}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 3, "fret": 5, "midi": 60, "pitch": "C4", "pitch_class": "C", "interval_from_root": "b3", "articulations": ["slide"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 5, "fret": 0, "midi": 45, "pitch": "A2", "pitch_class": "A", "interval_from_root": "R", "articulations": ["accent"]}, {"string": 3, "fret": 4, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "2", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 2, "fret": 5, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "5", "articulations": []}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 5, "midi": 69, "pitch": "A4", "pitch_class": "A", "interval_from_root": "R", "articulations": ["accent"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b7", "articulations": []}]}], "harmony": {"pitch_classes": ["C", "E", "G", "A", "B"], "chord_candidates": [{"symbol": "Am9", "root": "A", "bass": "A", "quality": "min9", "intervals": ["R", "9", "b3", "5", "b7"], "scale_degrees": ["4", "5", "b6", "R", "b3"], "roman_numeral": "iv9", "confidence": 0.96}, {"symbol": "Am7", "root": "A", "bass": "A", "quality": "min7", "intervals": ["R", "b3", "5", "b7"], "scale_degrees": ["4", "b6", "R", "b3"], "roman_numeral": "iv7", "confidence": 0.82}, {"symbol": "Amadd9", "root": "A", "bass": "A", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["4", "5", "b6", "R"], "roman_numeral": "ivadd9", "confidence": 0.82}], "interval_set": ["b3", "5", "b7", "R", "2"], "scale_degrees_present": ["b6", "R", "b3", "4", "5"]}, "voice_leading": {"bass_midi": 45, "bass_pitch": "A2", "top_midi": 69, "top_pitch": "A4", "bass_motion_semitones": 5, "top_motion_semitones": 5, "contour": "parallel"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.368, "frets_used": [0, 4, 5], "strings_used": [1, 2, 3, 4, 5], "open_string_pedals": [{"string": 5, "pitch": "A2", "count": 2, "ratio": 0.25}], "fret_min_fretted": 4, "fret_max_fretted": 5, "stretch_span": 1, "max_simultaneous_stretch": 0, "position_zone": "low (1-4)", "techniques": ["accent", "palm_mute", "slide"]}}, {"bar": 10, "section_id": "sec-c", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [3, 2, 2], "subdivision_label": "3+2+2", "accent_positions": [1, 4, 6], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 5, "fret": 2, "midi": 47, "pitch": "B2", "pitch_class": "B", "interval_from_root": "R", "articulations": ["accent", "palm_mute"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 1, "midi": 51, "pitch": "D#3", "pitch_class": "D#", "interval_from_root": "3", "articulations": []}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 3, "fret": 2, "midi": 57, "pitch": "A3", "pitch_class": "A", "interval_from_root": "b7", "articulations": []}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 5, "fret": 2, "midi": 47, "pitch": "B2", "pitch_class": "B", "interval_from_root": "R", "articulations": ["accent"]}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b3", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 1, "fret": 2, "midi": 66, "pitch": "F#4", "pitch_class": "F#", "interval_from_root": "5", "articulations": ["vibrato"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b3", "articulations": ["accent"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 4, "fret": 1, "midi": 51, "pitch": "D#3", "pitch_class": "D#", "interval_from_root": "3", "articulations": []}]}], "harmony": {"pitch_classes": ["D", "D#", "F#", "A", "B"], "chord_candidates": [{"symbol": "B7#9", "root": "B", "bass": "B", "quality": "dom7#9", "intervals": ["R", "#9", "3", "5", "b7"], "scale_degrees": ["5", "b7", "7", "2", "4"], "roman_numeral": "V7#9", "confidence": 0.96}, {"symbol": "B7", "root": "B", "bass": "B", "quality": "dom7", "intervals": ["R", "3", "5", "b7"], "scale_degrees": ["5", "7", "2", "4"], "roman_numeral": "V7", "confidence": 0.82}, {"symbol": "Bm7", "root": "B", "bass": "B", "quality": "min7", "intervals": ["R", "b3", "5", "b7"], "scale_degrees": ["5", "b7", "2", "4"], "roman_numeral": "v7", "confidence": 0.82}], "interval_set": ["b3", "3", "5", "b7", "R"], "scale_degrees_present": ["b7", "7", "2", "4", "5"]}, "voice_leading": {"bass_midi": 47, "bass_pitch": "B2", "top_midi": 66, "top_pitch": "F#4", "bass_motion_semitones": 2, "top_motion_semitones": -3, "contour": "contrary"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.347, "frets_used": [1, 2, 3], "strings_used": [1, 2, 3, 4, 5], "open_string_pedals": [], "fret_min_fretted": 1, "fret_max_fretted": 3, "stretch_span": 2, "max_simultaneous_stretch": 1, "position_zone": "low (1-4)", "techniques": ["accent", "palm_mute", "vibrato"]}}, {"bar": 11, "section_id": "sec-c", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [3, 2, 2], "subdivision_label": "3+2+2", "accent_positions": [1, 4, 6], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 5, "fret": 0, "midi": 45, "pitch": "A2", "pitch_class": "A", "interval_from_root": "R", "articulations": ["accent", "palm_mute"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b7", "articulations": []}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 3, "fret": 5, "midi": 60, "pitch": "C4", "pitch_class": "C", "interval_from_root": "b3", "articulations": ["slide"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 5, "fret": 0, "midi": 45, "pitch": "A2", "pitch_class": "A", "interval_from_root": "R", "articulations": ["accent"]}, {"string": 3, "fret": 4, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "2", "articulations": []}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 2, "fret": 5, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "5", "articulations": []}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 5, "midi": 69, "pitch": "A4", "pitch_class": "A", "interval_from_root": "R", "articulations": ["accent"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b7", "articulations": []}]}], "harmony": {"pitch_classes": ["C", "E", "G", "A", "B"], "chord_candidates": [{"symbol": "Am9", "root": "A", "bass": "A", "quality": "min9", "intervals": ["R", "9", "b3", "5", "b7"], "scale_degrees": ["4", "5", "b6", "R", "b3"], "roman_numeral": "iv9", "confidence": 0.96}, {"symbol": "Am7", "root": "A", "bass": "A", "quality": "min7", "intervals": ["R", "b3", "5", "b7"], "scale_degrees": ["4", "b6", "R", "b3"], "roman_numeral": "iv7", "confidence": 0.82}, {"symbol": "Amadd9", "root": "A", "bass": "A", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["4", "5", "b6", "R"], "roman_numeral": "ivadd9", "confidence": 0.82}], "interval_set": ["b3", "5", "b7", "R", "2"], "scale_degrees_present": ["b6", "R", "b3", "4", "5"]}, "voice_leading": {"bass_midi": 45, "bass_pitch": "A2", "top_midi": 69, "top_pitch": "A4", "bass_motion_semitones": -2, "top_motion_semitones": 3, "contour": "contrary"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.368, "frets_used": [0, 4, 5], "strings_used": [1, 2, 3, 4, 5], "open_string_pedals": [{"string": 5, "pitch": "A2", "count": 2, "ratio": 0.25}], "fret_min_fretted": 4, "fret_max_fretted": 5, "stretch_span": 1, "max_simultaneous_stretch": 0, "position_zone": "low (1-4)", "techniques": ["accent", "palm_mute", "slide"]}}, {"bar": 12, "section_id": "sec-c", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [3, 2, 2], "subdivision_label": "3+2+2", "accent_positions": [1, 4, 6], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 5, "fret": 2, "midi": 47, "pitch": "B2", "pitch_class": "B", "interval_from_root": "R", "articulations": ["accent"]}]}, {"index": 1, "offset_quarters": 0.25, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 1, "midi": 51, "pitch": "D#3", "pitch_class": "D#", "interval_from_root": "3", "articulations": []}]}, {"index": 2, "offset_quarters": 0.5, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 3, "fret": 2, "midi": 57, "pitch": "A3", "pitch_class": "A", "interval_from_root": "b7", "articulations": []}]}, {"index": 3, "offset_quarters": 0.75, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b3", "articulations": []}]}, {"index": 4, "offset_quarters": 1.0, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 1, "fret": 2, "midi": 66, "pitch": "F#4", "pitch_class": "F#", "interval_from_root": "5", "articulations": []}]}, {"index": 5, "offset_quarters": 1.25, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b3", "articulations": ["bend"]}]}, {"index": 6, "offset_quarters": 1.5, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 5, "fret": 2, "midi": 47, "pitch": "B2", "pitch_class": "B", "interval_from_root": "R", "articulations": ["accent"]}, {"string": 1, "fret": 7, "midi": 71, "pitch": "B4", "pitch_class": "B", "interval_from_root": "R", "articulations": ["accent"]}]}, {"index": 7, "offset_quarters": 1.75, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 4, "fret": 1, "midi": 51, "pitch": "D#3", "pitch_class": "D#", "interval_from_root": "3", "articulations": []}]}, {"index": 8, "offset_quarters": 2.0, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 2, "midi": 57, "pitch": "A3", "pitch_class": "A", "interval_from_root": "b7", "articulations": []}]}, {"index": 9, "offset_quarters": 2.25, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b3", "articulations": ["bend"]}]}, {"index": 10, "offset_quarters": 2.5, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 7, "midi": 71, "pitch": "B4", "pitch_class": "B", "interval_from_root": "R", "articulations": ["vibrato", "accent"]}]}, {"index": 11, "offset_quarters": 2.75, "duration_quarters": 0.25, "duration_fraction": "1/4", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 2, "midi": 66, "pitch": "F#4", "pitch_class": "F#", "interval_from_root": "5", "articulations": ["pull_off"]}]}, {"index": 12, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 5, "fret": 2, "midi": 47, "pitch": "B2", "pitch_class": "B", "interval_from_root": "R", "articulations": ["accent"]}, {"string": 4, "fret": 1, "midi": 51, "pitch": "D#3", "pitch_class": "D#", "interval_from_root": "3", "articulations": []}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b3", "articulations": ["vibrato"]}]}], "harmony": {"pitch_classes": ["D", "D#", "F#", "A", "B"], "chord_candidates": [{"symbol": "B7#9", "root": "B", "bass": "B", "quality": "dom7#9", "intervals": ["R", "#9", "3", "5", "b7"], "scale_degrees": ["5", "b7", "7", "2", "4"], "roman_numeral": "V7#9", "confidence": 0.96}, {"symbol": "B7", "root": "B", "bass": "B", "quality": "dom7", "intervals": ["R", "3", "5", "b7"], "scale_degrees": ["5", "7", "2", "4"], "roman_numeral": "V7", "confidence": 0.82}, {"symbol": "Bm7", "root": "B", "bass": "B", "quality": "min7", "intervals": ["R", "b3", "5", "b7"], "scale_degrees": ["5", "b7", "2", "4"], "roman_numeral": "v7", "confidence": 0.82}], "interval_set": ["b3", "3", "5", "b7", "R"], "scale_degrees_present": ["b7", "7", "2", "4", "5"]}, "voice_leading": {"bass_midi": 47, "bass_pitch": "B2", "top_midi": 71, "top_pitch": "B4", "bass_motion_semitones": 2, "top_motion_semitones": 2, "contour": "parallel"}, "mechanics": {"note_count": 16, "note_density": 4.571, "tension_score": 0.534, "frets_used": [1, 2, 3, 7], "strings_used": [1, 2, 3, 4, 5], "open_string_pedals": [], "fret_min_fretted": 1, "fret_max_fretted": 7, "stretch_span": 6, "max_simultaneous_stretch": 5, "position_zone": "low (1-4)", "techniques": ["accent", "bend", "pull_off", "vibrato"]}}, {"bar": 13, "section_id": "sec-d", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 5, "fret": 3, "midi": 48, "pitch": "C3", "pitch_class": "C", "interval_from_root": "b6", "articulations": ["pull_off"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 0, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}, {"string": 2, "fret": 0, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": ["let_ring"]}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 0, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["C", "E", "F#", "G", "B"], "chord_candidates": [{"symbol": "Emadd9", "root": "E", "bass": "E", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["R", "2", "b3", "5"], "roman_numeral": "iadd9", "confidence": 0.82}, {"symbol": "Cmaj7#11/E", "root": "C", "bass": "E", "quality": "maj7#11", "intervals": ["R", "3", "#11", "5", "7"], "scale_degrees": ["b6", "R", "2", "b3", "5"], "roman_numeral": "bVImaj7#11", "confidence": 0.8}, {"symbol": "Cmaj7/E", "root": "C", "bass": "E", "quality": "maj7", "intervals": ["R", "3", "5", "7"], "scale_degrees": ["b6", "R", "b3", "5"], "roman_numeral": "bVImaj7", "confidence": 0.66}], "interval_set": ["b6", "R", "2", "b3", "5"], "scale_degrees_present": ["b6", "R", "2", "b3", "5"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 64, "top_pitch": "E4", "bass_motion_semitones": -7, "top_motion_semitones": -7, "contour": "parallel"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.264, "frets_used": [0, 3, 4], "strings_used": [1, 2, 3, 4, 5, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 2, "ratio": 0.25}], "fret_min_fretted": 3, "fret_max_fretted": 4, "stretch_span": 1, "max_simultaneous_stretch": 0, "position_zone": "low (1-4)", "techniques": ["accent", "let_ring", "pull_off"]}}, {"bar": 14, "section_id": "sec-d", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 4, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": ["let_ring"]}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b7", "articulations": ["let_ring"]}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 2, "midi": 66, "pitch": "F#4", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 3, "fret": 4, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["D", "E", "F#", "G", "B"], "chord_candidates": [{"symbol": "Em9", "root": "E", "bass": "E", "quality": "min9", "intervals": ["R", "9", "b3", "5", "b7"], "scale_degrees": ["R", "2", "b3", "5", "b7"], "roman_numeral": "i9", "confidence": 0.96}, {"symbol": "Em7", "root": "E", "bass": "E", "quality": "min7", "intervals": ["R", "b3", "5", "b7"], "scale_degrees": ["R", "b3", "5", "b7"], "roman_numeral": "i7", "confidence": 0.82}, {"symbol": "Emadd9", "root": "E", "bass": "E", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["R", "2", "b3", "5"], "roman_numeral": "iadd9", "confidence": 0.82}], "interval_set": ["b7", "R", "2", "b3", "5"], "scale_degrees_present": ["b7", "R", "2", "b3", "5"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 66, "top_pitch": "F#4", "bass_motion_semitones": 0, "top_motion_semitones": 2, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.347, "frets_used": [0, 2, 3, 4, 5], "strings_used": [1, 2, 3, 4, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 3, "ratio": 0.375}], "fret_min_fretted": 2, "fret_max_fretted": 5, "stretch_span": 3, "max_simultaneous_stretch": 1, "position_zone": "low (1-4)", "techniques": ["accent", "let_ring"]}}, {"bar": 15, "section_id": "sec-d", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 5, "fret": 3, "midi": 48, "pitch": "C3", "pitch_class": "C", "interval_from_root": "b6", "articulations": ["pull_off"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["let_ring"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 0, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}, {"string": 2, "fret": 0, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": ["let_ring"]}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 5, "offset_quarters": 2.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 1, "fret": 0, "midi": 64, "pitch": "E4", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring"]}]}, {"index": 6, "offset_quarters": 3.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 4, "fret": 4, "midi": 54, "pitch": "F#3", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["C", "E", "F#", "G", "B"], "chord_candidates": [{"symbol": "Emadd9", "root": "E", "bass": "E", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["R", "2", "b3", "5"], "roman_numeral": "iadd9", "confidence": 0.82}, {"symbol": "Cmaj7#11/E", "root": "C", "bass": "E", "quality": "maj7#11", "intervals": ["R", "3", "#11", "5", "7"], "scale_degrees": ["b6", "R", "2", "b3", "5"], "roman_numeral": "bVImaj7#11", "confidence": 0.8}, {"symbol": "Cmaj7/E", "root": "C", "bass": "E", "quality": "maj7", "intervals": ["R", "3", "5", "7"], "scale_degrees": ["b6", "R", "b3", "5"], "roman_numeral": "bVImaj7", "confidence": 0.66}], "interval_set": ["b6", "R", "2", "b3", "5"], "scale_degrees_present": ["b6", "R", "2", "b3", "5"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 64, "top_pitch": "E4", "bass_motion_semitones": 0, "top_motion_semitones": -2, "contour": "oblique"}, "mechanics": {"note_count": 8, "note_density": 2.286, "tension_score": 0.264, "frets_used": [0, 3, 4], "strings_used": [1, 2, 3, 4, 5, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 2, "ratio": 0.25}], "fret_min_fretted": 3, "fret_max_fretted": 4, "stretch_span": 1, "max_simultaneous_stretch": 0, "position_zone": "low (1-4)", "techniques": ["accent", "let_ring", "pull_off"]}}, {"bar": 16, "section_id": "sec-d", "tempo_bpm": 138.0, "time_signature": {"numerator": 7, "denominator": 8, "label": "7/8", "is_odd_meter": true, "subdivision_groups": [2, 2, 3], "subdivision_label": "2+2+3", "accent_positions": [1, 3, 5], "expected_quarters": 3.5, "observed_quarters": 3.5}, "events": [{"index": 0, "offset_quarters": 0.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}]}, {"index": 1, "offset_quarters": 0.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 0, "is_rest": false, "notes": [{"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}]}, {"index": 2, "offset_quarters": 1.0, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 3, "fret": 4, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": ["let_ring"]}]}, {"index": 3, "offset_quarters": 1.5, "duration_quarters": 0.5, "duration_fraction": "1/2", "voice": 0, "group_index": 1, "is_rest": false, "notes": [{"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b7", "articulations": ["let_ring"]}]}, {"index": 4, "offset_quarters": 2.0, "duration_quarters": 1.5, "duration_fraction": "3/2", "voice": 0, "group_index": 2, "is_rest": false, "notes": [{"string": 6, "fret": 0, "midi": 40, "pitch": "E2", "pitch_class": "E", "interval_from_root": "R", "articulations": ["let_ring", "accent"]}, {"string": 4, "fret": 5, "midi": 55, "pitch": "G3", "pitch_class": "G", "interval_from_root": "b3", "articulations": ["let_ring"]}, {"string": 3, "fret": 4, "midi": 59, "pitch": "B3", "pitch_class": "B", "interval_from_root": "5", "articulations": ["let_ring"]}, {"string": 2, "fret": 3, "midi": 62, "pitch": "D4", "pitch_class": "D", "interval_from_root": "b7", "articulations": ["let_ring"]}, {"string": 1, "fret": 2, "midi": 66, "pitch": "F#4", "pitch_class": "F#", "interval_from_root": "2", "articulations": ["let_ring"]}]}], "harmony": {"pitch_classes": ["D", "E", "F#", "G", "B"], "chord_candidates": [{"symbol": "Em9", "root": "E", "bass": "E", "quality": "min9", "intervals": ["R", "9", "b3", "5", "b7"], "scale_degrees": ["R", "2", "b3", "5", "b7"], "roman_numeral": "i9", "confidence": 0.96}, {"symbol": "Em7", "root": "E", "bass": "E", "quality": "min7", "intervals": ["R", "b3", "5", "b7"], "scale_degrees": ["R", "b3", "5", "b7"], "roman_numeral": "i7", "confidence": 0.82}, {"symbol": "Emadd9", "root": "E", "bass": "E", "quality": "madd9", "intervals": ["R", "9", "b3", "5"], "scale_degrees": ["R", "2", "b3", "5"], "roman_numeral": "iadd9", "confidence": 0.82}], "interval_set": ["b7", "R", "2", "b3", "5"], "scale_degrees_present": ["b7", "R", "2", "b3", "5"]}, "voice_leading": {"bass_midi": 40, "bass_pitch": "E2", "top_midi": 66, "top_pitch": "F#4", "bass_motion_semitones": 0, "top_motion_semitones": 2, "contour": "oblique"}, "mechanics": {"note_count": 9, "note_density": 2.571, "tension_score": 0.366, "frets_used": [0, 2, 3, 4, 5], "strings_used": [1, 2, 3, 4, 6], "open_string_pedals": [{"string": 6, "pitch": "E2", "count": 2, "ratio": 0.222}], "fret_min_fretted": 2, "fret_max_fretted": 5, "stretch_span": 3, "max_simultaneous_stretch": 3, "position_zone": "low (1-4)", "techniques": ["accent", "let_ring"]}}], "summary": {"unique_chords": ["Em9", "Dadd9/E", "Emadd9", "Am9", "B7#9"], "unique_time_signatures": ["7/8"], "odd_meter_bars": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "open_pedal_strings": [5, 6], "max_stretch_span": 6, "avg_note_density": 2.447, "peak_tension_bar": 12}}</script>
+<script type="application/json" id="analysis-data">{"schema_version": "1.0.0", "song_slug": "obsidian-pulse-7-8", "epistemic_framing": {"intent_status": "compositional_hypothesis", "disclaimer": "Observable structures (pitches, chords, fret coordinates, odd-meter subdivisions, and tension scores) come directly from data/mock.facts.json; all composer-intent, Problem->Solution, counterfactual, and genre-subversion explanations are labeled compositional hypotheses."}, "big_picture": {"one_liner": "A 16-bar 7/8 E-minor study driven by an open low-E pedal (s6f0), Lydian #11 color over Cmaj7#11/E, and a dramatic 2+2+3 to 3+2+2 regrouping climax at [Bar 12].", "macro_form": [{"section_id": "sec-a", "label": "A: Opening Pulse", "bars": [1, 4], "harmonic_center": "E minor pedal zone (Em9 <-> Dadd9/E)", "meter_summary": "7/8 grouped 2+2+3 (accents 1, 3, 5)", "function": "Establishes the asymmetric 2+2+3 pulse anchored against a palm-muted low-E open pedal across [Bars 1–4].", "tension_role": "Low-to-moderate baseline groove (tension 0.264–0.347) setting up contrast for later lifts.", "cited_chords": ["Em9", "Dadd9/E"], "cited_scale_degrees": ["R", "b3", "5", "b7", "9"], "cited_frets": [{"string": 6, "fret": 0}, {"string": 4, "fret": 5}, {"string": 1, "fret": 2}], "evidence_tags": ["bar:1-4", "form:sec-a", "meter:7/8(2+2+3)", "pedal:s6f0", "chord:Em9", "chord:Dadd9/E", "degree:b7", "technique:palm_mute", "voice:oblique"]}, {"section_id": "sec-b", "label": "B: Lydian Bloom", "bars": [5, 8], "harmonic_center": "E pedal with bVI Lydian color (Cmaj7#11/E <-> Dadd9/E)", "meter_summary": "7/8 grouped 2+2+3 (accents 1, 3, 5)", "function": "Opens the upper register in [Bars 5–8] with ringing open strings and a 4-fret stretch up to fret 7.", "tension_role": "Widens harmonic brightness via #11 while retaining the low-E anchor.", "cited_chords": ["Cmaj7#11/E", "Dadd9/E"], "cited_scale_degrees": ["R", "b6", "#11"], "cited_frets": [{"string": 6, "fret": 0}, {"string": 5, "fret": 3}, {"string": 1, "fret": 7}], "evidence_tags": ["bar:5-8", "form:sec-b", "meter:7/8(2+2+3)", "pedal:s6f0", "chord:Cmaj7#11/E", "interval:#11", "stretch:4", "technique:slide", "technique:hammer_on"]}, {"section_id": "sec-c", "label": "C: Regrouped Climax", "bars": [9, 12], "harmonic_center": "iv9 to V7#9 tension ramp (Am9 -> B7#9)", "meter_summary": "7/8 regrouped to 3+2+2 (accents 1, 4, 6)", "function": "Releases the low-E pedal in [Bars 9–12], lifting the bass to open A (s5f0) and driving toward the dominant climax.", "tension_role": "Escalates density and harmonic friction to the song peak at [Bar 12] (tension 0.534).", "cited_chords": ["Am9", "B7#9"], "cited_scale_degrees": ["R", "b3", "4", "7", "#9"], "cited_frets": [{"string": 5, "fret": 0}, {"string": 5, "fret": 2}, {"string": 1, "fret": 7}], "evidence_tags": ["bar:9-12", "form:sec-c", "meter:7/8(3+2+2)", "pedal:s5f0", "chord:Am9", "chord:B7#9", "interval:#9", "stretch:6", "technique:bend", "voice:contrary"]}, {"section_id": "sec-d", "label": "D: Open Resolution", "bars": [13, 16], "harmonic_center": "Cmaj7#11/E resolving to ringing Em9", "meter_summary": "7/8 returning to 2+2+3 (accents 1, 3, 5)", "function": "Restores the low-E pedal and 2+2+3 feel in [Bars 13–16], finishing on a sustained Em9 chord.", "tension_role": "Releases dominant tension back into resonant tonic stability.", "cited_chords": ["Cmaj7#11/E", "Em9"], "cited_scale_degrees": ["R", "b3", "5", "b7"], "cited_frets": [{"string": 6, "fret": 0}, {"string": 1, "fret": 2}], "evidence_tags": ["bar:13-16", "form:sec-d", "meter:7/8(2+2+3)", "pedal:s6f0", "chord:Cmaj7#11/E", "chord:Em9", "technique:pull_off", "technique:let_ring"]}], "tension_arc": {"summary": "Tension holds steady around the low-E pedal in [Bars 1–8], climbs sharply once the meter flips to 3+2+2 and the bass leaves E2 in [Bars 9–11], crests at [Bar 12] with a 16th-note B7#9 flurry, then settles gently across [Bars 13–16].", "peak_bar": 12, "bars": [1, 16], "evidence_tags": ["bar:1-16", "bar:12", "meter:7/8(3+2+2)", "chord:B7#9", "technique:bend", "technique:vibrato"]}, "key_ideas": [{"id": "open-e-engine", "title": "Open Low-E Anchor Keeps Odd Meter Grooving", "claim": "Across [Bars 1–8] and [Bars 13–16], open string 6 (s6f0) anchors the downbeat of every pulse group so upper voices can shift between Em9, Dadd9/E, and Cmaj7#11/E without losing rhythmic focus.", "epistemic_status": "observed_fact", "bars": [1, 8], "cited_chords": ["Em9", "Dadd9/E", "Cmaj7#11/E"], "cited_frets": [{"string": 6, "fret": 0}], "evidence_tags": ["bar:1-8", "pedal:s6f0", "fret:s6f0", "meter:7/8(2+2+3)"]}, {"id": "regroup-as-lift", "title": "Metric Regrouping Amplifies the Pre-Resolution Peak", "claim": "Shifting from 2+2+3 to 3+2+2 in [Bars 9–12] feels like delaying the internal accent by one eighth note, making the transition into B7#9 sound more urgent even though the tempo stays at 138 BPM.", "epistemic_status": "compositional_hypothesis", "bars": [9, 12], "cited_chords": ["Am9", "B7#9"], "evidence_tags": ["bar:9-12", "meter:7/8(3+2+2)", "chord:B7#9", "hypothesis:regrouping-lift"]}]}, "phrases": [{"id": "phrase-a-pedal-riff", "title": "Phrase 1: Em9 <-> Dadd9/E Pedal Ostinato", "section_id": "sec-a", "bars": [1, 4], "focus_bar": 1, "tonal_center": "E minor", "cited_chords": ["Em9", "Dadd9/E"], "roman_numerals": ["i9", "bVIIadd9/1"], "cited_scale_degrees": ["R", "2", "b3", "4", "5", "b7"], "cited_frets": [{"string": 6, "fret": 0}, {"string": 4, "fret": 5}, {"string": 4, "fret": 4}, {"string": 1, "fret": 2}], "voice_leading_summary": "The bass stays locked on E2 (oblique motion on [Bars 2–4]) while the inner voice dips from G3 (fret 5) to F#3 (fret 4) and the top note moves from F#4 to open E4.", "meter_subdivision_note": "Grouped 2+2+3 with accented low-E attacks on eighth-note pulses 1, 3, and 5; the trailing 3-pulse tail gives the upper chord room to ring.", "pedagogy_takeaway": "Use the palm-muted low E as a metronome while letting the upper voicing ring cleanly across pulse 6 and 7.", "evidence_tags": ["bar:1-4", "form:sec-a", "meter:7/8(2+2+3)", "pedal:s6f0", "chord:Em9", "chord:Dadd9/E", "voice:oblique", "technique:palm_mute", "technique:let_ring"]}, {"id": "phrase-b-lydian-color", "title": "Phrase 2: Cmaj7#11/E Stretch & Brightness", "section_id": "sec-b", "bars": [5, 8], "focus_bar": 5, "tonal_center": "E minor with C Lydian tint", "cited_chords": ["Cmaj7#11/E", "Dadd9/E"], "roman_numerals": ["bVImaj7#11/1", "bVIIadd9/1"], "cited_scale_degrees": ["R", "2", "b3", "4", "5", "b6", "#11"], "cited_frets": [{"string": 5, "fret": 3}, {"string": 4, "fret": 4}, {"string": 1, "fret": 7}], "voice_leading_summary": "Oblique motion continues over the low-E anchor as the upper line climbs to B4 (string 1, fret 7) on [Bar 5] and [Bar 7] before settling back to D4. Crucially, F#3 (s4f4) acts as a common-tone pivot — glowing as the #11 of Cmaj7#11/E on [Bar 5] and [Bar 7] before functioning as the major 3rd of Dadd9/E on [Bar 6] and [Bar 8] while C3 resolves up to D4.", "meter_subdivision_note": "Still 2+2+3, yet the slide into fret 4 lands right on pulse 3 and the leap to fret 7 catches the off-beat tail of the 3-group.", "pedagogy_takeaway": "Keep the index finger relaxed when moving from fret 3 on string 5 to fret 4 on string 4, letting open strings 3 and 2 buy shift time.", "evidence_tags": ["bar:5-8", "form:sec-b", "meter:7/8(2+2+3)", "chord:Cmaj7#11/E", "interval:#11", "stretch:4", "technique:slide", "technique:hammer_on", "voice:oblique"]}, {"id": "phrase-c-climax", "title": "Phrase 3: Am9 -> B7#9 Metric Pivot & Peak", "section_id": "sec-c", "bars": [9, 12], "focus_bar": 12, "tonal_center": "E minor dominant drive", "cited_chords": ["Am9", "B7#9"], "roman_numerals": ["iv9", "V7#9"], "cited_scale_degrees": ["R", "b3", "4", "5", "b6", "b7", "7", "#9"], "cited_frets": [{"string": 5, "fret": 0}, {"string": 5, "fret": 2}, {"string": 4, "fret": 1}, {"string": 1, "fret": 7}], "voice_leading_summary": "Outer voices shift between parallel and contrary motion as the bass steps A2 -> B2 and D#3 (s4f1) introduces the raised leading tone (degree 7 of E minor) against the biting D4 (#9 / b3) inside B7#9, pulling hard toward the tonic return.", "meter_subdivision_note": "Regroups to 3+2+2 with accents on pulses 1, 4, and 6; [Bar 12] subdivides into 16th-note runs before landing on a resonant final eighth-note B7#9 stab (pulse 7).", "pedagogy_takeaway": "Count ONE-two-three FOUR-five SIX-seven aloud before adding the 16th-note bends in [Bar 12].", "evidence_tags": ["bar:9-12", "form:sec-c", "meter:7/8(3+2+2)", "pedal:s5f0", "chord:Am9", "chord:B7#9", "degree:7", "interval:#9", "stretch:6", "technique:bend", "voice:contrary"]}, {"id": "phrase-d-release", "title": "Phrase 4: Cmaj7#11/E -> Em9 Ringing Cadence", "section_id": "sec-d", "bars": [13, 16], "focus_bar": 16, "tonal_center": "E minor", "cited_chords": ["Cmaj7#11/E", "Em9"], "roman_numerals": ["bVImaj7#11/1", "i9"], "cited_scale_degrees": ["R", "2", "b3", "5", "b6", "b7", "#11"], "cited_frets": [{"string": 6, "fret": 0}, {"string": 5, "fret": 3}, {"string": 1, "fret": 2}], "voice_leading_summary": "The bass drops back to E2 on [Bar 13] and stays oblique through [Bars 14–16], retaining F# (s4f4 -> s1f2) and G3 (open s3f0 -> fretted s4f5) as common tones while Cmaj7#11/E glides effortlessly home into a wide Em9 voicing.", "meter_subdivision_note": "Restores the 2+2+3 lilt; [Bar 16] sustains the full Em9 chord across the final 3-pulse group (1.5 quarter beats).", "pedagogy_takeaway": "Let every chord tone bloom on [Bar 16] instead of muting early — silence after the fade-out completes the 7/8 breath.", "evidence_tags": ["bar:13-16", "form:sec-d", "meter:7/8(2+2+3)", "pedal:s6f0", "chord:Cmaj7#11/E", "chord:Em9", "technique:let_ring", "technique:pull_off", "voice:oblique"]}], "rhythm_groove": {"overview": {"summary": "All 16 bars live in 7/8 (3.5 quarter-note beats per bar), using two contrasting additive groupings — 2+2+3 for grounded momentum and 3+2+2 for climactic push.", "primary_meter": "7/8", "primary_subdivision": "2+2+3", "groove_feel": "Front-loaded driving eighth notes with a lingering three-pulse tail", "bars": [1, 16], "evidence_tags": ["bar:1-16", "meter:7/8(2+2+3)", "meter:7/8(3+2+2)"]}, "passages": [{"id": "groove-223", "title": "Anchored 2+2+3 Groove", "bars": [1, 8], "time_signature": "7/8", "subdivision_label": "2+2+3", "accent_feel": "SHORT-SHORT-LONG (accents on pulses 1, 3, 5)", "picking_or_groove_note": "Alternate-pick or all-downstroke the muted low-E hits on pulses 1, 3, and 5; let open upper strings sustain over pulse 6 and 7.", "cited_frets": [{"string": 6, "fret": 0}], "evidence_tags": ["bar:1-8", "meter:7/8(2+2+3)", "pedal:s6f0", "technique:palm_mute"]}, {"id": "groove-322", "title": "Regrouped 3+2+2 Climax", "bars": [9, 12], "time_signature": "7/8", "subdivision_label": "3+2+2", "accent_feel": "LONG-SHORT-SHORT (accents on pulses 1, 4, 6)", "picking_or_groove_note": "Delaying the second accent to pulse 4 creates forward lean right into the [Bar 12] 16th-note peak.", "cited_frets": [{"string": 5, "fret": 0}, {"string": 5, "fret": 2}], "evidence_tags": ["bar:9-12", "meter:7/8(3+2+2)", "technique:accent", "technique:bend"]}, {"id": "groove-return", "title": "2+2+3 Resolution Tail", "bars": [13, 16], "time_signature": "7/8", "subdivision_label": "2+2+3", "accent_feel": "Relaxed SHORT-SHORT-LONG release", "picking_or_groove_note": "Un-mute the low E so the 2+2+3 contour breathes out into the sustained [Bar 16] chord.", "cited_frets": [{"string": 6, "fret": 0}], "evidence_tags": ["bar:13-16", "meter:7/8(2+2+3)", "technique:let_ring"]}]}, "composers_mind": {"hypotheses": [{"id": "hyp-pedal-simplifies-odd-meter", "title": "Low-E Pedal Lowers Cognitive Load Inside 7/8", "epistemic_status": "compositional_hypothesis", "problem": "Asymmetric 7/8 riffs can easily feel jagged or disjointed when both harmony and bass accent positions shift simultaneously.", "solution": "Holding open low E (s6f0) on pulses 1, 3, and 5 across [Bars 1–8] locks down a predictable acoustic anchor while chords alternate above.", "why_it_works": "Listeners track the steady pedal pitch immediately, freeing attention to enjoy the 2+2+3 lilt and Lydian #11 sparkle.", "bars": [1, 8], "cited_chords": ["Em9", "Dadd9/E", "Cmaj7#11/E"], "cited_frets": [{"string": 6, "fret": 0}], "evidence_tags": ["bar:1-8", "pedal:s6f0", "meter:7/8(2+2+3)", "hypothesis:pedal-anchors-odd-meter"]}, {"id": "hyp-regroup-for-drama", "title": "Flipping 2+2+3 to 3+2+2 Substitutes for a Tempo Change", "epistemic_status": "compositional_hypothesis", "problem": "Staying in a fixed 138 BPM odd meter for 16 bars risks sounding static without a bridge lift.", "solution": "Re-accenting [Bars 9–12] to 3+2+2 while lifting the bass from E2 to A2 (s5f0) and B2 builds propulsion straight into the B7#9 climax at [Bar 12].", "why_it_works": "The ear experiences an apparent surge in momentum purely from accent displacement and functional dominant pull.", "bars": [9, 12], "cited_chords": ["Am9", "B7#9"], "cited_scale_degrees": ["7", "#9"], "evidence_tags": ["bar:9-12", "meter:7/8(3+2+2)", "chord:B7#9", "hypothesis:regroup-drives-climax"]}], "counterfactuals": [{"id": "cf-straight-4-4", "epistemic_status": "compositional_hypothesis", "question": "What if [Bars 1–4] stayed in a symmetric 4/4 groove instead of 7/8?", "actual_choice": "Each bar in [Bars 1–4] runs 7 eighth-note pulses (2+2+3) over the Em9 <-> Dadd9/E pedal ostinato.", "alternative_move": "Adding an extra eighth-note pulse to fill a balanced 8-pulse bar would square off the turnaround and flatten the pickup feel.", "effect_comparison": "The actual 7/8 truncates the tail slightly so each downbeat arrives a beat sooner than rock ears expect, sustaining gentle forward lean.", "bars": [1, 4], "cited_chords": ["Em9", "Dadd9/E"], "cited_frets": [{"string": 6, "fret": 0}], "evidence_tags": ["bar:1-4", "meter:7/8(2+2+3)", "chord:Em9", "counterfactual:square-meter-vs-7-8"]}, {"id": "cf-plain-triad-climax", "epistemic_status": "compositional_hypothesis", "question": "What if [Bar 12] resolved onto a plain triad instead of altered B7#9?", "actual_choice": "In [Bars 9–12], the climax climbs into B7#9 carrying both the leading tone (D#) and #9 bite (D natural) with bends and vibrato.", "alternative_move": "Swapping out the upper extension for a plain dominant triad would soften the harmonic edge and narrow the dynamic contrast before [Bar 13].", "effect_comparison": "The #9 clash gives the 16th-note peak gritty blues-fusion tension that makes the ringing Cmaj7#11/E drop in [Bar 13] feel far wider.", "bars": [9, 12], "cited_chords": ["Am9", "B7#9"], "cited_scale_degrees": ["7", "#9"], "evidence_tags": ["bar:9-12", "chord:B7#9", "degree:7", "technique:bend", "counterfactual:plain-triad-vs-b7sharp9"]}], "idiom_vs_subversion": [{"id": "idiom-deceptive-return", "epistemic_status": "compositional_hypothesis", "genre_expectation": "In progressive minor-key guitar music, a tense V7#9 climax normally drops straight onto a crunchy root power chord on the downbeat.", "actual_move": "Instead of snapping directly to Em9, [Bar 13] lands on ringing Cmaj7#11/E and waits until [Bar 14] and [Bar 16] to settle on Em9.", "subversion_effect": "This delayed resolution turns the aftermath of the climax into a spacious, shimmering exhale rather than a blunt impact.", "bars": [13, 16], "cited_chords": ["Cmaj7#11/E", "Em9"], "cited_frets": [{"string": 6, "fret": 0}], "evidence_tags": ["bar:13-16", "chord:Cmaj7#11/E", "chord:Em9", "hypothesis:delayed-resolution-exhale"]}, {"id": "idiom-open-string-odd-meter", "epistemic_status": "compositional_hypothesis", "genre_expectation": "Odd-meter progressive and metal guitar riffs typically rely on tight, heavily damped chromatic single-note chugging to outline irregular groupings.", "actual_move": "Across [Bars 1–8], only the bass pedal pulse is palm-muted while open strings 6, 3, 2, and 1 ring freely across Em9, Dadd9/E, and Cmaj7#11/E.", "subversion_effect": "Pairing dry percussive bass accents with wide modal overtones gives the 7/8 groove an airy, resonant shimmer instead of claustrophobic crunch.", "bars": [1, 8], "cited_chords": ["Em9", "Dadd9/E", "Cmaj7#11/E"], "cited_frets": [{"string": 6, "fret": 0}, {"string": 3, "fret": 0}, {"string": 2, "fret": 0}, {"string": 1, "fret": 0}], "evidence_tags": ["bar:1-8", "meter:7/8(2+2+3)", "pedal:s6f0", "chord:Em9", "chord:Cmaj7#11/E", "technique:palm_mute", "technique:let_ring", "hypothesis:open-string-odd-meter-shimmer"]}]}, "guitar_mechanics": {"tuning_and_architecture": {"summary": "Standard E tuning (string 1 = E4 down to string 6 = E2) supplies dual octave E anchors without retuning or capo, letting open bass drones coexist with mid-neck extensions.", "tuning_name": "Standard E", "open_string_affordances": "Strings 6 (E2), 5 (A2), 3 (G3), 2 (B3), and 1 (E4) all belong to E minor, turning open rings into free voice-leading bridges between fretted shapes.", "bars": [1, 16], "cited_frets": [{"string": 6, "fret": 0}, {"string": 5, "fret": 0}, {"string": 1, "fret": 0}], "evidence_tags": ["bar:1-16", "pedal:s6f0", "pedal:s5f0", "fret:s1f0"]}, "open_string_pedals": [{"string": 6, "pitch": "E2", "bars": [1, 8], "harmonic_role": "Tonic drone grounding Em9, Dadd9/E, and Cmaj7#11/E as slash-pedal sonorities.", "execution_tip": "Rest the edge of the picking palm lightly over the saddle on pulses 1, 3, and 5 so the pedal stays articulate without muddying upper extensions.", "cited_frets": [{"string": 6, "fret": 0}], "evidence_tags": ["bar:1-8", "pedal:s6f0", "technique:palm_mute"]}, {"string": 5, "pitch": "A2", "bars": [9, 11], "harmonic_role": "Subdominant pedal lifting the bass up a fourth to frame Am9 during the 3+2+2 bridge.", "execution_tip": "Mute string 6 cleanly with the thumb or fretting-hand index tip so no residual E2 rings beneath A2.", "cited_frets": [{"string": 5, "fret": 0}], "evidence_tags": ["bar:9-11", "pedal:s5f0", "chord:Am9"]}], "shape_families": [{"id": "shape-em9-cluster", "name": "Em9 Diagonal Open-Bass Cluster", "description": "Compact 3-fret diagonal grip across strings 4–1 paired with open string 6 in [Bars 1–4].", "bars": [1, 4], "fret_window": [2, 5], "positions": [{"string": 6, "fret": 0, "interval": "R"}, {"string": 4, "fret": 5, "interval": "b3"}, {"string": 3, "fret": 4, "interval": "5"}, {"string": 2, "fret": 3, "interval": "b7"}, {"string": 1, "fret": 2, "interval": "9"}], "cited_chords": ["Em9"], "cited_scale_degrees": ["R", "b3", "5", "b7", "9"], "evidence_tags": ["bar:1-4", "chord:Em9", "fret:s4f5", "fret:s1f2", "stretch:3"]}, {"id": "shape-dadd9-open", "name": "Dadd9/E Open-String Slash Shape", "description": "Compact fret 2–4 voicing floating above open E2 (s6f0) and open E4 (s1f0) across [Bars 1–4].", "bars": [1, 4], "fret_window": [2, 4], "positions": [{"string": 6, "fret": 0, "interval": "9"}, {"string": 4, "fret": 4, "interval": "3"}, {"string": 3, "fret": 2, "interval": "5"}, {"string": 2, "fret": 3, "interval": "R"}, {"string": 1, "fret": 0, "interval": "9"}], "cited_chords": ["Dadd9/E"], "cited_scale_degrees": ["R", "3", "5", "9"], "evidence_tags": ["bar:1-4", "chord:Dadd9/E", "pedal:s6f0", "fret:s4f4", "fret:s3f2", "fret:s2f3", "stretch:2"]}, {"id": "shape-cmaj7s11-bloom", "name": "Cmaj7#11/E Open-Middle Lydian Bloom", "description": "Low-bass fret 3–4 pivot linked by open strings 3 and 2 to the high B4 bell tone at fret 7 in [Bars 5–8].", "bars": [5, 8], "fret_window": [3, 7], "positions": [{"string": 6, "fret": 0, "interval": "3"}, {"string": 5, "fret": 3, "interval": "R"}, {"string": 4, "fret": 4, "interval": "#11"}, {"string": 3, "fret": 0, "interval": "5"}, {"string": 2, "fret": 0, "interval": "7"}, {"string": 1, "fret": 7, "interval": "7"}], "cited_chords": ["Cmaj7#11/E"], "cited_scale_degrees": ["R", "3", "#11", "5", "7"], "evidence_tags": ["bar:5-8", "chord:Cmaj7#11/E", "interval:#11", "fret:s5f3", "fret:s4f4", "fret:s1f7", "stretch:4"]}, {"id": "shape-am9-barre", "name": "Am9 Fifth-Position Partial Barre", "description": "Tight fret 4–5 grip over the ringing open A2 pedal (s5f0) driving the 3+2+2 bridge in [Bars 9–11].", "bars": [9, 11], "fret_window": [4, 5], "positions": [{"string": 5, "fret": 0, "interval": "R"}, {"string": 4, "fret": 5, "interval": "b7"}, {"string": 3, "fret": 4, "interval": "9"}, {"string": 3, "fret": 5, "interval": "b3"}, {"string": 2, "fret": 5, "interval": "5"}, {"string": 1, "fret": 5, "interval": "R"}], "cited_chords": ["Am9"], "cited_scale_degrees": ["R", "b3", "5", "b7", "9"], "evidence_tags": ["bar:9-11", "chord:Am9", "pedal:s5f0", "fret:s4f5", "fret:s3f4", "fret:s1f5", "stretch:1"]}, {"id": "shape-b7s9-box", "name": "B7#9 Compact Dominant Box", "description": "Tight fret 1–3 grip on strings 5–2 with high reach to fret 7 during the [Bar 12] climax, labeled relative to the B root.", "bars": [9, 12], "fret_window": [1, 7], "positions": [{"string": 5, "fret": 2, "interval": "R"}, {"string": 4, "fret": 1, "interval": "3"}, {"string": 3, "fret": 2, "interval": "b7"}, {"string": 2, "fret": 3, "interval": "#9"}, {"string": 1, "fret": 7, "interval": "R"}], "cited_chords": ["B7#9"], "cited_scale_degrees": ["R", "3", "b7", "#9"], "evidence_tags": ["bar:9-12", "chord:B7#9", "fret:s5f2", "fret:s4f1", "fret:s1f7"]}], "ergonomic_notes": [{"id": "ergo-lydian-stretch", "topic": "4-Fret Reach in Section B", "detail": "Moving from fret 3 on string 5 to fret 7 on string 1 in [Bars 5–8] spans 4 frets across open inner strings.", "fingering_solution": "Pivot off the open strings (3, 2, 1) on beats 3–5 to shift the hand smoothly up to fret 7 with the ring or pinky finger.", "max_stretch_frets": 4, "techniques": ["slide", "hammer_on", "let_ring"], "bars": [5, 8], "cited_frets": [{"string": 5, "fret": 3}, {"string": 4, "fret": 4}, {"string": 1, "fret": 7}], "evidence_tags": ["bar:5-8", "stretch:4", "technique:slide", "technique:hammer_on"]}, {"id": "ergo-climax-shift", "topic": "Simultaneous 5-Fret Octave Dyad & 6-Fret Climax Leap", "detail": "[Bar 12] combines a simultaneous 5-fret octave dyad (s5f2 B2 + s1f7 B4 on pulse 4, max_simultaneous_stretch 5) with a sequential fret-1 D#3 to fret-7 B4 leap (bar stretch 6) inside dense 16th notes.", "fingering_solution": "Drop the thumb behind fret 4 to fret the simultaneous s5f2+s1f7 octave cleanly with index and pinky (or hybrid-pick while releasing unused fingers); release the lower fret-1 chord shape cleanly before leaping to fret 7, and support the s2f3 bend/vibrato with index and middle fingers.", "max_stretch_frets": 6, "techniques": ["bend", "vibrato", "pull_off", "accent"], "bars": [9, 12], "cited_frets": [{"string": 5, "fret": 2}, {"string": 4, "fret": 1}, {"string": 2, "fret": 3}, {"string": 1, "fret": 7}], "evidence_tags": ["bar:9-12", "fret:s5f2", "stretch:6", "technique:bend", "technique:vibrato", "technique:pull_off"]}]}, "practice_drills": [{"id": "drill-7-8-pivot", "title": "Internalizing 2+2+3 vs 3+2+2 Over Open Drones", "move_stolen": "Seamless additive regrouping inside a constant 7/8 pulse", "difficulty": "foundation", "goal": "Switch cleanly between 2+2+3 ([Bars 1–4]) and 3+2+2 ([Bars 9–12]) accents without rushing pulse 4 or dropping tempo.", "bars": [1, 12], "tempo_ladder": {"start_bpm": 82, "mid_bpm": 110, "target_bpm": 138}, "steps": ["Palm-mute open string 6 (s6f0) on 4 bars of 2+2+3 accents (pulses 1, 3, 5) while counting aloud.", "Switch immediately to open string 5 (s5f0) on 4 bars of 3+2+2 accents (pulses 1, 4, 6).", "Layer the upper chord dyads from [Bars 1–4] and [Bars 9–11] once the right-hand accents feel automatic."], "transfer_prompt": "Write a 4-bar riff in A minor or D minor using Drop D or Standard E that flips from 2+2+3 to 3+2+2 on bar 3 without changing BPM.", "success_criteria": ["Three consecutive clean loops at 110 BPM with zero drifted accents.", "Clean hand mute transition from low E2 to A2 at 138 BPM."], "cited_frets": [{"string": 6, "fret": 0}, {"string": 5, "fret": 0}], "evidence_tags": ["bar:1-12", "meter:7/8(2+2+3)", "meter:7/8(3+2+2)", "pedal:s6f0", "pedal:s5f0"]}, {"id": "drill-lydian-open-stretch", "title": "Lydian #11 Open-String Shift Drill", "move_stolen": "Buying hand-shift time with ringing open strings inside extended voicings", "difficulty": "intermediate", "goal": "Execute the Cmaj7#11/E arpeggio across [Bars 5–8] with zero string buzz and effortless reach to fret 7.", "bars": [5, 8], "tempo_ladder": {"start_bpm": 88, "mid_bpm": 114, "target_bpm": 138}, "steps": ["Loop [Bar 5] slowly, holding open strings 3, 2, and 1 ringing cleanly beneath the fret-3 to fret-4 move.", "Use the ringing open E4 on pulse 6 to glide effortlessly to B4 (fret 7) on pulse 7.", "Alternate between Cmaj7#11/E and Dadd9/E with relaxed wrist alignment."], "transfer_prompt": "Apply the same open-string shift trick to a Gmaj7#11/B or Fmaj7#11 voicing in a 5/8 or 7/8 arpeggio.", "success_criteria": ["Zero muted accidental dead notes on open strings 3, 2, and 1.", "Smooth legato transition into fret 7 across 8 straight repetitions."], "cited_chords": ["Cmaj7#11/E", "Dadd9/E"], "cited_scale_degrees": ["#11"], "cited_frets": [{"string": 5, "fret": 3}, {"string": 4, "fret": 4}, {"string": 1, "fret": 7}], "evidence_tags": ["bar:5-8", "chord:Cmaj7#11/E", "interval:#11", "stretch:4", "technique:slide"]}, {"id": "drill-bar12-climax", "title": "Bar 12 B7#9 Climax & 5-Fret Octave Stretch", "move_stolen": "Executing 16th-note 3+2+2 dominant tension runs into a simultaneous wide octave dyad", "difficulty": "advanced", "goal": "Nail the [Bar 12] 16th-note B7#9 flurry, simultaneous s5f2+s1f7 octave dyad, s2f3 bend/vibrato release, and crisp pulse-7 stab at 138 BPM.", "bars": [12, 12], "tempo_ladder": {"start_bpm": 92, "mid_bpm": 116, "target_bpm": 138}, "steps": ["Isolate the pulse-4 simultaneous octave dyad (s5f2 + s1f7) on [Bar 12] with a relaxed thumb position until both notes ring cleanly without fret buzz.", "Practice the 3+2+2 16th-note contour at 92 BPM, accenting s5f2 (pulse 1), the s5f2+s1f7 dyad (pulse 4), and s1f7 vibrato (pulse 6) with the pull-off to s1f2.", "Add the s2f3 bend and vibrato release leading directly into the final eighth-note B7#9 stab on pulse 7 (s5f2, s4f1, s2f3)."], "transfer_prompt": "Build a 1-bar V7#9 climax in 7/8 (3+2+2) for a minor song in another key, pairing an ascending altered arpeggio with a wide octave accent on pulse 4.", "success_criteria": ["Clean simultaneous attack on s5f2 + s1f7 at 116 BPM with zero muted high E or low B.", "Intonation-accurate s2f3 bend and relaxed vibrato landing squarely on pulse 7 across 5 loops at 138 BPM."], "cited_chords": ["B7#9"], "cited_scale_degrees": ["R", "3", "5", "b7", "#9"], "cited_frets": [{"string": 5, "fret": 2}, {"string": 4, "fret": 1}, {"string": 2, "fret": 3}, {"string": 1, "fret": 7}], "evidence_tags": ["bar:12", "meter:7/8(3+2+2)", "chord:B7#9", "interval:#9", "fret:s5f2", "fret:s1f7", "stretch:6", "technique:bend", "technique:pull_off", "technique:vibrato"]}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  function parseEmbeddedJson(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    try {
+      var raw = (el.textContent || "null").replace(/<\\!--/g, "<!--");
+      return JSON.parse(raw);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function escapeHtml(val) {
+    return String(val === null || val === undefined ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  var FACTS = parseEmbeddedJson("facts-data");
+  var ANALYSIS = parseEmbeddedJson("analysis-data");
+
+  if (!FACTS || !ANALYSIS) {
+    document.getElementById("song-title").textContent = "Unable to load embedded report JSON.";
+    return;
+  }
+
+  var TOTAL_BARS = FACTS.metadata.total_bars;
+  var STRINGS = FACTS.instrument.tuning.strings || [];
+  var STRING_COUNT = FACTS.instrument.string_count || STRINGS.length || 6;
+  var FRET_COUNT = FACTS.instrument.fret_count || 24;
+  var HAS_TAB = Boolean(FACTS.metadata.has_tab_positions);
+
+  var PC_TO_SEMI = {
+    "C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4,
+    "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11
+  };
+  var SEMI_TO_DEGREE = ["R", "b2", "2", "b3", "3", "4", "#11", "5", "b6", "6", "b7", "7"];
+  var ARTIC_BADGE = {
+    "palm_mute": "PM",
+    "hammer_on": "h",
+    "pull_off": "p",
+    "slide": "/",
+    "bend": "b",
+    "vibrato": "~",
+    "let_ring": "lr",
+    "harmonic": "H",
+    "pinch_harmonic": "PH",
+    "dead_note": "x",
+    "tap": "T",
+    "grace_note": "g",
+    "staccato": ".",
+    "tie": "="
+  };
+
+  function intervalFromRootPc(notePc, rootPc, chordSymbol) {
+    var a = PC_TO_SEMI[notePc];
+    var b = PC_TO_SEMI[rootPc];
+    if (a === undefined || b === undefined) return "?";
+    var semi = (a - b + 12) % 12;
+    if (chordSymbol) {
+      if (semi === 3 && /#9/.test(chordSymbol)) return "#9";
+      if (semi === 1 && /b9/.test(chordSymbol)) return "b9";
+      if (semi === 6 && /b5|dim/.test(chordSymbol)) return "b5";
+      if (semi === 8 && /#5|aug/.test(chordSymbol)) return "#5";
+    }
+    return SEMI_TO_DEGREE[semi];
+  }
+
+  var state = {
+    activeStart: 1,
+    activeEnd: Math.min(4, TOTAL_BARS),
+    focusBar: 1,
+    overlay: "intervals",
+    fullNeck: false,
+    intervalRef: "auto",
+    selectedChord: null,
+    selectedEventIdx: null,
+    audioRate: 1.0,
+    showAllTags: false,
+    activeTab: "big-picture"
+  };
+
+  // Web Audio state
+  var audioCtx = null;
+  var activeOscs = [];
+  var playTimers = [];
+  var isPlaying = false;
+
+  function clampBar(b) {
+    var n = parseInt(b, 10);
+    if (!Number.isFinite(n)) return 1;
+    return Math.max(1, Math.min(TOTAL_BARS, n));
+  }
+
+  function formatRangeLabel(s, e) {
+    return s === e ? ("Bar " + s) : ("Bars " + s + "\u2013" + e);
+  }
+
+  function chipHtml(s, e, focusBar) {
+    var start = clampBar(s);
+    var end = clampBar(e);
+    if (end < start) { var t = start; start = end; end = t; }
+    var isActive = (start === state.activeStart && end === state.activeEnd);
+    var focusAttr = focusBar ? (' data-focus-bar="' + clampBar(focusBar) + '"') : "";
+    return (
+      '<button type="button" class="bar-chip' + (isActive ? " active" : "") + '" ' +
+      'data-bar-start="' + start + '" data-bar-end="' + end + '"' + focusAttr + ">" +
+      escapeHtml("[" + formatRangeLabel(start, end) + "]") +
+      "</button>"
+    );
+  }
+
+  function linkInlineBars(text) {
+    var escaped = escapeHtml(text);
+    return escaped.replace(/\[Bars?\s+(\d+)(?:\s*(?:-|\u2013|\u2014)\s*(\d+))?\]/g, function (_m, a, b) {
+      var start = clampBar(a);
+      var end = b ? clampBar(b) : start;
+      if (end < start) { var tmp = start; start = end; end = tmp; }
+      var isActive = (start === state.activeStart && end === state.activeEnd);
+      return (
+        '<button type="button" class="inline-bar-link' + (isActive ? " active" : "") + '" ' +
+        'data-bar-start="' + start + '" data-bar-end="' + end + '">' +
+        escapeHtml("[" + formatRangeLabel(start, end) + "]") +
+        "</button>"
+      );
+    });
+  }
+
+  function renderTags(tags) {
+    if (!Array.isArray(tags) || !tags.length) return "";
+    return (
+      '<details class="ev-drawer">' +
+      "<summary>Verification tags (" + tags.length + ")</summary>" +
+      '<div class="tags-row">' +
+      tags.map(function (t) {
+        return '<span class="ev-tag">' + escapeHtml(t) + "</span>";
+      }).join("") +
+      "</div></details>"
+    );
+  }
+
+  function intervalColor(iv) {
+    if (!iv) return "#6e7681";
+    if (iv === "R" || iv === "1") return "#f0b429";
+    if (iv === "b3" || iv === "3" || iv === "#9") return "#58a6ff";
+    if (iv === "4" || iv === "11" || iv === "5") return "#3fb950";
+    if (iv === "#11" || iv === "#4" || iv === "b5" || iv === "b2" || iv === "b9" || iv === "#5") return "#ff7b72";
+    return "#d2a8ff";
+  }
+
+  function barsOverlap(aStart, aEnd, bStart, bEnd) {
+    return aStart <= bEnd && bStart <= aEnd;
+  }
+
+  function getActiveBars() {
+    return FACTS.bars.slice(state.activeStart - 1, state.activeEnd);
+  }
+
+  function getKeyInfo() {
+    var ke = FACTS.metadata.key_estimate || {};
+    var root = ke.tonic || "E";
+    var mode = (ke.mode || "minor").replace(/_/g, " ");
+    return { root: root, mode: mode };
+  }
+
+  function getPhraseAlignedChords(barsSlice, rangeStart, rangeEnd) {
+    var bySymbol = {};
+    var orderedSymbols = [];
+    barsSlice.forEach(function (b) {
+      (b.harmony.chord_candidates || []).forEach(function (c) {
+        if (!bySymbol[c.symbol]) {
+          bySymbol[c.symbol] = { symbol: c.symbol, root: c.root };
+          orderedSymbols.push(c.symbol);
+        }
+      });
+    });
+
+    var prioritized = [];
+    var seen = {};
+    var exactPhrases = [];
+    var overlapPhrases = [];
+    (ANALYSIS.phrases || []).forEach(function (ph) {
+      if (ph.bars[0] === rangeStart && ph.bars[1] === rangeEnd) exactPhrases.push(ph);
+      else if (barsOverlap(ph.bars[0], ph.bars[1], rangeStart, rangeEnd)) overlapPhrases.push(ph);
+    });
+
+    exactPhrases.concat(overlapPhrases).forEach(function (ph) {
+      (ph.cited_chords || []).forEach(function (sym) {
+        if (bySymbol[sym] && !seen[sym]) {
+          seen[sym] = true;
+          prioritized.push(bySymbol[sym]);
+        }
+      });
+    });
+
+    orderedSymbols.forEach(function (sym) {
+      if (!seen[sym]) {
+        seen[sym] = true;
+        prioritized.push(bySymbol[sym]);
+      }
+    });
+    return prioritized;
+  }
+
+  function getEffectiveIntervalRef() {
+    var keyInfo = getKeyInfo();
+    var mode;
+    if (state.intervalRef === "key") mode = "key";
+    else if (state.intervalRef === "chord") mode = "chord";
+    else mode = (state.activeStart === state.activeEnd) ? "chord" : "key";
+
+    if (mode === "chord") {
+      var chosen = state.selectedChord;
+      if (!chosen) {
+        var focusObj = FACTS.bars[state.focusBar - 1];
+        var focusCands = getPhraseAlignedChords([focusObj], focusObj.bar, focusObj.bar);
+        if (focusCands.length) chosen = focusCands[0];
+        else {
+          var rangeCands = getPhraseAlignedChords(getActiveBars(), state.activeStart, state.activeEnd);
+          if (rangeCands.length) chosen = rangeCands[0];
+        }
+      }
+      if (chosen && PC_TO_SEMI[chosen.root] !== undefined) {
+        return {
+          mode: "chord",
+          rootPc: chosen.root,
+          chordSymbol: chosen.symbol,
+          label: "Ref: Chord " + chosen.symbol
+        };
+      }
+    }
+    return {
+      mode: "key",
+      rootPc: keyInfo.root,
+      chordSymbol: "",
+      label: "Ref: Key " + keyInfo.root + " " + keyInfo.mode
+    };
+  }
+
+  // Header & selector initialization
+  function renderHeader() {
+    var m = FACTS.metadata;
+    var keyInfo = getKeyInfo();
+    var keyStr = (m.key_estimate && m.key_estimate.tonic) ? (keyInfo.root + " " + keyInfo.mode) : "Unknown key";
+    document.getElementById("song-title").textContent = m.title || FACTS.source.slug;
+    document.getElementById("song-subtitle").textContent =
+      (m.artist || "Unknown") + (m.album ? (" \u2022 " + m.album) : "") + " \u2022 Track: " + (m.track_name || "Guitar");
+
+    var pills = [
+      { cls: "accent", text: m.time_signature_initial + " (" + FACTS.bars[0].time_signature.subdivision_label + ")" },
+      { cls: "", text: Math.round(m.tempo_bpm) + " BPM" },
+      { cls: "emerald", text: keyStr },
+      { cls: "", text: FACTS.instrument.tuning.name },
+      { cls: "", text: TOTAL_BARS + " bars" },
+      { cls: HAS_TAB ? "" : "amber", text: HAS_TAB ? ("Fingering: " + m.fingering_source) : "Pitch-only (unmapped)" }
+    ];
+    document.getElementById("meta-pills").innerHTML = pills.map(function (p) {
+      return '<span class="pill ' + p.cls + '">' + escapeHtml(p.text) + "</span>";
+    }).join("");
+
+    document.getElementById("epistemic-detail").textContent =
+      "Epistemic Gate [" + ANALYSIS.epistemic_framing.intent_status + "]: " +
+      ANALYSIS.epistemic_framing.disclaimer;
+  }
+
+  function populateSelector() {
+    var sel = document.getElementById("phrase-select");
+    var phraseRanges = {};
+    var groups = [];
+
+    if (ANALYSIS.phrases && ANALYSIS.phrases.length) {
+      var phOpts = ANALYSIS.phrases.map(function (ph) {
+        phraseRanges[ph.bars[0] + "-" + ph.bars[1]] = true;
+        return (
+          '<option value="' + ph.bars[0] + "-" + ph.bars[1] + ":" + ph.focus_bar + '">' +
+          escapeHtml("[" + formatRangeLabel(ph.bars[0], ph.bars[1]) + "] " + ph.title) +
+          "</option>"
+        );
+      });
+      groups.push('<optgroup label="Phrases">' + phOpts.join("") + "</optgroup>");
+    }
+
+    var secOpts = [];
+    (FACTS.sections || []).forEach(function (sec) {
+      var rKey = sec.bars[0] + "-" + sec.bars[1];
+      if (phraseRanges[rKey]) return;
+      secOpts.push(
+        '<option value="' + rKey + ":" + sec.bars[0] + '">' +
+        escapeHtml(sec.name + " [" + formatRangeLabel(sec.bars[0], sec.bars[1]) + "]") +
+        "</option>"
+      );
+    });
+    if (secOpts.length) {
+      groups.push('<optgroup label="Sections">' + secOpts.join("") + "</optgroup>");
+    }
+
+    var barOpts = FACTS.bars.map(function (b) {
+      var cands = getPhraseAlignedChords([b], b.bar, b.bar);
+      var chord = cands.length ? cands[0].symbol : "Rest";
+      return (
+        '<option value="' + b.bar + "-" + b.bar + ":" + b.bar + '">' +
+        escapeHtml("Bar " + b.bar + " \u2022 " + b.time_signature.label + " (" + b.time_signature.subdivision_label + ") \u2022 " + chord) +
+        "</option>"
+      );
+    });
+    groups.push('<optgroup label="Single Bars">' + barOpts.join("") + "</optgroup>");
+
+    sel.innerHTML = groups.join("");
+  }
+
+  function renderRangeStats() {
+    var slice = getActiveBars();
+    var pedals = [];
+    var maxStretch = 0;
+    var densSum = 0;
+    slice.forEach(function (b) {
+      b.mechanics.open_string_pedals.forEach(function (p) {
+        var lbl = "s" + p.string + "f0 (" + p.pitch + ")";
+        if (pedals.indexOf(lbl) === -1) pedals.push(lbl);
+      });
+      if (b.mechanics.stretch_span > maxStretch) maxStretch = b.mechanics.stretch_span;
+      densSum += b.mechanics.note_density;
+    });
+    var avgDens = slice.length ? (densSum / slice.length).toFixed(2) : "0.00";
+    var focusBarObj = FACTS.bars[state.focusBar - 1];
+    var cands = getPhraseAlignedChords(slice, state.activeStart, state.activeEnd).slice(0, 5);
+    var ref = getEffectiveIntervalRef();
+
+    document.getElementById("active-range-pill").textContent = formatRangeLabel(state.activeStart, state.activeEnd);
+
+    var chordHtml = "";
+    if (cands.length) {
+      chordHtml =
+        '<div class="chord-anchors"><span class="chord-anchors-label">Anchor chord:</span>' +
+        cands.map(function (c) {
+          var isAct = (ref.mode === "chord" && ref.chordSymbol === c.symbol);
+          return (
+            '<button type="button" class="chord-anchor-btn' + (isAct ? " active" : "") + '" ' +
+            'data-chord-symbol="' + escapeHtml(c.symbol) + '" data-chord-root="' + escapeHtml(c.root) + '">' +
+            escapeHtml(c.symbol) +
+            "</button>"
+          );
+        }).join("") +
+        "</div>";
+    }
+
+    document.getElementById("range-stats").innerHTML = [
+      chordHtml,
+      '<span class="range-stat">Focus: Bar ' + state.focusBar + " (" + escapeHtml(focusBarObj.time_signature.subdivision_label) + ")</span>",
+      '<span class="range-stat">Avg dens: ' + escapeHtml(avgDens) + "/q</span>",
+      '<span class="range-stat">Max stretch: ' + maxStretch + " fr</span>",
+      '<span class="range-stat">Pedals: ' + escapeHtml(pedals.join(", ") || "None") + "</span>"
+    ].join("");
+  }
+
+  // Inline HTML5 SVG Fretboard (zero xmlns!)
+  var lastNodeDetails = {};
+
+  function renderFretboard() {
+    var wrap = document.getElementById("fretboard-wrap");
+    var ref = getEffectiveIntervalRef();
+    var keyRoot = getKeyInfo().root;
+
+    var refPill = document.getElementById("ref-mode-pill");
+    refPill.textContent = ref.label;
+    refPill.className = "pill " + (ref.mode === "chord" ? "accent" : "amber");
+
+    var refBtn = document.getElementById("btn-ref-mode");
+    refBtn.textContent = ref.mode === "chord" ? "Ref: Chord" : "Ref: Key";
+    refBtn.setAttribute("aria-pressed", ref.mode === "chord" ? "true" : "false");
+    refBtn.setAttribute("title", "Toggle Key vs. Chord interval reference");
+    refBtn.classList.toggle("active", ref.mode === "chord");
+
+    if (!HAS_TAB) {
+      wrap.classList.remove("full-neck");
+      var pcs = [];
+      getActiveBars().forEach(function (b) {
+        b.harmony.pitch_classes.forEach(function (pc) {
+          if (pcs.indexOf(pc) === -1) pcs.push(pc);
+        });
+      });
+      wrap.innerHTML =
+        '<div class="fallback-box">' +
+        "<strong>Pitch-Only Score (No Tab Positions)</strong><br>" +
+        "Pitch classes in " + escapeHtml(formatRangeLabel(state.activeStart, state.activeEnd)) + ": " +
+        escapeHtml(pcs.join(", ") || "Rest") +
+        "</div>";
+      return;
+    }
+
+    var selectedNodes = {};
+    if (state.selectedEventIdx !== null) {
+      var focusBarObj = FACTS.bars[state.focusBar - 1];
+      var selEv = focusBarObj.events && focusBarObj.events[state.selectedEventIdx];
+      if (selEv && !selEv.is_rest) {
+        selEv.notes.forEach(function (sn) {
+          if (sn.string !== null && sn.fret !== null) {
+            selectedNodes[sn.string + ":" + sn.fret] = true;
+          }
+        });
+      }
+    }
+
+    var slice = getActiveBars();
+    var nodeMap = {};
+    var pedalStrings = {};
+    var frettedMin = 999;
+    var frettedMax = -1;
+
+    slice.forEach(function (b) {
+      b.mechanics.open_string_pedals.forEach(function (p) {
+        pedalStrings[p.string] = p.pitch;
+      });
+      b.events.forEach(function (ev) {
+        ev.notes.forEach(function (n) {
+          if (n.string === null || n.fret === null) return;
+          var key = n.string + ":" + n.fret;
+          if (!nodeMap[key]) {
+            nodeMap[key] = {
+              string: n.string,
+              fret: n.fret,
+              pitch: n.pitch,
+              pitch_class: n.pitch_class,
+              interval: intervalFromRootPc(n.pitch_class, ref.rootPc, ref.chordSymbol),
+              keyDegree: intervalFromRootPc(n.pitch_class, keyRoot, ""),
+              articulations: n.articulations.slice(),
+              count: 1,
+              bars: [b.bar]
+            };
+          } else {
+            nodeMap[key].count += 1;
+            if (nodeMap[key].bars.indexOf(b.bar) === -1) nodeMap[key].bars.push(b.bar);
+            n.articulations.forEach(function (a) {
+              if (nodeMap[key].articulations.indexOf(a) === -1) nodeMap[key].articulations.push(a);
+            });
+          }
+          if (n.fret > 0) {
+            if (n.fret < frettedMin) frettedMin = n.fret;
+            if (n.fret > frettedMax) frettedMax = n.fret;
+          }
+        });
+      });
+    });
+
+    var startFret = 1;
+    var endFret = Math.min(FRET_COUNT, 12);
+    if (state.fullNeck) {
+      wrap.classList.add("full-neck");
+      startFret = 1;
+      endFret = FRET_COUNT;
+    } else {
+      wrap.classList.remove("full-neck");
+      if (frettedMax >= 1) {
+        startFret = Math.max(1, frettedMin - 1);
+        endFret = Math.min(FRET_COUNT, Math.max(startFret + 5, frettedMax + 1));
+      } else {
+        startFret = 1;
+        endFret = 6;
+      }
+    }
+
+    var numFrets = endFret - startFret + 1;
+    var leftPad = 68;
+    var rightPad = 18;
+    var topPad = 28;
+    var bottomPad = 32;
+    var fretW = state.fullNeck ? 37 : Math.max(44, Math.floor(380 / numFrets));
+    var strGap = 34;
+    var width = leftPad + numFrets * fretW + rightPad;
+    var height = topPad + (STRING_COUNT - 1) * strGap + bottomPad;
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Interactive Guitar Fretboard">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#0a0e14"/>');
+
+    var boardY = topPad - 10;
+    var boardH = (STRING_COUNT - 1) * strGap + 20;
+    parts.push('<rect x="' + leftPad + '" y="' + boardY + '" width="' + (numFrets * fretW) + '" height="' + boardH + '" rx="4" fill="#151b24" stroke="#30363d" stroke-width="1"/>');
+
+    if (frettedMax >= frettedMin && frettedMin >= 1) {
+      var sx1 = leftPad + (frettedMin - startFret) * fretW + 2;
+      var sx2 = leftPad + (frettedMax - startFret + 1) * fretW - 2;
+      var spanFrets = frettedMax - frettedMin;
+      parts.push('<rect x="' + sx1 + '" y="' + boardY + '" width="' + Math.max(8, sx2 - sx1) + '" height="' + boardH + '" fill="rgba(88,166,255,0.08)" stroke="#388bfd" stroke-dasharray="4 3" stroke-width="1"/>');
+      parts.push('<text x="' + ((sx1 + sx2) / 2) + '" y="' + (height - 8) + '" fill="#79c0ff" font-size="10" text-anchor="middle" font-family="monospace">Span ' + spanFrets + ' fr (' + frettedMin + '\u2013' + frettedMax + ')</text>');
+    }
+
+    var inlays = { 3: 1, 5: 1, 7: 1, 9: 1, 12: 2, 15: 1, 17: 1, 19: 1, 21: 1, 24: 2 };
+    for (var f = startFret; f <= endFret; f++) {
+      var fx = leftPad + (f - startFret + 1) * fretW;
+      parts.push('<line x1="' + fx + '" y1="' + boardY + '" x2="' + fx + '" y2="' + (boardY + boardH) + '" stroke="#3b4452" stroke-width="1.4"/>');
+      var cx = fx - fretW / 2;
+      parts.push('<text x="' + cx + '" y="16" fill="#9da7b3" font-size="10" text-anchor="middle" font-family="monospace">' + f + "</text>");
+      if (inlays[f] === 1) {
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH / 2) + '" r="4" fill="#222a36"/>');
+      } else if (inlays[f] === 2) {
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH * 0.3) + '" r="4" fill="#222a36"/>');
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH * 0.7) + '" r="4" fill="#222a36"/>');
+      }
+    }
+
+    parts.push('<line x1="' + leftPad + '" y1="' + boardY + '" x2="' + leftPad + '" y2="' + (boardY + boardH) + '" stroke="' + (startFret === 1 ? "#c9d1d9" : "#3b4452") + '" stroke-width="' + (startFret === 1 ? "4" : "1.5") + '"/>');
+
+    for (var sIdx = 0; sIdx < STRING_COUNT; sIdx++) {
+      var sNum = sIdx + 1;
+      var sy = topPad + sIdx * strGap;
+      var sw = 1.0 + sIdx * 0.38;
+      var sMeta = STRINGS[sIdx] || { note: "S" + sNum };
+      var isPedal = Boolean(pedalStrings[sNum]);
+      parts.push('<line x1="' + leftPad + '" y1="' + sy + '" x2="' + (leftPad + numFrets * fretW) + '" y2="' + sy + '" stroke="' + (isPedal ? "#56d4dd" : "#566070") + '" stroke-width="' + sw.toFixed(2) + '"/>');
+      parts.push('<text x="10" y="' + (sy + 4) + '" fill="' + (isPedal ? "#56d4dd" : "#9da7b3") + '" font-size="11" font-family="monospace">' + escapeHtml(sNum + " " + sMeta.note) + "</text>");
+    }
+
+    var hasEvFilter = state.selectedEventIdx !== null;
+    lastNodeDetails = {};
+    Object.keys(nodeMap).forEach(function (k) {
+      var n = nodeMap[k];
+      var y = topPad + (n.string - 1) * strGap;
+      var x;
+      if (n.fret === 0) {
+        x = leftPad - 16;
+      } else {
+        if (n.fret < startFret || n.fret > endFret) return;
+        x = leftPad + (n.fret - startFret + 0.5) * fretW;
+      }
+      var col = intervalColor(n.interval);
+      var lbl = state.overlay === "intervals" ? n.interval : (state.overlay === "notes" ? n.pitch_class : String(n.fret));
+      var nodeId = "s" + n.string + "f" + n.fret;
+      lastNodeDetails[nodeId] = n;
+      var isPedalRing = (n.fret === 0 && pedalStrings[n.string]);
+      var isSelectedEv = hasEvFilter && Boolean(selectedNodes[k]);
+      var nodeOpacity = (hasEvFilter && !isSelectedEv) ? ' opacity="0.32"' : "";
+      parts.push(
+        '<g class="svg-node" data-node-id="' + escapeHtml(nodeId) + '" ' +
+        'data-pc="' + escapeHtml(n.pitch_class) + '" data-interval="' + escapeHtml(n.interval) + '"' + nodeOpacity + ">"
+      );
+      parts.push('<circle cx="' + x + '" cy="' + y + '" r="17" fill="transparent"/>');
+      if (isSelectedEv) {
+        parts.push('<circle cx="' + x + '" cy="' + y + '" r="15" fill="none" stroke="#e6edf3" stroke-width="2.2"/>');
+      } else if (isPedalRing) {
+        parts.push('<circle cx="' + x + '" cy="' + y + '" r="14" fill="none" stroke="#56d4dd" stroke-width="2" stroke-dasharray="3 2"/>');
+      }
+      parts.push('<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + (n.fret === 0 ? "#0a0e14" : col) + '" stroke="' + (n.fret === 0 ? col : "#0d1117") + '" stroke-width="2.2"/>');
+      parts.push('<text x="' + x + '" y="' + (y + 3.8) + '" fill="' + (n.fret === 0 ? col : "#0d1117") + '" font-size="' + (lbl.length >= 3 ? "8.2" : "10") + '" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(lbl) + "</text>");
+      parts.push("</g>");
+    });
+
+    parts.push("</svg>");
+    wrap.innerHTML = parts.join("");
+  }
+
+  // Inline HTML5 SVG Odd-Meter Subdivision Strip
+  function renderSubdivisionStrip() {
+    var b = FACTS.bars[state.focusBar - 1];
+    var ts = b.time_signature;
+    document.getElementById("subdiv-pill").textContent =
+      "Bar " + b.bar + " \u2022 " + ts.label + " (" + ts.subdivision_label + ")";
+
+    var num = ts.numerator;
+    var den = ts.denominator;
+    var groups = ts.subdivision_groups;
+    var accents = {};
+    ts.accent_positions.forEach(function (a) { accents[a] = true; });
+
+    var pulseCounts = {};
+    var pulseQ = 4 / den;
+    b.events.forEach(function (ev) {
+      if (ev.is_rest || !ev.notes.length) return;
+      var pIdx = Math.min(num, Math.max(1, Math.floor(ev.offset_quarters / pulseQ + 0.001) + 1));
+      pulseCounts[pIdx] = (pulseCounts[pIdx] || 0) + ev.notes.length;
+    });
+
+    var padX = 16;
+    var slotW = Math.max(38, Math.min(54, Math.floor(380 / Math.max(1, num))));
+    var width = padX * 2 + num * slotW;
+    var height = 104;
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Odd-meter subdivision bracket strip">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#0a0e14"/>');
+
+    var pCursor = 1;
+    var palette = ["#58a6ff", "#f0b429", "#3fb950", "#d2a8ff", "#56d4dd"];
+    groups.forEach(function (gLen, gIdx) {
+      var xStart = padX + (pCursor - 1) * slotW + 3;
+      var xEnd = padX + (pCursor - 1 + gLen) * slotW - 3;
+      var mid = (xStart + xEnd) / 2;
+      var gColor = palette[gIdx % palette.length];
+      parts.push('<path d="M ' + xStart + " 30 L " + xStart + " 20 L " + xEnd + " 20 L " + xEnd + ' 30" fill="none" stroke="' + gColor + '" stroke-width="2"/>');
+      parts.push('<text x="' + mid + '" y="14" fill="' + gColor + '" font-size="11" font-weight="700" text-anchor="middle" font-family="monospace">' + gLen + "</text>");
+      for (var k = 0; k < gLen; k++) {
+        var pNum = pCursor + k;
+        var px = padX + (pNum - 1) * slotW + 3;
+        var pw = slotW - 6;
+        var isAcc = Boolean(accents[pNum]);
+        var hits = pulseCounts[pNum] || 0;
+        parts.push('<rect x="' + px + '" y="36" width="' + pw + '" height="48" rx="6" fill="' + (isAcc ? "rgba(240,180,41,0.16)" : "#151b24") + '" stroke="' + (isAcc ? gColor : "#30363d") + '" stroke-width="' + (isAcc ? "2" : "1") + '"/>');
+        parts.push('<text x="' + (px + pw / 2) + '" y="56" fill="' + (isAcc ? "#e6edf3" : "#9da7b3") + '" font-size="12" font-weight="' + (isAcc ? "700" : "500") + '" text-anchor="middle" font-family="monospace">' + pNum + "</text>");
+        if (hits > 0) {
+          var dots = Math.min(3, hits);
+          for (var d = 0; d < dots; d++) {
+            var dotX = px + pw / 2 + (d - (dots - 1) / 2) * 8;
+            parts.push('<circle cx="' + dotX + '" cy="72" r="3" fill="' + gColor + '"/>');
+          }
+        }
+        if (isAcc) {
+          parts.push('<text x="' + (px + pw / 2) + '" y="96" fill="' + gColor + '" font-size="9" font-weight="700" text-anchor="middle" font-family="monospace">&gt;</text>');
+        }
+      }
+      pCursor += gLen;
+    });
+
+    parts.push("</svg>");
+    document.getElementById("subdivision-wrap").innerHTML = parts.join("");
+  }
+
+  // Inline HTML5 SVG Focus-Bar Mini-TAB Strip (zero xmlns!)
+  function renderMiniTab() {
+    var wrap = document.getElementById("minitab-wrap");
+    var b = FACTS.bars[state.focusBar - 1];
+    var events = b.events || [];
+    if (!events.length) {
+      wrap.innerHTML = '<div class="fallback-box">No note events in Bar ' + b.bar + ".</div>";
+      return;
+    }
+    if (!HAS_TAB) {
+      var pitchSummary = events.map(function (ev) {
+        return ev.is_rest ? "rest" : ev.notes.map(function (n) { return n.pitch; }).join("+");
+      }).join(" \u00b7 ");
+      wrap.innerHTML = '<div class="fallback-box"><strong>Pitch-Only Events (Bar ' + b.bar + "):</strong> " + escapeHtml(pitchSummary) + "</div>";
+      return;
+    }
+
+    var ref = getEffectiveIntervalRef();
+    var leftPad = 46;
+    var rightPad = 14;
+    var topPad = 24;
+    var strGap = 19;
+    var bottomPad = 34;
+    var minWidth = 440;
+    var width = Math.max(minWidth, leftPad + events.length * 29 + rightPad);
+    var colW = (width - leftPad - rightPad) / Math.max(1, events.length);
+    var height = topPad + (STRING_COUNT - 1) * strGap + bottomPad;
+    var palette = ["#58a6ff", "#f0b429", "#3fb950", "#d2a8ff", "#56d4dd"];
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Focus bar ' + b.bar + ' chronological mini TAB">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#0a0e14"/>');
+
+    // Strings
+    for (var sIdx = 0; sIdx < STRING_COUNT; sIdx++) {
+      var sNum = sIdx + 1;
+      var rowY = topPad + sIdx * strGap;
+      var sMeta = STRINGS[sIdx] || { note: "S" + sNum };
+      parts.push('<line x1="' + leftPad + '" y1="' + rowY + '" x2="' + (width - rightPad) + '" y2="' + rowY + '" stroke="#30363d" stroke-width="1"/>');
+      parts.push('<text x="8" y="' + (rowY + 3.5) + '" fill="#9da7b3" font-size="9.5" font-family="monospace">' + escapeHtml(sNum + " " + sMeta.note) + "</text>");
+    }
+
+    // Event columns
+    var lastGroup = -1;
+    events.forEach(function (ev, idx) {
+      var colX = leftPad + idx * colW;
+      var midX = colX + colW / 2;
+      var gIdx = (ev.group_index !== undefined && ev.group_index !== null) ? ev.group_index : 0;
+      var gColor = palette[gIdx % palette.length];
+      var isSel = (state.selectedEventIdx === idx);
+
+      if (idx > 0 && gIdx !== lastGroup) {
+        parts.push('<line x1="' + colX + '" y1="6" x2="' + colX + '" y2="' + (height - 16) + '" stroke="' + gColor + '" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.7"/>');
+      }
+      lastGroup = gIdx;
+
+      parts.push('<g class="svg-tab-ev' + (isSel ? " selected" : "") + '" data-ev-idx="' + idx + '" role="button" aria-label="Bar ' + b.bar + ' event ' + (idx + 1) + '">');
+      parts.push('<rect class="ev-bg" x="' + colX + '" y="2" width="' + colW + '" height="' + (height - 4) + '" rx="4"/>');
+
+      var hasAcc = false;
+      var badgeSet = {};
+      var badges = [];
+      if (!ev.is_rest) {
+        (ev.notes || []).forEach(function (n) {
+          (n.articulations || []).forEach(function (art) {
+            if (art === "accent") { hasAcc = true; return; }
+            var tok = ARTIC_BADGE[art];
+            if (tok && !badgeSet[tok]) {
+              badgeSet[tok] = true;
+              badges.push(tok);
+            }
+          });
+          if (n.string === null || n.fret === null) return;
+          var noteY = topPad + (n.string - 1) * strGap;
+          var iv = intervalFromRootPc(n.pitch_class, ref.rootPc, ref.chordSymbol);
+          var noteCol = intervalColor(iv);
+          var fretStr = String(n.fret);
+          var boxW = fretStr.length > 1 ? 18 : 14;
+          parts.push('<rect x="' + (midX - boxW / 2) + '" y="' + (noteY - 7) + '" width="' + boxW + '" height="14" rx="3" fill="#151b24" stroke="' + noteCol + '" stroke-width="1"/>');
+          parts.push('<text x="' + midX + '" y="' + (noteY + 3.5) + '" fill="' + noteCol + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(fretStr) + "</text>");
+        });
+      } else {
+        var restY = topPad + ((STRING_COUNT - 1) * strGap) / 2;
+        parts.push('<text x="' + midX + '" y="' + (restY + 3) + '" fill="#6e7681" font-size="9" text-anchor="middle" font-family="monospace">\u2014</text>');
+      }
+
+      if (hasAcc) {
+        parts.push('<text x="' + midX + '" y="12" fill="' + gColor + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="monospace">&gt;</text>');
+      }
+
+      if (badges.length) {
+        var badgeTxt = badges.slice(0, 2).join("");
+        parts.push('<text x="' + midX + '" y="' + (height - 17) + '" fill="#9da7b3" font-size="7.8" text-anchor="middle" font-family="monospace">' + escapeHtml(badgeTxt) + "</text>");
+      }
+
+      var offNum = Number(ev.offset_quarters || 0);
+      var offLbl = (offNum === Math.floor(offNum)) ? String(offNum) : String(offNum).replace(/^0\./, ".");
+      parts.push('<text x="' + midX + '" y="' + (height - 5) + '" fill="#6e7681" font-size="7.5" text-anchor="middle" font-family="monospace">' + escapeHtml(offLbl) + "</text>");
+      parts.push("</g>");
+    });
+
+    parts.push("</svg>");
+    wrap.innerHTML = parts.join("");
+  }
+
+  // Offline Web Audio Synth Preview
+  function setAudioStatus(msg) {
+    var el = document.getElementById("audio-status");
+    if (el) el.textContent = msg || "";
+  }
+
+  function stopFocusBar() {
+    isPlaying = false;
+    while (playTimers.length) {
+      clearTimeout(playTimers.pop());
+    }
+    while (activeOscs.length) {
+      var osc = activeOscs.pop();
+      try { osc.stop(); } catch (_err) {}
+    }
+    document.querySelectorAll(".svg-tab-ev.playing").forEach(function (g) {
+      g.classList.remove("playing");
+    });
+    var btn = document.getElementById("btn-play-bar");
+    if (btn) {
+      btn.textContent = "\u25b6 Play Bar";
+      btn.classList.remove("active");
+    }
+    setAudioStatus("");
+  }
+
+  function playFocusBar() {
+    stopFocusBar();
+    var AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) {
+      setAudioStatus("Audio unavailable");
+      return;
+    }
+    var b = FACTS.bars[state.focusBar - 1];
+    var events = b.events || [];
+    if (!events.length) {
+      setAudioStatus("No events");
+      return;
+    }
+    try {
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (_err) {
+      setAudioStatus("Audio blocked");
+      return;
+    }
+
+    isPlaying = true;
+    var btn = document.getElementById("btn-play-bar");
+    btn.textContent = "\u25a0 Stop";
+    btn.classList.add("active");
+
+    var bpm = (b.tempo_bpm || FACTS.metadata.tempo_bpm || 120) * state.audioRate;
+    var secPerQ = 60 / bpm;
+    var now = audioCtx.currentTime + 0.04;
+    var maxEndSec = 0;
+
+    setAudioStatus(Math.round(bpm) + " BPM (" + state.audioRate + "x)");
+
+    events.forEach(function (ev, idx) {
+      var startOffSec = (ev.offset_quarters || 0) * secPerQ;
+      var durSec = Math.max(0.08, (ev.duration_quarters || 0.25) * secPerQ);
+      if (startOffSec + durSec > maxEndSec) maxEndSec = startOffSec + durSec;
+
+      var tStartMs = Math.max(0, Math.round(startOffSec * 1000) + 35);
+      playTimers.push(setTimeout(function () {
+        document.querySelectorAll(".svg-tab-ev.playing").forEach(function (g) {
+          g.classList.remove("playing");
+        });
+        var colEl = document.querySelector('.svg-tab-ev[data-ev-idx="' + idx + '"]');
+        if (colEl) colEl.classList.add("playing");
+      }, tStartMs));
+
+      if (ev.is_rest || !ev.notes.length) return;
+      var noteStart = now + startOffSec;
+      ev.notes.forEach(function (n) {
+        if (typeof n.midi !== "number") return;
+        var arts = n.articulations || [];
+        var isPM = arts.indexOf("palm_mute") !== -1;
+        var isLR = arts.indexOf("let_ring") !== -1;
+        var isAcc = arts.indexOf("accent") !== -1;
+        var ringDur = isPM ? Math.min(durSec, 0.22) : (isLR ? Math.max(durSec, 0.65) : Math.max(durSec, 0.26));
+        var freq = 440 * Math.pow(2, (n.midi - 69) / 12);
+
+        try {
+          var osc = audioCtx.createOscillator();
+          var filt = audioCtx.createBiquadFilter();
+          var gain = audioCtx.createGain();
+          osc.type = isPM ? "triangle" : "sawtooth";
+          osc.frequency.setValueAtTime(freq, noteStart);
+          filt.type = "lowpass";
+          filt.frequency.setValueAtTime(isPM ? 900 : (isLR ? 2600 : 1850), noteStart);
+          filt.frequency.exponentialRampToValueAtTime(isPM ? 320 : 620, noteStart + ringDur);
+          var peak = (isAcc ? 0.16 : 0.11) / Math.max(1, Math.sqrt(ev.notes.length));
+          gain.gain.setValueAtTime(0.0001, noteStart);
+          gain.gain.linearRampToValueAtTime(peak, noteStart + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + ringDur);
+          osc.connect(filt);
+          filt.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(noteStart);
+          osc.stop(noteStart + ringDur + 0.02);
+          activeOscs.push(osc);
+        } catch (_oscErr) {}
+      });
+    });
+
+    playTimers.push(setTimeout(function () {
+      stopFocusBar();
+    }, Math.round((maxEndSec + 0.3) * 1000)));
+  }
+
+  // Inline HTML5 SVG Tension & Density Curve
+  function renderTensionCurve() {
+    var width = 460;
+    var height = 148;
+    var padL = 32;
+    var padR = 14;
+    var padT = 18;
+    var padB = 28;
+    var plotW = width - padL - padR;
+    var plotH = height - padT - padB;
+    var n = FACTS.bars.length;
+    var maxDens = 1;
+    FACTS.bars.forEach(function (b) {
+      if (b.mechanics.note_density > maxDens) maxDens = b.mechanics.note_density;
+    });
+
+    function xFor(idx) {
+      if (n <= 1) return padL + plotW / 2;
+      return padL + (idx / (n - 1)) * plotW;
+    }
+
+    var bandW = n > 1 ? plotW / (n - 1) : plotW;
+    var bx1 = Math.max(padL, xFor(state.activeStart - 1) - bandW * 0.45);
+    var bx2 = Math.min(padL + plotW, xFor(state.activeEnd - 1) + bandW * 0.45);
+
+    var tensionPairs = [];
+    var densPairs = [];
+    FACTS.bars.forEach(function (b, idx) {
+      var x = xFor(idx);
+      var tensY = padT + (1 - Math.min(1, b.mechanics.tension_score)) * plotH;
+      var densY = padT + (1 - b.mechanics.note_density / maxDens) * plotH;
+      tensionPairs.push(x.toFixed(1) + "," + tensY.toFixed(1));
+      densPairs.push(x.toFixed(1) + "," + densY.toFixed(1));
+    });
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Bar tension and density curve">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#0a0e14"/>');
+    parts.push('<rect x="' + bx1.toFixed(1) + '" y="' + padT + '" width="' + Math.max(10, bx2 - bx1).toFixed(1) + '" height="' + plotH + '" fill="rgba(88,166,255,0.16)" stroke="#58a6ff" stroke-width="1"/>');
+
+    [0, 0.5, 1].forEach(function (val) {
+      var gy = padT + (1 - val) * plotH;
+      parts.push('<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#212834" stroke-width="1"/>');
+      parts.push('<text x="6" y="' + (gy + 3).toFixed(1) + '" fill="#6e7681" font-size="9" font-family="monospace">' + val.toFixed(1) + "</text>");
+    });
+
+    if (n > 1) {
+      parts.push('<polyline fill="none" stroke="#56d4dd" stroke-width="2" stroke-dasharray="4 3" points="' + densPairs.join(" ") + '"/>');
+      parts.push('<polyline fill="none" stroke="#ff7b72" stroke-width="2.4" points="' + tensionPairs.join(" ") + '"/>');
+    }
+
+    FACTS.bars.forEach(function (b, idx) {
+      var x = xFor(idx);
+      var tensY = padT + (1 - Math.min(1, b.mechanics.tension_score)) * plotH;
+      var inRange = b.bar >= state.activeStart && b.bar <= state.activeEnd;
+      var isFocus = b.bar === state.focusBar;
+      var showLabel = n <= 16 || b.bar === 1 || b.bar === n || b.bar % 4 === 0 || isFocus;
+      parts.push('<circle cx="' + x.toFixed(1) + '" cy="' + tensY.toFixed(1) + '" r="' + (isFocus ? "5.2" : (inRange ? "3.8" : "2.6")) + '" fill="' + (isFocus ? "#f0b429" : "#ff7b72") + '"/>');
+      if (showLabel) {
+        parts.push('<text x="' + x.toFixed(1) + '" y="' + (height - 8) + '" fill="' + (isFocus ? "#f0b429" : "#9da7b3") + '" font-size="9" text-anchor="middle" font-family="monospace">' + b.bar + "</text>");
+      }
+      var hitX = Math.max(padL - 8, x - bandW / 2);
+      parts.push('<rect class="svg-bar-hit" data-bar="' + b.bar + '" x="' + hitX.toFixed(1) + '" y="' + padT + '" width="' + Math.max(14, bandW).toFixed(1) + '" height="' + (plotH + padB) + '" fill="transparent"/>');
+    });
+
+    parts.push('<text x="' + (width - padR) + '" y="12" fill="#ff7b72" font-size="9" text-anchor="end" font-family="monospace">\u2014 Tension  -- Density</text>');
+    parts.push("</svg>");
+    document.getElementById("tension-wrap").innerHTML = parts.join("");
+  }
+
+  // Render the 5 report tabs ONCE at initialization (in-place highlight sync avoids scroll jumps)
+  function cardWrap(start, end, inner) {
+    var hl = barsOverlap(start, end, state.activeStart, state.activeEnd) ? " synced-highlight" : "";
+    return '<article class="item-card' + hl + '" data-card-start="' + start + '" data-card-end="' + end + '">' + inner + "</article>";
+  }
+
+  function renderTabsOnce() {
+    // Tab 1: Big Picture
+    var bp = ANALYSIS.big_picture;
+    var rg = ANALYSIS.rhythm_groove;
+    var t1 = '<div class="one-liner">' + linkInlineBars(bp.one_liner) + "</div>";
+    t1 += '<h3 class="sub-heading">Macro Form</h3>';
+    bp.macro_form.forEach(function (sec) {
+      var matchPh = (ANALYSIS.phrases || []).find(function (ph) {
+        return (sec.section_id && ph.section_id === sec.section_id) ||
+          (ph.bars && ph.bars[0] === sec.bars[0] && ph.bars[1] === sec.bars[1]);
+      });
+      var secFocusBar = (matchPh && matchPh.focus_bar) ? matchPh.focus_bar : sec.bars[0];
+      t1 += cardWrap(sec.bars[0], sec.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(sec.label) + "</h4>" + chipHtml(sec.bars[0], sec.bars[1], secFocusBar) + "</div>" +
+        '<div class="kv-grid">' +
+        '<div class="kv-box"><span class="kv-label">Harmonic Center</span>' + escapeHtml(sec.harmonic_center) + "</div>" +
+        '<div class="kv-box"><span class="kv-label">Meter</span>' + escapeHtml(sec.meter_summary) + "</div>" +
+        "</div>" +
+        "<p><strong>Function:</strong> " + linkInlineBars(sec.function) + "</p>" +
+        "<p><strong>Tension Role:</strong> " + linkInlineBars(sec.tension_role) + "</p>" +
+        renderTags(sec.evidence_tags)
+      );
+    });
+    t1 += '<h3 class="sub-heading">Tension Arc &amp; Odd-Meter Pulse</h3>';
+    var ta = bp.tension_arc;
+    t1 += cardWrap(ta.bars[0], ta.bars[1],
+      '<div class="item-header"><h4 class="item-title">Peak Tension: Bar ' + ta.peak_bar + "</h4>" + chipHtml(ta.bars[0], ta.bars[1], ta.peak_bar) + "</div>" +
+      "<p>" + linkInlineBars(ta.summary) + "</p>" +
+      '<div class="groove-callout"><strong>Groove Overview (' + escapeHtml(rg.overview.primary_meter + " \u2022 " + rg.overview.primary_subdivision) + "):</strong> " +
+      linkInlineBars(rg.overview.summary) + " <em>(" + escapeHtml(rg.overview.groove_feel) + ")</em></div>" +
+      renderTags(ta.evidence_tags)
+    );
+    t1 += '<h3 class="sub-heading">Key Musical Ideas</h3>';
+    bp.key_ideas.forEach(function (ki) {
+      var bCls = ki.epistemic_status === "observed_fact" ? "fact" : "hypothesis";
+      t1 += cardWrap(ki.bars[0], ki.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(ki.title) + '</h4><div><span class="badge ' + bCls + '">' + escapeHtml(ki.epistemic_status.replace("_", " ")) + "</span> " + chipHtml(ki.bars[0], ki.bars[1]) + "</div></div>" +
+        "<p>" + linkInlineBars(ki.claim) + "</p>" +
+        renderTags(ki.evidence_tags)
+      );
+    });
+    document.getElementById("tab-big-picture").innerHTML = t1;
+
+    // Tab 2: Phrase Walkthrough
+    var t2 = "";
+    ANALYSIS.phrases.forEach(function (ph) {
+      var chText = ph.cited_chords.length ? ph.cited_chords.join(" \u2192 ") : "No chord candidates";
+      var rnText = ph.roman_numerals.length ? ph.roman_numerals.join(" \u2192 ") : "\u2014";
+      t2 += cardWrap(ph.bars[0], ph.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(ph.title) + "</h4>" + chipHtml(ph.bars[0], ph.bars[1], ph.focus_bar) + "</div>" +
+        '<div class="kv-grid">' +
+        '<div class="kv-box"><span class="kv-label">Tonal Center</span>' + escapeHtml(ph.tonal_center) + "</div>" +
+        '<div class="kv-box"><span class="kv-label">Focus Bar</span>Bar ' + ph.focus_bar + "</div>" +
+        '<div class="kv-box"><span class="kv-label">Chords</span><code>' + escapeHtml(chText) + "</code></div>" +
+        '<div class="kv-box"><span class="kv-label">Roman Numerals</span><code>' + escapeHtml(rnText) + "</code></div>" +
+        "</div>" +
+        "<p><strong>Degrees:</strong> <code>" + escapeHtml(ph.cited_scale_degrees.join(", ") || "\u2014") + "</code></p>" +
+        "<p><strong>Voice Leading:</strong> " + linkInlineBars(ph.voice_leading_summary) + "</p>" +
+        '<div class="groove-callout"><strong>Meter &amp; Subdivision:</strong> ' + linkInlineBars(ph.meter_subdivision_note) + "</div>" +
+        "<p><strong>Takeaway:</strong> " + linkInlineBars(ph.pedagogy_takeaway) + "</p>" +
+        renderTags(ph.evidence_tags)
+      );
+    });
+    t2 += '<h3 class="sub-heading">Rhythm &amp; Subdivision Passages</h3>';
+    rg.passages.forEach(function (rp) {
+      t2 += cardWrap(rp.bars[0], rp.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(rp.title) + "</h4>" + chipHtml(rp.bars[0], rp.bars[1]) + "</div>" +
+        "<p><strong>Meter:</strong> <code>" + escapeHtml(rp.time_signature + " (" + rp.subdivision_label + ")") + "</code> \u2014 " + escapeHtml(rp.accent_feel) + "</p>" +
+        "<p>" + linkInlineBars(rp.picking_or_groove_note) + "</p>" +
+        renderTags(rp.evidence_tags)
+      );
+    });
+    document.getElementById("tab-phrases").innerHTML = t2;
+
+    // Tab 3: Composer's Mind & Counterfactuals
+    var cm = ANALYSIS.composers_mind;
+    var t3 = '<h2 class="panel-title-main">Composer\'s Mind &amp; Counterfactuals</h2>';
+    t3 += '<h3 class="sub-heading">Problem \u2192 Solution Hypotheses</h3>';
+    cm.hypotheses.forEach(function (h) {
+      t3 += cardWrap(h.bars[0], h.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(h.title) + '</h4><div><span class="badge hypothesis">compositional hypothesis</span> ' + chipHtml(h.bars[0], h.bars[1]) + "</div></div>" +
+        "<p><strong>Problem:</strong> " + linkInlineBars(h.problem) + "</p>" +
+        "<p><strong>Solution:</strong> " + linkInlineBars(h.solution) + "</p>" +
+        "<p><strong>Why It Works:</strong> " + linkInlineBars(h.why_it_works) + "</p>" +
+        renderTags(h.evidence_tags)
+      );
+    });
+    t3 += '<h3 class="sub-heading">What If? Counterfactual Comparisons</h3>';
+    cm.counterfactuals.forEach(function (cf) {
+      t3 += cardWrap(cf.bars[0], cf.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(cf.question) + '</h4><div><span class="badge counterfactual">counterfactual hypothesis</span> ' + chipHtml(cf.bars[0], cf.bars[1]) + "</div></div>" +
+        '<div class="kv-grid">' +
+        '<div class="kv-box"><span class="kv-label">Actual Score Choice</span>' + linkInlineBars(cf.actual_choice) + "</div>" +
+        '<div class="kv-box"><span class="kv-label">Hypothetical Alternative</span>' + linkInlineBars(cf.alternative_move) + "</div>" +
+        "</div>" +
+        "<p><strong>Effect Comparison:</strong> " + linkInlineBars(cf.effect_comparison) + "</p>" +
+        renderTags(cf.evidence_tags)
+      );
+    });
+    t3 += '<h3 class="sub-heading">Genre Idiom vs. Subversion</h3>';
+    cm.idiom_vs_subversion.forEach(function (iv) {
+      t3 += cardWrap(iv.bars[0], iv.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(iv.genre_expectation) + '</h4><div><span class="badge hypothesis">compositional hypothesis</span> ' + chipHtml(iv.bars[0], iv.bars[1]) + "</div></div>" +
+        "<p><strong>Actual Move:</strong> " + linkInlineBars(iv.actual_move) + "</p>" +
+        "<p><strong>Subversion Effect:</strong> " + linkInlineBars(iv.subversion_effect) + "</p>" +
+        renderTags(iv.evidence_tags)
+      );
+    });
+    document.getElementById("tab-composers-mind").innerHTML = t3;
+
+    // Tab 4: Guitar Mechanics
+    var gm = ANALYSIS.guitar_mechanics;
+    var taMech = gm.tuning_and_architecture;
+    var t4 = '<h3 class="sub-heading">Tuning &amp; Neck Architecture</h3>';
+    t4 += cardWrap(taMech.bars[0], taMech.bars[1],
+      '<div class="item-header"><h4 class="item-title">' + escapeHtml(taMech.tuning_name) + "</h4>" + chipHtml(taMech.bars[0], taMech.bars[1]) + "</div>" +
+      "<p>" + linkInlineBars(taMech.summary) + "</p>" +
+      "<p><strong>Open-String Affordances:</strong> " + linkInlineBars(taMech.open_string_affordances) + "</p>" +
+      renderTags(taMech.evidence_tags)
+    );
+    if (gm.open_string_pedals.length) {
+      t4 += '<h3 class="sub-heading">Open-String Pedals</h3>';
+      gm.open_string_pedals.forEach(function (p) {
+        t4 += cardWrap(p.bars[0], p.bars[1],
+          '<div class="item-header"><h4 class="item-title">String ' + p.string + " (" + escapeHtml(p.pitch) + " open)</h4>" + chipHtml(p.bars[0], p.bars[1]) + "</div>" +
+          "<p><strong>Harmonic Role:</strong> " + linkInlineBars(p.harmonic_role) + "</p>" +
+          "<p><strong>Execution Tip:</strong> " + linkInlineBars(p.execution_tip) + "</p>" +
+          renderTags(p.evidence_tags)
+        );
+      });
+    }
+    t4 += '<h3 class="sub-heading">Fretboard Shape Families</h3>';
+    gm.shape_families.forEach(function (sf) {
+      var posText = sf.positions.length
+        ? sf.positions.map(function (pos) { return "s" + pos.string + "f" + pos.fret + "(" + pos.interval + ")"; }).join(" ")
+        : "Unmapped (pitch-only)";
+      t4 += cardWrap(sf.bars[0], sf.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(sf.name) + "</h4>" + chipHtml(sf.bars[0], sf.bars[1]) + "</div>" +
+        "<p>" + linkInlineBars(sf.description) + "</p>" +
+        '<p><strong>Fret Window:</strong> <code>' + sf.fret_window[0] + "\u2013" + sf.fret_window[1] + "</code> \u2022 <strong>Positions:</strong> <code>" + escapeHtml(posText) + "</code></p>" +
+        renderTags(sf.evidence_tags)
+      );
+    });
+    t4 += '<h3 class="sub-heading">Ergonomics &amp; Articulations</h3>';
+    gm.ergonomic_notes.forEach(function (en) {
+      var techText = (en.techniques && en.techniques.length) ? en.techniques.join(", ") : "standard";
+      var strText = (en.max_stretch_frets !== undefined) ? (" \u2022 Max stretch: " + en.max_stretch_frets + " fr") : "";
+      t4 += cardWrap(en.bars[0], en.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(en.topic) + "</h4>" + chipHtml(en.bars[0], en.bars[1]) + "</div>" +
+        "<p>" + linkInlineBars(en.detail) + "</p>" +
+        "<p><strong>Solution:</strong> " + linkInlineBars(en.fingering_solution) + "</p>" +
+        '<p class="muted" style="font-size:0.82rem">Techniques: <code>' + escapeHtml(techText) + "</code>" + escapeHtml(strText) + "</p>" +
+        renderTags(en.evidence_tags)
+      );
+    });
+    document.getElementById("tab-mechanics").innerHTML = t4;
+
+    // Tab 5: Practice Drills
+    var t5 = "";
+    ANALYSIS.practice_drills.forEach(function (pd) {
+      var tl = pd.tempo_ladder;
+      var stepsHtml = pd.steps.map(function (st) { return "<li>" + linkInlineBars(st) + "</li>"; }).join("");
+      var critHtml = pd.success_criteria.map(function (cr) { return "<li>" + escapeHtml(cr) + "</li>"; }).join("");
+      t5 += cardWrap(pd.bars[0], pd.bars[1],
+        '<div class="item-header"><h4 class="item-title">' + escapeHtml(pd.title) + '</h4><div><span class="badge diff-' + escapeHtml(pd.difficulty) + '">' + escapeHtml(pd.difficulty) + "</span> " + chipHtml(pd.bars[0], pd.bars[1]) + "</div></div>" +
+        "<p><strong>Steal This Move:</strong> " + escapeHtml(pd.move_stolen) + "</p>" +
+        "<p><strong>Goal:</strong> " + linkInlineBars(pd.goal) + "</p>" +
+        '<p><strong>Tempo Ladder:</strong> <code>' + tl.start_bpm + " \u2192 " + tl.mid_bpm + " \u2192 " + tl.target_bpm + " BPM</code></p>" +
+        '<ol class="list-tight">' + stepsHtml + "</ol>" +
+        '<div class="groove-callout"><strong>Transfer Prompt:</strong> ' + linkInlineBars(pd.transfer_prompt) + "</div>" +
+        '<p style="margin-top:8px"><strong>Success Criteria:</strong></p><ul class="list-tight">' + critHtml + "</ul>" +
+        renderTags(pd.evidence_tags)
+      );
+    });
+    document.getElementById("tab-drills").innerHTML = t5;
+  }
+
+  function syncReportHighlights() {
+    document.querySelectorAll("[data-card-start]").forEach(function (card) {
+      var cs = parseInt(card.getAttribute("data-card-start"), 10);
+      var ce = parseInt(card.getAttribute("data-card-end"), 10);
+      card.classList.toggle("synced-highlight", barsOverlap(cs, ce, state.activeStart, state.activeEnd));
+    });
+    document.querySelectorAll(".bar-chip, .inline-bar-link").forEach(function (el) {
+      var cs = parseInt(el.getAttribute("data-bar-start"), 10);
+      var ce = parseInt(el.getAttribute("data-bar-end"), 10);
+      el.classList.toggle("active", cs === state.activeStart && ce === state.activeEnd);
+    });
+  }
+
+  function isVisualPaneOffscreen() {
+    var target = document.getElementById("fretboard-wrap") || document.getElementById("visual-pane");
+    if (!target) return false;
+    var r = target.getBoundingClientRect();
+    return r.bottom < 80 || r.top > window.innerHeight - 40;
+  }
+
+  function showMobileSyncToast(s, e, focusBar) {
+    var toast = document.getElementById("mobile-sync-toast");
+    var msgEl = document.getElementById("mobile-sync-toast-msg");
+    if (!toast || !msgEl) return;
+    var subdiv = FACTS.bars[focusBar - 1].time_signature.subdivision_label;
+    msgEl.textContent = "Synced: " + formatRangeLabel(s, e) + " \u00b7 Bar " + focusBar + " (" + subdiv + ")";
+    toast.classList.add("visible");
+  }
+
+  function hideMobileSyncToast() {
+    var toast = document.getElementById("mobile-sync-toast");
+    if (toast) toast.classList.remove("visible");
+  }
+
+  function syncAll() {
+    renderRangeStats();
+    renderFretboard();
+    renderSubdivisionStrip();
+    renderMiniTab();
+    renderTensionCurve();
+    syncReportHighlights();
+
+    var sel = document.getElementById("phrase-select");
+    var exactKey = state.activeStart + "-" + state.activeEnd + ":" + state.focusBar;
+    var prefixKey = state.activeStart + "-" + state.activeEnd + ":";
+    var matchedIdx = -1;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === exactKey) {
+        matchedIdx = i;
+        break;
+      }
+    }
+    if (matchedIdx === -1) {
+      for (var j = 0; j < sel.options.length; j++) {
+        if (sel.options[j].value.indexOf(prefixKey) === 0) {
+          matchedIdx = j;
+          break;
+        }
+      }
+    }
+    if (matchedIdx !== -1) sel.selectedIndex = matchedIdx;
+  }
+
+  function setActiveRange(start, end, focus, opts) {
+    var s = clampBar(start);
+    var e = clampBar(end);
+    if (e < s) { var tmp = s; s = e; e = tmp; }
+    state.activeStart = s;
+    state.activeEnd = e;
+    state.focusBar = focus ? clampBar(focus) : s;
+    if (state.focusBar < s || state.focusBar > e) state.focusBar = s;
+    state.intervalRef = "auto";
+    state.selectedChord = null;
+    state.selectedEventIdx = null;
+    stopFocusBar();
+    syncAll();
+
+    if (opts && opts.fromReport && window.innerWidth < 960 && isVisualPaneOffscreen()) {
+      showMobileSyncToast(state.activeStart, state.activeEnd, state.focusBar);
+    }
+  }
+
+  function setActiveTab(tabId) {
+    state.activeTab = tabId;
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === tabId ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(function (panel) {
+      panel.classList.toggle("active", panel.id === "tab-" + tabId);
+    });
+  }
+
+  // Event listeners
+  document.getElementById("phrase-select").addEventListener("change", function (ev) {
+    var raw = ev.target.value;
+    var parts = raw.split(":");
+    var bounds = parts[0].split("-");
+    setActiveRange(bounds[0], bounds[1], parts[1]);
+  });
+
+  document.getElementById("btn-prev-bar").addEventListener("click", function () {
+    var prev = clampBar(state.focusBar - 1);
+    setActiveRange(prev, prev, prev);
+  });
+
+  document.getElementById("btn-next-bar").addEventListener("click", function () {
+    var next = clampBar(state.focusBar + 1);
+    setActiveRange(next, next, next);
+  });
+
+  document.querySelectorAll("[data-overlay]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.overlay = btn.getAttribute("data-overlay");
+      document.querySelectorAll("[data-overlay]").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      renderFretboard();
+    });
+  });
+
+  document.getElementById("btn-ref-mode").addEventListener("click", function () {
+    var currentRef = getEffectiveIntervalRef();
+    if (currentRef.mode === "chord") {
+      state.intervalRef = "key";
+      state.selectedChord = null;
+    } else {
+      state.intervalRef = "chord";
+    }
+    renderRangeStats();
+    renderFretboard();
+    renderMiniTab();
+  });
+
+  document.getElementById("btn-neck-zoom").addEventListener("click", function (ev) {
+    state.fullNeck = !state.fullNeck;
+    ev.currentTarget.textContent = state.fullNeck ? "Auto Zoom" : "Full Neck";
+    ev.currentTarget.classList.toggle("active", state.fullNeck);
+    renderFretboard();
+  });
+
+  document.getElementById("btn-play-bar").addEventListener("click", function () {
+    if (isPlaying) stopFocusBar();
+    else playFocusBar();
+  });
+
+  document.querySelectorAll("[data-rate]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.audioRate = parseFloat(btn.getAttribute("data-rate")) || 1.0;
+      document.querySelectorAll("[data-rate]").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      if (isPlaying) playFocusBar();
+    });
+  });
+
+  document.getElementById("btn-toggle-tags").addEventListener("click", function (ev) {
+    state.showAllTags = !state.showAllTags;
+    document.querySelectorAll(".ev-drawer").forEach(function (d) {
+      d.open = state.showAllTags;
+    });
+    ev.currentTarget.textContent = state.showAllTags ? "Hide audit tags" : "Show all audit tags";
+  });
+
+  document.getElementById("btn-jump-visual").addEventListener("click", function () {
+    hideMobileSyncToast();
+    var vp = document.getElementById("visual-pane");
+    if (vp) vp.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("btn-close-toast").addEventListener("click", hideMobileSyncToast);
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setActiveTab(btn.getAttribute("data-tab"));
+    });
+  });
+
+  // Delegated click handler for bar chips, inline bar links, chord anchors, SVG fretboard nodes, mini-TAB events, and tension bars
+  document.addEventListener("click", function (ev) {
+    var chip = ev.target.closest(".bar-chip, .inline-bar-link");
+    if (chip) {
+      ev.preventDefault();
+      var s = chip.getAttribute("data-bar-start");
+      var e = chip.getAttribute("data-bar-end");
+      var fb = chip.getAttribute("data-focus-bar") || s;
+      setActiveRange(s, e, fb, { fromReport: Boolean(chip.closest(".report-pane")) });
+      return;
+    }
+    var chordBtn = ev.target.closest(".chord-anchor-btn");
+    if (chordBtn) {
+      state.selectedChord = {
+        symbol: chordBtn.getAttribute("data-chord-symbol"),
+        root: chordBtn.getAttribute("data-chord-root")
+      };
+      state.intervalRef = "chord";
+      state.selectedEventIdx = null;
+      renderRangeStats();
+      renderFretboard();
+      renderMiniTab();
+      return;
+    }
+    var tabEv = ev.target.closest(".svg-tab-ev");
+    if (tabEv) {
+      var evIdx = parseInt(tabEv.getAttribute("data-ev-idx"), 10);
+      if (state.selectedEventIdx === evIdx) {
+        state.selectedEventIdx = null;
+        document.getElementById("note-inspector").textContent =
+          "Tap any fretboard dot or Mini-TAB column to inspect string, fret, pitch, interval, and articulation.";
+      } else {
+        state.selectedEventIdx = evIdx;
+        var bObj = FACTS.bars[state.focusBar - 1];
+        var evObj = bObj.events && bObj.events[evIdx];
+        if (evObj) {
+          var refNow = getEffectiveIntervalRef();
+          if (evObj.is_rest || !evObj.notes.length) {
+            document.getElementById("note-inspector").textContent =
+              "Bar " + bObj.bar + " \u2022 Offset " + evObj.offset_quarters + "q \u2022 Rest";
+          } else {
+            var summary = evObj.notes.map(function (n) {
+              var iv = intervalFromRootPc(n.pitch_class, refNow.rootPc, refNow.chordSymbol);
+              var artTxt = (n.articulations && n.articulations.length) ? n.articulations.join("/") : "normal";
+              return "s" + n.string + "f" + n.fret + " " + n.pitch + " (" + iv + ", " + artTxt + ")";
+            }).join(" + ");
+            document.getElementById("note-inspector").textContent =
+              "Bar " + bObj.bar + " \u2022 @" + evObj.offset_quarters + "q (" + evObj.duration_quarters + "q): " + summary;
+          }
+        }
+      }
+      renderFretboard();
+      renderMiniTab();
+      return;
+    }
+    var node = ev.target.closest(".svg-node");
+    if (node) {
+      var id = node.getAttribute("data-node-id");
+      var info = lastNodeDetails[id];
+      if (info) {
+        var refInfo = getEffectiveIntervalRef();
+        var art = info.articulations.length ? info.articulations.join(", ") : "normal";
+        var degExtra = refInfo.mode === "chord" ? (", Key: " + info.keyDegree) : "";
+        document.getElementById("note-inspector").textContent =
+          "String " + info.string + " \u2022 Fret " + info.fret +
+          " \u2022 " + info.pitch + " (" + info.interval + degExtra + ")" +
+          " \u2022 Bars: " + info.bars.join(", ") +
+          " \u2022 Artic: " + art + " (" + info.count + "x)";
+      }
+      return;
+    }
+    var barHit = ev.target.closest(".svg-bar-hit");
+    if (barHit) {
+      var bNum = barHit.getAttribute("data-bar");
+      setActiveRange(bNum, bNum, bNum);
+    }
+  });
+
+  renderHeader();
+  populateSelector();
+  renderTabsOnce();
+  if (ANALYSIS.phrases.length > 0) {
+    var p0 = ANALYSIS.phrases[0];
+    setActiveRange(p0.bars[0], p0.bars[1], p0.focus_bar);
+  } else {
+    syncAll();
+  }
+})();
+</script>
+</body>
+</html>
