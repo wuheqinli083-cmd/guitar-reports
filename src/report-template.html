@@ -95,15 +95,15 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 8px;
+    min-height: 28px;
+    min-width: 32px;
+    padding: 0 7px;
     border-radius: 6px;
     border: 1px solid var(--border-bright);
     background: var(--bg-card);
     color: var(--text);
     text-decoration: none;
-    font-size: 0.74rem;
+    font-size: 0.71rem;
     font-weight: 600;
     white-space: nowrap;
     transition: background 0.12s ease, border-color 0.12s ease;
@@ -129,7 +129,7 @@
 
   .hero-title {
     margin: 0;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--text);
@@ -157,10 +157,10 @@
   }
 
   .hero-btn {
-    min-height: 44px;
-    min-width: 44px;
-    padding: 2px 7px;
-    font-size: 0.7rem;
+    min-height: 28px;
+    min-width: 30px;
+    padding: 2px 6px;
+    font-size: 0.69rem;
     font-weight: 600;
     border-radius: 6px;
     white-space: nowrap;
@@ -169,8 +169,8 @@
   /* Collapsible drawers (info-drawer floats as overlay sheet on mobile so header never crushes deck) */
   .extras-drawer {
     display: none;
-    margin-top: 5px;
-    padding-top: 5px;
+    margin-top: 4px;
+    padding-top: 4px;
     border-top: 1px solid var(--border);
   }
 
@@ -247,9 +247,9 @@
   }
 
   .drawer-footer-row button {
-    min-height: 44px;
-    padding: 4px 10px;
-    font-size: 0.72rem;
+    min-height: 30px;
+    padding: 3px 8px;
+    font-size: 0.7rem;
   }
 
   /* Controls */
@@ -294,7 +294,7 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     overflow: hidden;
   }
 
@@ -302,18 +302,25 @@
   .visual-pane {
     flex: 0 0 auto;
     min-width: 0;
-    max-height: 54dvh;
+    max-height: 50dvh;
     overflow-y: auto;
     background: var(--bg-elev);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 5px;
+    padding: 4px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: var(--border-bright) transparent;
+  }
+
+  .visual-pane.stage-collapsed #controls-strip-wrap,
+  .visual-pane.stage-collapsed .visual-swipe-zone,
+  .visual-pane.stage-collapsed .visual-legend,
+  .visual-pane.stage-collapsed .extras-drawer {
+    display: none !important;
   }
 
   .visual-pane > *, .visual-swipe-zone > * {
@@ -330,10 +337,10 @@
 
   .nav-step-btn {
     flex: 0 0 auto;
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 34px;
+    min-height: 30px;
     padding: 0;
-    font-size: 1.18rem;
+    font-size: 1.08rem;
     font-weight: 700;
     line-height: 1;
     display: inline-flex;
@@ -344,9 +351,9 @@
   .nav-row select {
     flex: 1 1 auto;
     min-width: 0;
-    height: 44px;
-    padding: 2px 8px;
-    font-size: 0.78rem;
+    height: 30px;
+    padding: 2px 6px;
+    font-size: 0.76rem;
     font-weight: 600;
   }
 
@@ -355,8 +362,8 @@
     display: flex;
     align-items: stretch;
     gap: 2px;
-    height: 24px;
-    padding: 5px 0;
+    height: 14px;
+    padding: 2px 0;
     width: 100%;
     user-select: none;
     touch-action: none;
@@ -387,7 +394,7 @@
     left: 14%;
     right: 14%;
     top: 0;
-    height: 4px;
+    height: 3.5px;
     border-radius: 2px 2px 0 0;
     background: var(--amber);
   }
@@ -430,7 +437,7 @@
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    gap: 4px;
+    gap: 3px;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -440,12 +447,12 @@
 
   .toggle-btn {
     flex: 0 0 auto;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 4px 9px;
-    font-size: 0.72rem;
+    min-height: 28px;
+    min-width: 34px;
+    padding: 2px 7px;
+    font-size: 0.69rem;
     white-space: nowrap;
-    border-radius: 6px;
+    border-radius: 5px;
   }
 
   .toggle-btn.play-btn {
@@ -461,7 +468,7 @@
 
   .audio-status {
     font-family: var(--font-mono);
-    font-size: 0.67rem;
+    font-size: 0.66rem;
     color: var(--text-muted);
     white-space: nowrap;
     flex: 0 0 auto;
@@ -472,7 +479,7 @@
   .visual-swipe-zone {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
     min-width: 0;
     touch-action: pan-x pan-y;
   }
@@ -504,7 +511,7 @@
     justify-content: space-between;
     gap: 4px;
     min-width: 0;
-    min-height: 22px;
+    min-height: 17px;
     padding: 0 1px;
   }
 
@@ -517,14 +524,14 @@
   }
 
   .minitab-title {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     color: var(--text-muted);
     white-space: nowrap;
   }
 
   .swipe-hint {
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     color: #8b949e;
     white-space: nowrap;
   }
@@ -532,17 +539,17 @@
   /* On-demand Note Inspector (0px height when idle!) */
   .note-inspector {
     display: none;
-    padding: 4px 7px;
+    padding: 3px 6px;
     border-radius: 6px;
     background: var(--bg-card);
     border: 1px solid var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     color: var(--text);
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    line-height: 1.35;
+    line-height: 1.3;
   }
 
   .note-inspector.visible {
@@ -560,12 +567,12 @@
 
   .inspector-close {
     flex: 0 0 auto;
-    min-height: 44px;
-    min-width: 44px;
+    min-height: 28px;
+    min-width: 28px;
     padding: 0;
-    font-size: 1rem;
+    font-size: 0.92rem;
     line-height: 1;
-    border-radius: 6px;
+    border-radius: 5px;
     background: transparent;
     border-color: var(--border-bright);
     display: inline-flex;
@@ -670,8 +677,8 @@
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    gap: 4px;
-    padding: 3px 5px;
+    gap: 3px;
+    padding: 3px 4px;
     overflow-x: auto;
     scrollbar-width: none;
     border-bottom: 1px solid var(--border);
@@ -682,12 +689,12 @@
 
   .tab-btn {
     flex: 0 0 auto;
-    min-height: 44px;
-    padding: 4px 10px;
-    font-size: 0.74rem;
+    min-height: 29px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
     font-weight: 600;
     white-space: nowrap;
-    border-radius: 6px;
+    border-radius: 5px;
     background: var(--bg-card);
   }
 
@@ -699,7 +706,7 @@
 
   .tab-count {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     opacity: 0.85;
     margin-left: 2px;
   }
@@ -714,7 +721,7 @@
     padding: 2px 5px;
     border-bottom: 1px solid rgba(48, 54, 61, 0.75);
     background: #141a23;
-    min-height: 46px;
+    min-height: 32px;
   }
 
   .pager-left {
@@ -725,15 +732,22 @@
     flex: 1 1 auto;
   }
 
+  .pager-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: 0 0 auto;
+  }
+
   .pager-btn {
     flex: 0 0 auto;
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 30px;
+    min-height: 28px;
     padding: 0;
-    font-size: 1.12rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1;
-    border-radius: 6px;
+    border-radius: 5px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -747,8 +761,8 @@
   }
 
   .pager-dot {
-    min-width: 24px;
-    min-height: 44px;
+    min-width: 18px;
+    min-height: 28px;
     border: none;
     padding: 0 3px;
     background: transparent;
@@ -779,7 +793,7 @@
 
   .pager-label {
     font-family: var(--font-mono);
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
@@ -787,13 +801,13 @@
     margin: 0 3px;
   }
 
-  .align-scope-btn {
-    min-height: 44px;
-    min-width: 44px;
-    padding: 2px 9px;
-    font-size: 0.7rem;
+  .align-scope-btn, .expand-read-btn {
+    min-height: 28px;
+    min-width: 34px;
+    padding: 2px 7px;
+    font-size: 0.68rem;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: 5px;
     white-space: nowrap;
     flex: 0 0 auto;
   }
@@ -804,7 +818,13 @@
     color: #9ecbff;
   }
 
-  /* Slide Deck Container (Horizontal Swipe, Fits Without Scrolling!) */
+  .expand-read-btn.active {
+    border-color: var(--cyan);
+    background: rgba(86, 212, 221, 0.16);
+    color: #9bf0f6;
+  }
+
+  /* Slide Deck Container (Horizontal Swipe, Generous Reading Space) */
   .report-deck {
     flex: 1 1 auto;
     min-height: 0;
@@ -836,7 +856,7 @@
 
   .slide-card p {
     margin: 5px 0;
-    font-size: 0.86rem;
+    font-size: 0.87rem;
     line-height: 1.54;
     color: var(--text);
   }
@@ -873,12 +893,12 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 6px;
-    padding: 5px 7px;
-    margin: 5px 0;
+    padding: 4px 7px;
+    margin: 4px 0;
     border-radius: 7px;
     background: rgba(13, 17, 23, 0.65);
     border: 1px solid var(--border);
-    font-size: 0.72rem;
+    font-size: 0.71rem;
   }
 
   .snap-item {
@@ -890,13 +910,13 @@
   .snap-item strong { color: var(--text); }
 
   .chord-anchor-btn {
-    min-height: 36px;
-    min-width: 44px;
-    padding: 2px 8px;
+    min-height: 26px;
+    min-width: 32px;
+    padding: 1px 7px;
     font-family: var(--font-mono);
-    font-size: 0.71rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    border-radius: 6px;
+    border-radius: 5px;
     border: 1px solid var(--border-bright);
     background: var(--bg-card);
     color: var(--text);
@@ -959,15 +979,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
-    min-width: 44px;
-    padding: 2px 9px;
-    border-radius: 6px;
+    min-height: 26px;
+    min-width: 34px;
+    padding: 1px 7px;
+    border-radius: 5px;
     border: 1px solid var(--accent);
     background: var(--accent-bg);
     color: #9ecbff;
     font-family: var(--font-mono);
-    font-size: 0.71rem;
+    font-size: 0.7rem;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -1002,7 +1022,7 @@
     padding: 6px 9px;
     border-radius: 5px;
     margin-top: 6px;
-    font-size: 0.82rem;
+    font-size: 0.83rem;
     line-height: 1.48;
   }
 
@@ -1031,8 +1051,8 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    min-height: 36px;
-    padding: 4px 2px;
+    min-height: 28px;
+    padding: 3px 2px;
   }
 
   .ev-drawer summary::-webkit-details-marker { display: none; }
@@ -1084,7 +1104,7 @@
 
   .empty-filter-box button {
     margin-top: 8px;
-    min-height: 44px;
+    min-height: 36px;
     padding: 6px 14px;
     border-color: var(--accent);
     background: var(--accent-bg);
@@ -1173,14 +1193,14 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    min-height: 44px;
-    padding: 4px 10px;
-    border-radius: 7px;
+    min-height: 30px;
+    padding: 3px 9px;
+    border-radius: 6px;
     border: 1px solid rgba(86, 212, 221, 0.65);
     background: rgba(86, 212, 221, 0.12);
     color: #9bf0f6;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
@@ -1224,7 +1244,7 @@
     }
     .hero-title { font-size: 1.06rem; }
     .hero-compact-meta { display: block; }
-    #btn-toggle-extras, #btn-toggle-legend, .swipe-hint { display: none; }
+    #btn-toggle-extras, #btn-toggle-legend, #btn-expand-deck, .swipe-hint { display: none; }
     .workbench-grid {
       display: grid;
       grid-template-columns: minmax(470px, 50%) minmax(0, 1fr);
@@ -1236,6 +1256,10 @@
       overflow-y: auto;
       padding: 10px;
       gap: 6px;
+    }
+    .visual-pane.stage-collapsed #controls-strip-wrap,
+    .visual-pane.stage-collapsed .visual-swipe-zone {
+      display: flex !important;
     }
     .nav-step-btn { min-width: 34px; min-height: 34px; }
     .nav-row select { height: 34px; }
@@ -1396,7 +1420,10 @@
           <span class="pager-label" id="pager-label">1 / 1</span>
           <button type="button" class="pager-btn" id="btn-next-slide" aria-label="下一張卡片">&rsaquo;</button>
         </div>
-        <button type="button" class="align-scope-btn active" id="btn-analysis-filter" aria-pressed="true">篩選:此Bar</button>
+        <div class="pager-actions">
+          <button type="button" class="align-scope-btn active" id="btn-analysis-filter" aria-pressed="true">篩選:此Bar</button>
+          <button type="button" class="expand-read-btn" id="btn-expand-deck" aria-pressed="false" title="收起上方譜面以放大閱讀空間">&#8690; 放大閱讀</button>
+        </div>
       </div>
       <div class="report-deck" id="report-deck" role="tabpanel" aria-labelledby="tab-phrases"></div>
     </section>
@@ -2200,56 +2227,56 @@
     }
 
     var numFrets = endFret - startFret + 1;
-    var leftPad = 48;
+    var leftPad = 46;
     var rightPad = 12;
-    var topPad = 20;
-    var bottomPad = 18;
-    var fretW = state.fullNeck ? 34 : Math.max(40, Math.floor(322 / numFrets));
-    var strGap = 18;
+    var topPad = 16;
+    var bottomPad = 14;
+    var fretW = state.fullNeck ? 34 : Math.max(40, Math.floor(324 / numFrets));
+    var strGap = 15.2;
     var width = leftPad + numFrets * fretW + rightPad;
     var height = topPad + (STRING_COUNT - 1) * strGap + bottomPad;
 
     var parts = [];
-    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Interactive Guitar Fretboard">');
-    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#0a0e14"/>');
+    parts.push('<svg viewBox="0 0 ' + width + " " + height.toFixed(1) + '" role="img" aria-label="Interactive Guitar Fretboard">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height.toFixed(1) + '" fill="#0a0e14"/>');
 
-    var boardY = topPad - 7;
-    var boardH = (STRING_COUNT - 1) * strGap + 14;
-    parts.push('<rect x="' + leftPad + '" y="' + boardY + '" width="' + (numFrets * fretW) + '" height="' + boardH + '" rx="4" fill="#151b24" stroke="#30363d" stroke-width="1"/>');
+    var boardY = topPad - 6;
+    var boardH = (STRING_COUNT - 1) * strGap + 12;
+    parts.push('<rect x="' + leftPad + '" y="' + boardY.toFixed(1) + '" width="' + (numFrets * fretW) + '" height="' + boardH.toFixed(1) + '" rx="4" fill="#151b24" stroke="#30363d" stroke-width="1"/>');
 
     if (frettedMax >= frettedMin && frettedMin >= 1) {
       var sx1 = leftPad + (frettedMin - startFret) * fretW + 2;
       var sx2 = leftPad + (frettedMax - startFret + 1) * fretW - 2;
       var spanFrets = frettedMax - frettedMin;
-      parts.push('<text x="' + ((sx1 + sx2) / 2) + '" y="' + (height - 3.2) + '" fill="#79c0ff" font-size="7.9" text-anchor="middle" font-family="monospace">' + escapeHtml(formatRangeLabel(r.start, r.end)) + ' \u00b7 ' + spanFrets + 'fr (' + frettedMin + '\u2013' + frettedMax + ')</text>');
+      parts.push('<text x="' + ((sx1 + sx2) / 2) + '" y="' + (height - 2.4).toFixed(1) + '" fill="#79c0ff" font-size="7.5" text-anchor="middle" font-family="monospace">' + escapeHtml(formatRangeLabel(r.start, r.end)) + ' \u00b7 ' + spanFrets + 'fr (' + frettedMin + '\u2013' + frettedMax + ')</text>');
     } else {
-      parts.push('<text x="' + (leftPad + (numFrets * fretW) / 2) + '" y="' + (height - 3.2) + '" fill="#79c0ff" font-size="7.9" text-anchor="middle" font-family="monospace">' + escapeHtml(formatRangeLabel(r.start, r.end)) + ' \u00b7 Open</text>');
+      parts.push('<text x="' + (leftPad + (numFrets * fretW) / 2) + '" y="' + (height - 2.4).toFixed(1) + '" fill="#79c0ff" font-size="7.5" text-anchor="middle" font-family="monospace">' + escapeHtml(formatRangeLabel(r.start, r.end)) + ' \u00b7 Open</text>');
     }
 
     var inlays = { 3: 1, 5: 1, 7: 1, 9: 1, 12: 2, 15: 1, 17: 1, 19: 1, 21: 1, 24: 2 };
     for (var f = startFret; f <= endFret; f++) {
       var fx = leftPad + (f - startFret + 1) * fretW;
-      parts.push('<line x1="' + fx + '" y1="' + boardY + '" x2="' + fx + '" y2="' + (boardY + boardH) + '" stroke="#3b4452" stroke-width="1.1"/>');
+      parts.push('<line x1="' + fx + '" y1="' + boardY.toFixed(1) + '" x2="' + fx + '" y2="' + (boardY + boardH).toFixed(1) + '" stroke="#3b4452" stroke-width="1.1"/>');
       var cx = fx - fretW / 2;
-      parts.push('<text x="' + cx + '" y="9.5" fill="#9da7b3" font-size="8.6" text-anchor="middle" font-family="monospace">' + f + "</text>");
+      parts.push('<text x="' + cx + '" y="8.2" fill="#9da7b3" font-size="8.0" text-anchor="middle" font-family="monospace">' + f + "</text>");
       if (inlays[f] === 1) {
-        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH / 2) + '" r="2.8" fill="#222a36"/>');
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH / 2).toFixed(1) + '" r="2.5" fill="#222a36"/>');
       } else if (inlays[f] === 2) {
-        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH * 0.3) + '" r="2.8" fill="#222a36"/>');
-        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH * 0.7) + '" r="2.8" fill="#222a36"/>');
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH * 0.3).toFixed(1) + '" r="2.5" fill="#222a36"/>');
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH * 0.7).toFixed(1) + '" r="2.5" fill="#222a36"/>');
       }
     }
 
-    parts.push('<line x1="' + leftPad + '" y1="' + boardY + '" x2="' + leftPad + '" y2="' + (boardY + boardH) + '" stroke="' + (startFret === 1 ? "#c9d1d9" : "#3b4452") + '" stroke-width="' + (startFret === 1 ? "3.2" : "1.3") + '"/>');
+    parts.push('<line x1="' + leftPad + '" y1="' + boardY.toFixed(1) + '" x2="' + leftPad + '" y2="' + (boardY + boardH).toFixed(1) + '" stroke="' + (startFret === 1 ? "#c9d1d9" : "#3b4452") + '" stroke-width="' + (startFret === 1 ? "3.0" : "1.3") + '"/>');
 
     for (var sIdx = 0; sIdx < STRING_COUNT; sIdx++) {
       var sNum = sIdx + 1;
       var sy = topPad + sIdx * strGap;
-      var sw = 0.85 + sIdx * 0.3;
+      var sw = 0.8 + sIdx * 0.28;
       var sMeta = STRINGS[sIdx] || { note: "S" + sNum };
       var isPedal = Boolean(pedalStrings[sNum]);
-      parts.push('<line x1="' + leftPad + '" y1="' + sy + '" x2="' + (leftPad + numFrets * fretW) + '" y2="' + sy + '" stroke="' + (isPedal ? "#56d4dd" : "#566070") + '" stroke-width="' + sw.toFixed(2) + '"/>');
-      parts.push('<text x="5" y="' + (sy + 2.9) + '" fill="' + (isPedal ? "#56d4dd" : "#9da7b3") + '" font-size="8.8" font-family="monospace">' + escapeHtml(sNum + " " + sMeta.note) + "</text>");
+      parts.push('<line x1="' + leftPad + '" y1="' + sy.toFixed(1) + '" x2="' + (leftPad + numFrets * fretW) + '" y2="' + sy.toFixed(1) + '" stroke="' + (isPedal ? "#56d4dd" : "#566070") + '" stroke-width="' + sw.toFixed(2) + '"/>');
+      parts.push('<text x="5" y="' + (sy + 2.6).toFixed(1) + '" fill="' + (isPedal ? "#56d4dd" : "#9da7b3") + '" font-size="8.2" font-family="monospace">' + escapeHtml(sNum + " " + sMeta.note) + "</text>");
     }
 
     var hasEvFilter = (state.selectedEventIdx !== null) || spotlightActiveOnBar || Boolean(state.highlightNode);
@@ -2260,7 +2287,7 @@
       var y = topPad + (n.string - 1) * strGap;
       var x;
       if (n.fret === 0) {
-        x = leftPad - 12;
+        x = leftPad - 11;
       } else {
         if (n.fret < startFret || n.fret > endFret) return;
         x = leftPad + (n.fret - startFret + 0.5) * fretW;
@@ -2277,21 +2304,21 @@
         '<g class="svg-node" data-node-id="' + escapeHtml(nodeId) + '" ' +
         'data-pc="' + escapeHtml(n.pitch_class) + '" data-interval="' + escapeHtml(n.interval) + '"' + nodeOpacity + ">"
       );
-      parts.push('<circle cx="' + x + '" cy="' + y + '" r="12" fill="transparent"/>');
+      parts.push('<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="10.5" fill="transparent"/>');
       if (isSelectedEv) {
-        parts.push('<circle cx="' + x + '" cy="' + y + '" r="10.8" fill="none" stroke="' + (isCyanHalo ? "#56d4dd" : "#e6edf3") + '" stroke-width="2.0"/>');
+        parts.push('<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="9.4" fill="none" stroke="' + (isCyanHalo ? "#56d4dd" : "#e6edf3") + '" stroke-width="1.9"/>');
       } else if (isPedalRing) {
-        parts.push('<circle cx="' + x + '" cy="' + y + '" r="10.2" fill="none" stroke="#56d4dd" stroke-width="1.5" stroke-dasharray="3 2"/>');
+        parts.push('<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="9.0" fill="none" stroke="#56d4dd" stroke-width="1.4" stroke-dasharray="3 2"/>');
       }
-      parts.push('<circle cx="' + x + '" cy="' + y + '" r="7.8" fill="' + (n.fret === 0 ? "#0a0e14" : col) + '" stroke="' + (hasBend ? "#f0b429" : (n.fret === 0 ? col : "#0d1117")) + '" stroke-width="' + (hasBend ? "2.0" : "1.6") + '"/>');
-      parts.push('<text x="' + x + '" y="' + (y + 2.8) + '" fill="' + (n.fret === 0 ? col : "#0d1117") + '" font-size="' + (lbl.length >= 3 ? "6.6" : "7.8") + '" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(lbl) + "</text>");
+      parts.push('<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="6.9" fill="' + (n.fret === 0 ? "#0a0e14" : col) + '" stroke="' + (hasBend ? "#f0b429" : (n.fret === 0 ? col : "#0d1117")) + '" stroke-width="' + (hasBend ? "1.9" : "1.5") + '"/>');
+      parts.push('<text x="' + x + '" y="' + (y + 2.5).toFixed(1) + '" fill="' + (n.fret === 0 ? col : "#0d1117") + '" font-size="' + (lbl.length >= 3 ? "6.2" : "7.3") + '" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(lbl) + "</text>");
       if (hasBend) {
-        var bx0 = x + 5.8;
-        var by0 = y - 3.8;
-        var bax = x + 10.6;
-        var bty = y - 10.4;
-        parts.push('<path class="svg-fb-bend" d="M ' + bx0 + " " + by0 + " Q " + bax + " " + (by0 - 0.8) + " " + bax + " " + (bty + 1.5) + '" fill="none" stroke="#f0b429" stroke-width="1.6" stroke-linecap="round"/>');
-        parts.push('<polygon class="svg-fb-bend" points="' + (bax - 2.3) + "," + (bty + 2.8) + " " + bax + "," + (bty - 1.2) + " " + (bax + 2.3) + "," + (bty + 2.8) + '" fill="#f0b429"/>');
+        var bx0 = x + 5.2;
+        var by0 = y - 3.2;
+        var bax = x + 9.6;
+        var bty = y - 9.0;
+        parts.push('<path class="svg-fb-bend" d="M ' + bx0.toFixed(1) + " " + by0.toFixed(1) + " Q " + bax.toFixed(1) + " " + (by0 - 0.7).toFixed(1) + " " + bax.toFixed(1) + " " + (bty + 1.4).toFixed(1) + '" fill="none" stroke="#f0b429" stroke-width="1.5" stroke-linecap="round"/>');
+        parts.push('<polygon class="svg-fb-bend" points="' + (bax - 2.1).toFixed(1) + "," + (bty + 2.5).toFixed(1) + " " + bax.toFixed(1) + "," + (bty - 1.1).toFixed(1) + " " + (bax + 2.1).toFixed(1) + "," + (bty + 2.5).toFixed(1) + '" fill="#f0b429"/>');
       }
       parts.push("</g>");
     });
@@ -2339,11 +2366,11 @@
 
     var hasAnyBend = bendCount > 0;
     var ref = getEffectiveIntervalRef();
-    var leftPad = 40;
+    var leftPad = 38;
     var rightPad = 12;
-    var topPad = 26;
-    var strGap = 13.5;
-    var bottomPad = 30;
+    var topPad = 23;
+    var strGap = 12.2;
+    var bottomPad = 26;
     var eventStep = hasAnyBend ? 42 : 30;
     var minWidth = 388;
     var width = Math.max(minWidth, leftPad + events.length * eventStep + rightPad);
@@ -2361,7 +2388,7 @@
       var rowY = topPad + sIdx * strGap;
       var sMeta = STRINGS[sIdx] || { note: "S" + sNum };
       parts.push('<line x1="' + leftPad + '" y1="' + rowY.toFixed(1) + '" x2="' + (width - rightPad) + '" y2="' + rowY.toFixed(1) + '" stroke="#30363d" stroke-width="1"/>');
-      parts.push('<text x="5" y="' + (rowY + 2.9).toFixed(1) + '" fill="#9da7b3" font-size="8.2" font-family="monospace">' + escapeHtml(sNum + " " + sMeta.note) + "</text>");
+      parts.push('<text x="5" y="' + (rowY + 2.7).toFixed(1) + '" fill="#9da7b3" font-size="7.9" font-family="monospace">' + escapeHtml(sNum + " " + sMeta.note) + "</text>");
     }
 
     var spotActive = Boolean(
@@ -2383,7 +2410,7 @@
       var isSel = (state.selectedEventIdx === idx);
 
       if (idx > 0 && gIdx !== lastGroup) {
-        parts.push('<line x1="' + colX.toFixed(1) + '" y1="5" x2="' + colX.toFixed(1) + '" y2="' + (height - 20).toFixed(1) + '" stroke="' + gColor + '" stroke-width="1" stroke-dasharray="3 2" opacity="0.58"/>');
+        parts.push('<line x1="' + colX.toFixed(1) + '" y1="5" x2="' + colX.toFixed(1) + '" y2="' + (height - 18).toFixed(1) + '" stroke="' + gColor + '" stroke-width="1" stroke-dasharray="3 2" opacity="0.58"/>');
       }
       lastGroup = gIdx;
 
@@ -2425,34 +2452,34 @@
           parts.push('<g class="svg-tab-note" data-ev-idx="' + idx + '" data-s="' + n.string + '" data-f="' + n.fret + '"' + noteGroupOp + ">");
 
           if (isBend) {
-            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.8).toFixed(1) + '" width="' + boxW + '" height="11.6" rx="2.6" fill="#2a200e" stroke="#f0b429" stroke-width="1.7"/>');
-            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.9).toFixed(1) + '" fill="' + noteCol + '" font-size="8.4" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(dispStr) + "</text>");
+            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.4).toFixed(1) + '" width="' + boxW + '" height="10.8" rx="2.4" fill="#2a200e" stroke="#f0b429" stroke-width="1.6"/>');
+            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.7).toFixed(1) + '" fill="' + noteCol + '" font-size="8.0" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(dispStr) + "</text>");
 
             var x0 = midX + boxW / 2 + 1;
             var dx = Math.min(16, Math.max(8, (colW - boxW) * 0.42));
             var arrowX = x0 + dx;
-            var arrowTipY = noteY - 12;
+            var arrowTipY = noteY - 11.2;
             var bendLbl = n.bend_label ? String(n.bend_label) : (typeof n.bend_semitones === "number" ? (n.bend_semitones === 2 ? "full" : (n.bend_semitones === 1 ? "1/2" : ("+" + n.bend_semitones))) : (colW >= 54 ? "bend" : "B"));
             if (isVib) bendLbl += "~";
 
-            parts.push('<path class="svg-bend-arrow" d="M ' + x0.toFixed(1) + " " + noteY.toFixed(1) + " Q " + arrowX.toFixed(1) + " " + noteY.toFixed(1) + " " + arrowX.toFixed(1) + " " + (arrowTipY + 2.2).toFixed(1) + '" fill="none" stroke="#f0b429" stroke-width="1.6" stroke-linecap="round"/>');
-            parts.push('<polygon class="svg-bend-arrow" points="' + (arrowX - 2.8).toFixed(1) + "," + (arrowTipY + 3.8).toFixed(1) + " " + arrowX.toFixed(1) + "," + (arrowTipY - 0.9).toFixed(1) + " " + (arrowX + 2.8).toFixed(1) + "," + (arrowTipY + 3.8).toFixed(1) + '" fill="#f0b429"/>');
-            parts.push('<text class="svg-bend-arrow" x="' + arrowX.toFixed(1) + '" y="' + (arrowTipY - 2.5).toFixed(1) + '" fill="#f0b429" font-size="7.6" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(bendLbl) + "</text>");
+            parts.push('<path class="svg-bend-arrow" d="M ' + x0.toFixed(1) + " " + noteY.toFixed(1) + " Q " + arrowX.toFixed(1) + " " + noteY.toFixed(1) + " " + arrowX.toFixed(1) + " " + (arrowTipY + 2.2).toFixed(1) + '" fill="none" stroke="#f0b429" stroke-width="1.5" stroke-linecap="round"/>');
+            parts.push('<polygon class="svg-bend-arrow" points="' + (arrowX - 2.6).toFixed(1) + "," + (arrowTipY + 3.6).toFixed(1) + " " + arrowX.toFixed(1) + "," + (arrowTipY - 0.8).toFixed(1) + " " + (arrowX + 2.6).toFixed(1) + "," + (arrowTipY + 3.6).toFixed(1) + '" fill="#f0b429"/>');
+            parts.push('<text class="svg-bend-arrow" x="' + arrowX.toFixed(1) + '" y="' + (arrowTipY - 2.2).toFixed(1) + '" fill="#f0b429" font-size="7.3" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(bendLbl) + "</text>");
 
             activeBendByString[n.string] = { fret: n.fret, tipY: arrowTipY, tipX: arrowX };
           } else if (heldBend) {
             var prev = activeBendByString[n.string];
             var holdOp = noteInSpot ? "0.9" : "0.28";
-            holdConnectors.push('<line x1="' + (prev.tipX + 4).toFixed(1) + '" y1="' + prev.tipY.toFixed(1) + '" x2="' + (midX + 4).toFixed(1) + '" y2="' + prev.tipY.toFixed(1) + '" stroke="#f0b429" stroke-dasharray="3 2" stroke-width="1.35" opacity="' + holdOp + '"/>');
+            holdConnectors.push('<line x1="' + (prev.tipX + 4).toFixed(1) + '" y1="' + prev.tipY.toFixed(1) + '" x2="' + (midX + 4).toFixed(1) + '" y2="' + prev.tipY.toFixed(1) + '" stroke="#f0b429" stroke-dasharray="3 2" stroke-width="1.3" opacity="' + holdOp + '"/>');
             prev.tipX = midX + 4;
-            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.8).toFixed(1) + '" width="' + boxW + '" height="11.6" rx="2.6" fill="#1b1812" stroke="#f0b429" stroke-dasharray="2 2" stroke-width="1.05" opacity="0.82"/>');
-            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.8).toFixed(1) + '" fill="#ffd98a" font-size="7.6" font-weight="600" text-anchor="middle" font-family="monospace" opacity="0.86">' + escapeHtml(dispStr) + "</text>");
+            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.4).toFixed(1) + '" width="' + boxW + '" height="10.8" rx="2.4" fill="#1b1812" stroke="#f0b429" stroke-dasharray="2 2" stroke-width="1.05" opacity="0.82"/>');
+            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.6).toFixed(1) + '" fill="#ffd98a" font-size="7.4" font-weight="600" text-anchor="middle" font-family="monospace" opacity="0.86">' + escapeHtml(dispStr) + "</text>");
           } else {
             if (!isTie) delete activeBendByString[n.string];
             var boxOpacity = isTie ? ' opacity="0.72"' : "";
             var boxDash = isTie ? ' stroke-dasharray="2 2"' : "";
-            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.8).toFixed(1) + '" width="' + boxW + '" height="11.6" rx="2.6" fill="#151b24" stroke="' + noteCol + '"' + boxDash + ' stroke-width="1"' + boxOpacity + "/>");
-            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.9).toFixed(1) + '" fill="' + noteCol + '" font-size="' + (isTie ? "7.5" : "8.2") + '" font-weight="700" text-anchor="middle" font-family="monospace"' + boxOpacity + ">" + escapeHtml(dispStr) + "</text>");
+            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.4).toFixed(1) + '" width="' + boxW + '" height="10.8" rx="2.4" fill="#151b24" stroke="' + noteCol + '"' + boxDash + ' stroke-width="1"' + boxOpacity + "/>");
+            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.7).toFixed(1) + '" fill="' + noteCol + '" font-size="' + (isTie ? "7.3" : "7.9") + '" font-weight="700" text-anchor="middle" font-family="monospace"' + boxOpacity + ">" + escapeHtml(dispStr) + "</text>");
           }
           parts.push("</g>");
         });
@@ -2460,21 +2487,21 @@
         activeBendByString = {};
         var restY = topPad + ((STRING_COUNT - 1) * strGap) / 2;
         var restOp = (!spotActive || isRestInSpotlight(b.bar, idx)) ? "" : ' opacity="0.30"';
-        parts.push('<text x="' + midX.toFixed(1) + '" y="' + (restY + 2.8).toFixed(1) + '" fill="#8b949e" font-size="8.6" text-anchor="middle" font-family="monospace"' + restOp + ">\u2014</text>");
+        parts.push('<text x="' + midX.toFixed(1) + '" y="' + (restY + 2.6).toFixed(1) + '" fill="#8b949e" font-size="8.2" text-anchor="middle" font-family="monospace"' + restOp + ">\u2014</text>");
       }
 
       if (hasAcc) {
-        parts.push('<text x="' + midX.toFixed(1) + '" y="9" fill="' + gColor + '" font-size="8.5" font-weight="700" text-anchor="middle" font-family="monospace">&gt;</text>');
+        parts.push('<text x="' + midX.toFixed(1) + '" y="8.5" fill="' + gColor + '" font-size="8.2" font-weight="700" text-anchor="middle" font-family="monospace">&gt;</text>');
       }
 
       if (badges.length) {
         var badgeTxt = badges.slice(0, 3).join(" ");
-        parts.push('<text x="' + midX.toFixed(1) + '" y="' + (height - 14).toFixed(1) + '" fill="' + (colHasBend ? "#f0b429" : "#9da7b3") + '" font-size="7.6" font-weight="' + (colHasBend ? "700" : "500") + '" text-anchor="middle" font-family="monospace">' + escapeHtml(badgeTxt) + "</text>");
+        parts.push('<text x="' + midX.toFixed(1) + '" y="' + (height - 12.0).toFixed(1) + '" fill="' + (colHasBend ? "#f0b429" : "#9da7b3") + '" font-size="7.4" font-weight="' + (colHasBend ? "700" : "500") + '" text-anchor="middle" font-family="monospace">' + escapeHtml(badgeTxt) + "</text>");
       }
 
       var offNum = Number(ev.offset_quarters || 0);
       var offLbl = (offNum === Math.floor(offNum)) ? String(offNum) : String(offNum).replace(/^0\./, ".").slice(0, 4);
-      parts.push('<text x="' + midX.toFixed(1) + '" y="' + (height - 3.5).toFixed(1) + '" fill="#8b949e" font-size="6.8" text-anchor="middle" font-family="monospace">' + escapeHtml(offLbl) + "</text>");
+      parts.push('<text x="' + midX.toFixed(1) + '" y="' + (height - 2.5).toFixed(1) + '" fill="#8b949e" font-size="6.6" text-anchor="middle" font-family="monospace">' + escapeHtml(offLbl) + "</text>");
       parts.push("</g>");
     });
 
@@ -3326,11 +3353,25 @@
     if (metrics) metrics.outerHTML = buildInlineMetricsHtml();
   }
 
+  function setVisualCollapsed(collapsed) {
+    var vp = document.getElementById("visual-pane");
+    var btn = document.getElementById("btn-expand-deck");
+    if (!vp) return;
+    vp.classList.toggle("stage-collapsed", Boolean(collapsed));
+    if (btn) {
+      btn.setAttribute("aria-pressed", collapsed ? "true" : "false");
+      btn.classList.toggle("active", Boolean(collapsed));
+      btn.textContent = collapsed ? "\u21f1 \u986f\u793a\u8b5c\u9762" : "\u21f2 \u653e\u5927\u95b1\u8b80";
+      btn.title = collapsed ? "\u5c55\u958b\u4e0a\u65b9 Fretboard \u8207 Mini-TAB" : "\u6536\u8d77\u4e0a\u65b9\u8b5c\u9762\u4ee5\u653e\u5927\u95b1\u8b80\u7a7a\u9593";
+    }
+  }
+
   // Peek at a Bar / TAB spotlight / Fretboard note WITHOUT resetting the lower reading slide!
   function peekBarFromDeck(barNum, opts) {
     var o = opts || {};
     var next = clampBar(barNum);
     var prev = state.focusBar;
+    setVisualCollapsed(false);
     state.focusBar = next;
     state.customRange = o.customRange || null;
     state.tabHighlight = o.spotlight || null;
@@ -3698,15 +3739,25 @@
 
   document.getElementById("btn-toggle-extras").addEventListener("click", function (ev) {
     var open = document.getElementById("extras-drawer").classList.toggle("open");
+    if (open) setVisualCollapsed(false);
     ev.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
     ev.currentTarget.classList.toggle("active", open);
   });
 
   document.getElementById("btn-toggle-legend").addEventListener("click", function (ev) {
     var open = document.getElementById("visual-legend").classList.toggle("open");
+    if (open) setVisualCollapsed(false);
     ev.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
     ev.currentTarget.classList.toggle("active", open);
   });
+
+  var expandDeckBtn = document.getElementById("btn-expand-deck");
+  if (expandDeckBtn) {
+    expandDeckBtn.addEventListener("click", function () {
+      var vp = document.getElementById("visual-pane");
+      setVisualCollapsed(!(vp && vp.classList.contains("stage-collapsed")));
+    });
+  }
 
   document.getElementById("btn-close-inspector").addEventListener("click", function () {
     state.selectedEventIdx = null;

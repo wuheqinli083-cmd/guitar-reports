@@ -307,7 +307,7 @@ def check_data_and_svg_geometry(slug: str, html_path: Path, index_html: str) -> 
     sg_m = re.search(r"var strGap = (\d+(?:\.\d+)?);", mt_src)
     tp_m = re.search(r"var topPad = (\d+(?:\.\d+)?);", mt_src)
     badge_m = re.search(r'y="\'\s*\+\s*\(height - (\d+(?:\.\d+)?)\)\.toFixed\(1\)\s*\+\s*\'" fill="\' \+ \(colHasBend', mt_src)
-    off_m = re.search(r'y="\'\s*\+\s*\(height - (\d+(?:\.\d+)?)\)\.toFixed\(1\)\s*\+\s*\'" fill="#8b949e" font-size="6\.8"', mt_src)
+    off_m = re.search(r'y="\'\s*\+\s*\(height - (\d+(?:\.\d+)?)\)\.toFixed\(1\)\s*\+\s*\'" fill="#8b949e" font-size="(\d+(?:\.\d+)?)"', mt_src)
     if not (bp_m and sg_m and tp_m and badge_m and off_m):
         errs.append(f"{slug}: could not parse Mini-TAB SVG vertical layout constants")
     else:
@@ -316,12 +316,13 @@ def check_data_and_svg_geometry(slug: str, html_path: Path, index_html: str) -> 
         bottom_pad = float(bp_m.group(1))
         badge_delta = float(badge_m.group(1))
         off_delta = float(off_m.group(1))
+        off_fs = float(off_m.group(2))
         string_count = facts.get("instrument", {}).get("string_count", 6)
         height = top_pad + (string_count - 1) * str_gap + bottom_pad
-        last_str_box_bottom = top_pad + (string_count - 1) * str_gap + 5.8
-        badge_top = (height - badge_delta) - 7.6 * 0.9
-        badge_bottom = (height - badge_delta) + 7.6 * 0.2
-        off_top = (height - off_delta) - 6.8 * 0.9
+        last_str_box_bottom = top_pad + (string_count - 1) * str_gap + 5.4
+        badge_top = (height - badge_delta) - 7.4 * 0.9
+        badge_bottom = (height - badge_delta) + 7.4 * 0.2
+        off_top = (height - off_delta) - off_fs * 0.9
         if badge_top <= last_str_box_bottom + 1.0:
             errs.append(
                 f"{slug}: Mini-TAB String-{string_count} box bottom ({last_str_box_bottom:.1f}) overlaps/crowds badge top ({badge_top:.1f})"
