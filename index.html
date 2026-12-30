@@ -2,35 +2,125 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161b22'/%3E%3Cpath d='M9 22 Q19 22 19 10' fill='none' stroke='%23f0b429' stroke-width='3' stroke-linecap='round'/%3E%3Cpolygon points='14,13 19,6 24,13' fill='%23f0b429'/%3E%3C/svg%3E">
 <title>結他歌曲分析報告</title>
 <style>
-  body { margin: 0; padding: 24px 16px; background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 680px; margin: 0 auto; }
-  h1 { font-size: 1.4rem; margin: 0 0 6px; }
-  p { color: #9da7b3; margin: 0 0 20px; font-size: 0.95rem; line-height: 1.5; }
-  a.card { display: block; background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 16px; margin-bottom: 12px; color: #e6edf3; text-decoration: none; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    padding: max(22px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 1.45rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lead { color: #9da7b3; margin: 0; font-size: 0.94rem; line-height: 1.55; }
+  .section-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #8b949e;
+    margin: 0 0 10px;
+  }
+  a.card {
+    display: block;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    color: #e6edf3;
+    text-decoration: none;
+    min-height: 44px;
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+  }
   a.card:hover { border-color: #58a6ff; background: #1c222b; }
-  .title { font-weight: 700; font-size: 1.05rem; color: #58a6ff; margin-bottom: 4px; }
-  .meta { font-size: 0.85rem; color: #9da7b3; line-height: 1.45; }
-  .badge { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; color: #ffd98a; background: rgba(240, 180, 41, 0.16); border: 1px solid #f0b429; }
+  a.card:focus-visible { outline: 2px solid #58a6ff; outline-offset: 2px; }
+  .title { font-weight: 700; font-size: 1.06rem; color: #58a6ff; margin-bottom: 5px; line-height: 1.35; }
+  .meta { font-size: 0.86rem; color: #9da7b3; line-height: 1.5; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #c9d1d9;
+    background: #212834;
+    border: 1px solid #38414e;
+  }
+  .badge.amber {
+    color: #ffd98a;
+    background: rgba(240, 180, 41, 0.16);
+    border-color: #f0b429;
+  }
+  .badge.cyan {
+    color: #9bf0f6;
+    background: rgba(86, 212, 221, 0.14);
+    border-color: rgba(86, 212, 221, 0.6);
+  }
+  .dev-fixtures {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px dashed #30363d;
+  }
+  .dev-fixtures summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 2px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #8b949e;
+    list-style: none;
+  }
+  .dev-fixtures summary::-webkit-details-marker { display: none; }
+  .dev-fixtures summary::before { content: "\25b8"; color: #58a6ff; }
+  .dev-fixtures[open] summary::before { content: "\25be"; }
+  .dev-fixtures summary:hover { color: #c9d1d9; }
+  .dev-fixtures summary:focus-visible { outline: 2px solid #58a6ff; outline-offset: 2px; border-radius: 6px; }
+  .fixture-list { margin-top: 8px; }
+  .card.fixture-card { background: #12171f; border-style: dashed; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>結他歌曲分析報告</h1>
-  <p>專為 iPhone Safari 與桌面版優化的離線互動分析工作台 (v6)：上方固定緊湊版 Fretboard 與 Mini-TAB（完整顯示 Bend 推弦記號、Tie Sustain 與精準 TAB 指引方框），下方採用左右滑動卡片 (Slide Deck) 閱讀與目前 Bar 對齊的分析，並支援內文圓形 Note 圖案互動與試聽整條 Phrase 或單一 Bar。</p>
-  <a class="card" href="./under-a-glass-moon-solo.html?v=6">
-    <div class="title">Dream Theater — Under A Glass Moon (Lead Guitar Solo)</div>
-    <div class="meta">John Petrucci &bull; Score mm. 161–192 (Bars 1–32) &bull; 4/4 &bull; 143 BPM &bull; B major / E Lydian</div>
-    <span class="badge">&#10548; 34 Bend Notes &middot; TAB 精準框 &middot; Phrase/Bar Playback</span>
-  </a>
-  <a class="card" href="./mock-report.html?v=6">
-    <div class="title">Obsidian Pulse 7/8 (Synthetic Test v6)</div>
-    <div class="meta">16 Bars &bull; 7/8 (2+2+3 / 3+2+2) &bull; 138 BPM &bull; E minor</div>
-    <span class="badge">&#10548; 2 Bend Notes &middot; TAB 精準框 &middot; Phrase/Bar Playback</span>
-  </a>
+  <header>
+    <h1>結他歌曲分析報告</h1>
+    <p class="lead">專為 iPhone Safari 與桌面版設計的離線互動結他分析工作台：上方固定緊湊版 Fretboard 與 Mini-TAB（顯示 Bend 推弦、Tie Sustain 與精準 TAB 指引方框），下方支援左右滑動卡片閱讀與目前 Bar 對齊的樂理／指法分析，並可點擊內文音符與試聽整段 Phrase 或單一 Bar。</p>
+  </header>
+  <main>
+    <p class="section-label">歌曲分析報告</p>
+    <a class="card" href="./under-a-glass-moon-solo.html">
+  <div class="title">Dream Theater — Under A Glass Moon (Lead Guitar Solo)</div>
+  <div class="meta">John Petrucci • Score mm. 161–192 &bull; Bars 1–32 &bull; 4/4 &bull; 143 BPM &bull; B major / E Lydian</div>
+  <div class="badge-row"><span class="badge amber">&#10548; 34 Bend Notes</span><span class="badge">Standard E</span><span class="badge cyan">TAB 精準指引框 &middot; Phrase/Bar Playback</span></div>
+</a>
+    <details class="dev-fixtures">
+  <summary>開發測試範例 / Odd-Meter 驗證範本</summary>
+  <div class="fixture-list">
+    <a class="card fixture-card" href="./mock-report.html">
+      <div class="title">Obsidian Pulse 7/8 (Synthetic 7/8 Fixture)</div>
+      <div class="meta">7/8 (2+2+3 / 3+2+2) Odd-Meter Study &bull; Bars 1–16 &bull; 7/8 &bull; 138 BPM &bull; E minor</div>
+      <div class="badge-row"><span class="badge amber">&#10548; 2 Bend Notes</span><span class="badge">Standard E</span><span class="badge cyan">TAB 精準指引框 &middot; Phrase/Bar Playback</span></div>
+    </a>
+  </div>
+</details>
+  </main>
 </div>
 </body>
 </html>

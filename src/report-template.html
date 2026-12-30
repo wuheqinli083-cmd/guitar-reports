@@ -1,0 +1,3976 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161b22'/%3E%3Cpath d='M9 22 Q19 22 19 10' fill='none' stroke='%23f0b429' stroke-width='3' stroke-linecap='round'/%3E%3Cpolygon points='14,13 19,6 24,13' fill='%23f0b429'/%3E%3C/svg%3E">
+<title>{{PAGE_TITLE}}</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-card: #1c222b;
+    --bg-soft: #212834;
+    --border: #30363d;
+    --border-bright: #485363;
+    --text: #e6edf3;
+    --text-muted: #9da7b3;
+    --accent: #58a6ff;
+    --accent-bg: rgba(88, 166, 255, 0.16);
+    --amber: #f0b429;
+    --amber-bg: rgba(240, 180, 41, 0.16);
+    --emerald: #3fb950;
+    --emerald-bg: rgba(63, 185, 80, 0.15);
+    --coral: #ff7b72;
+    --coral-bg: rgba(255, 123, 114, 0.16);
+    --violet: #d2a8ff;
+    --violet-bg: rgba(210, 168, 255, 0.16);
+    --cyan: #56d4dd;
+    --radius: 9px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  /* Split-stage viewport lock so Fretboard & Mini-TAB always stay visible */
+  .app-shell {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    height: 100dvh;
+    max-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    gap: 4px;
+    padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  }
+
+  @media (max-height: 519px) {
+    .app-shell {
+      height: auto;
+      max-height: none;
+      overflow: visible;
+    }
+    .report-pane, .report-deck {
+      overflow: visible !important;
+    }
+  }
+
+  /* Ultra-slim Header */
+  .hero {
+    position: relative;
+    z-index: 20;
+    flex: 0 0 auto;
+    background: linear-gradient(145deg, #161b22 0%, #111824 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 3px 7px;
+  }
+
+  .hero-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .hero-back {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-card);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .hero-back:hover {
+    background: var(--bg-soft);
+    border-color: var(--accent);
+    color: #9ecbff;
+  }
+
+  .hero-back:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .hero-title-group {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Hide subtitle on mobile to maximize lower deck space; shown inline on desktop */
+  .hero-compact-meta {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: 0 0 auto;
+  }
+
+  .hero-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 2px 7px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* Collapsible drawers (info-drawer floats as overlay sheet on mobile so header never crushes deck) */
+  .extras-drawer {
+    display: none;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid var(--border);
+  }
+
+  .info-drawer {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 30;
+    max-height: 60dvh;
+    overflow-y: auto;
+    background: #161b22;
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .info-drawer.open, .extras-drawer.open {
+    display: block;
+  }
+
+  .hero-sub {
+    margin: 0 0 4px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+
+  .pill.accent { border-color: var(--accent); color: #9ecbff; background: var(--accent-bg); }
+  .pill.amber { border-color: var(--amber); color: #ffd98a; background: var(--amber-bg); font-weight: 700; }
+  .pill.emerald { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-bg); }
+  .pill.cyan { border-color: var(--cyan); color: #9bf0f6; background: rgba(86, 212, 221, 0.16); font-weight: 700; cursor: pointer; }
+  .pill.cyan:hover { background: rgba(86, 212, 221, 0.28); }
+
+  .epistemic-detail {
+    padding: 5px 7px;
+    border-left: 3px solid var(--amber);
+    border-radius: 5px;
+    background: rgba(240, 180, 41, 0.09);
+    color: #f6d57a;
+    font-size: 0.71rem;
+    line-height: 1.4;
+  }
+
+  .drawer-footer-row {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.7rem;
+  }
+
+  .drawer-footer-row button {
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+
+  /* Controls */
+  button, select {
+    font-family: inherit;
+    color: var(--text);
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  button:hover, select:hover {
+    background: var(--bg-soft);
+    border-color: var(--accent);
+  }
+
+  button:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  button.active, .toggle-btn.active {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #9ecbff;
+    font-weight: 600;
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* Main Split Grid */
+  .workbench-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  /* Ultra-compact Pinned Visual Stage (bounded on mobile so drawers never crush lower deck) */
+  .visual-pane {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-height: 54dvh;
+    overflow-y: auto;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-bright) transparent;
+  }
+
+  .visual-pane > *, .visual-swipe-zone > * {
+    flex: 0 0 auto;
+  }
+
+  /* Compact Bar navigator row */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .nav-step-btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-row select {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 44px;
+    padding: 2px 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  /* Pointer-draggable Bar Scrubber with Bend pips (single accessible slider track) */
+  .bar-scrubber {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    height: 24px;
+    padding: 5px 0;
+    width: 100%;
+    user-select: none;
+    touch-action: none;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .bar-scrubber:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .scrub-seg {
+    flex: 1 1 0;
+    min-width: 4px;
+    border-radius: 2px;
+    background: #232a36;
+    position: relative;
+    pointer-events: none;
+    transition: background 0.1s ease;
+  }
+
+  .scrub-seg.in-phrase { background: rgba(88, 166, 255, 0.30); }
+  .scrub-seg.active { background: var(--accent); box-shadow: 0 0 0 1px #9ecbff; }
+  .scrub-seg.has-bend::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    top: 0;
+    height: 4px;
+    border-radius: 2px 2px 0 0;
+    background: var(--amber);
+  }
+  .scrub-seg.active.has-bend::after { background: #ffe08a; }
+
+  /* Horizontally scrollable strips with subtle edge fade cue */
+  .scroll-strip-wrap {
+    position: relative;
+    min-width: 0;
+  }
+
+  .scroll-strip-wrap::before,
+  .scroll-strip-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 2;
+  }
+
+  .scroll-strip-wrap::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg-elev) 0%, rgba(22, 27, 34, 0) 100%);
+  }
+
+  .scroll-strip-wrap::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg-elev) 0%, rgba(22, 27, 34, 0) 100%);
+  }
+
+  .scroll-strip-wrap.can-scroll-left::before { opacity: 1; }
+  .scroll-strip-wrap.can-scroll-right::after { opacity: 1; }
+
+  /* Compact single-row controls strip */
+  .controls-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .controls-strip::-webkit-scrollbar { display: none; }
+
+  .toggle-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 4px 9px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+
+  .toggle-btn.play-btn {
+    border-color: var(--emerald);
+    color: #8ee59b;
+  }
+
+  .toggle-btn.play-btn.active {
+    border-color: var(--coral);
+    background: var(--coral-bg);
+    color: #ffb3ad;
+  }
+
+  .audio-status {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex: 0 0 auto;
+    padding-left: 2px;
+  }
+
+  /* Swipeable Fretboard + Mini-TAB deck */
+  .visual-swipe-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    touch-action: pan-x pan-y;
+  }
+
+  .svg-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 6px;
+    background: #0a0e14;
+    border: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .svg-wrap.full-neck svg {
+    width: 900px;
+    min-width: 900px;
+  }
+
+  .minitab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    min-height: 22px;
+    padding: 0 1px;
+  }
+
+  .minitab-head-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .minitab-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .swipe-hint {
+    font-size: 0.66rem;
+    color: #8b949e;
+    white-space: nowrap;
+  }
+
+  /* On-demand Note Inspector (0px height when idle!) */
+  .note-inspector {
+    display: none;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--text);
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    line-height: 1.35;
+  }
+
+  .note-inspector.visible {
+    display: flex;
+  }
+
+  .inspector-text {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .inspector-close {
+    flex: 0 0 auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+    border-radius: 6px;
+    background: transparent;
+    border-color: var(--border-bright);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .inspector-bend-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--amber-bg);
+    border: 1px solid var(--amber);
+    color: #ffd98a;
+    font-weight: 700;
+    font-size: 0.65rem;
+  }
+
+  /* Collapsible Legend */
+  .visual-legend {
+    display: none;
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: #12171f;
+    border: 1px solid var(--border);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .visual-legend.open { display: block; }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 9px;
+    align-items: center;
+  }
+
+  .legend-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  .legend-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .legend-epistemic {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border);
+    color: #d7b762;
+    font-size: 0.66rem;
+    line-height: 1.38;
+  }
+
+  .extras-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .extras-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  /* Lower Aligned Report Pane with Horizontal Swipe Slide Deck */
+  .report-pane {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .tab-bar-wrap::before {
+    background: linear-gradient(90deg, #131821 0%, rgba(19, 24, 33, 0) 100%);
+  }
+
+  .tab-bar-wrap::after {
+    background: linear-gradient(270deg, #131821 0%, rgba(19, 24, 33, 0) 100%);
+  }
+
+  .tab-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 3px 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+    background: #131821;
+  }
+
+  .tab-bar::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 6px;
+    background: var(--bg-card);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #9ecbff;
+  }
+
+  .tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    opacity: 0.85;
+    margin-left: 2px;
+  }
+
+  /* Compact Slide Pager Bar */
+  .slide-pager {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 2px 5px;
+    border-bottom: 1px solid rgba(48, 54, 61, 0.75);
+    background: #141a23;
+    min-height: 46px;
+  }
+
+  .pager-left {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .pager-btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pager-dots {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex: 0 0 auto;
+  }
+
+  .pager-dot {
+    min-width: 24px;
+    min-height: 44px;
+    border: none;
+    padding: 0 3px;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pager-dot:hover {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .pager-dot-pill {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #4b5566;
+    transition: width 0.14s ease, background 0.14s ease;
+    pointer-events: none;
+  }
+
+  .pager-dot.active .pager-dot-pill {
+    width: 16px;
+    background: var(--accent);
+  }
+
+  .pager-label {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 3px;
+  }
+
+  .align-scope-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 2px 9px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .align-scope-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: #9ecbff;
+  }
+
+  /* Slide Deck Container (Horizontal Swipe, Fits Without Scrolling!) */
+  .report-deck {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 7px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-bright) transparent;
+  }
+
+  /* Slide Card */
+  .slide-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02);
+  }
+
+  .slide-card.synced-highlight {
+    border-color: rgba(88, 166, 255, 0.72);
+    background: #1a2433;
+  }
+
+  .slide-card p {
+    margin: 5px 0;
+    font-size: 0.86rem;
+    line-height: 1.54;
+    color: var(--text);
+  }
+
+  .slide-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .item-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  .item-title {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.32;
+  }
+
+  .inline-bar-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    padding: 5px 7px;
+    margin: 5px 0;
+    border-radius: 7px;
+    background: rgba(13, 17, 23, 0.65);
+    border: 1px solid var(--border);
+    font-size: 0.72rem;
+  }
+
+  .snap-item {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .snap-item strong { color: var(--text); }
+
+  .chord-anchor-btn {
+    min-height: 36px;
+    min-width: 44px;
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-card);
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .chord-anchor-btn.active {
+    border-color: var(--coral);
+    background: var(--coral-bg);
+    color: #ffb3ad;
+  }
+
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin: 5px 0;
+    font-size: 0.79rem;
+  }
+
+  .kv-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 7px;
+    line-height: 1.35;
+  }
+
+  .kv-label {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    margin-bottom: 1px;
+  }
+
+  .muted { color: var(--text-muted); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-soft);
+    color: var(--text-muted);
+  }
+
+  .badge.hypothesis { border-color: var(--violet); color: var(--violet); background: var(--violet-bg); }
+  .badge.fact { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-bg); }
+  .badge.counterfactual { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+  .badge.diff-foundation { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-bg); }
+  .badge.diff-intermediate { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+  .badge.diff-advanced { border-color: var(--coral); color: var(--coral); background: var(--coral-bg); }
+
+  .bar-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 44px;
+    padding: 2px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: var(--accent-bg);
+    color: #9ecbff;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .bar-chip.active { background: var(--accent); color: #0d1117; }
+
+  .inline-bar-link {
+    display: inline;
+    padding: 1px 4px;
+    margin: 0 1px;
+    border-radius: 4px;
+    border: 1px solid rgba(88, 166, 255, 0.55);
+    background: rgba(88, 166, 255, 0.12);
+    color: #9ecbff;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .inline-bar-link.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d1117;
+  }
+
+  .groove-callout {
+    border-left: 3px solid var(--cyan);
+    background: rgba(86, 212, 221, 0.08);
+    padding: 6px 9px;
+    border-radius: 5px;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .one-liner {
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.14), rgba(210, 168, 255, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .ev-drawer {
+    margin-top: 6px;
+    border-top: 1px dashed var(--border);
+    padding-top: 4px;
+  }
+
+  .ev-drawer summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 4px 2px;
+  }
+
+  .ev-drawer summary::-webkit-details-marker { display: none; }
+  .ev-drawer summary::before { content: "\25b8"; font-size: 0.66rem; color: var(--accent); }
+  .ev-drawer[open] summary::before { content: "\25be"; }
+
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 3px;
+  }
+
+  .ev-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  .list-tight {
+    margin: 5px 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .list-tight li { margin-bottom: 4px; }
+
+  .slide-hint-row {
+    margin-top: 7px;
+    text-align: center;
+    font-size: 0.68rem;
+    color: #8b949e;
+  }
+
+  .empty-filter-box {
+    padding: 16px 12px;
+    border-radius: 9px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-bright);
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .empty-filter-box button {
+    margin-top: 8px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: #9ecbff;
+    font-weight: 600;
+  }
+
+  .fallback-box {
+    padding: 10px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  .svg-node { cursor: pointer; }
+  .svg-bar-hit { cursor: pointer; }
+  .svg-tab-ev { cursor: pointer; }
+  .svg-tab-ev .ev-bg { fill: transparent; transition: fill 0.12s ease; }
+  .svg-tab-ev:hover .ev-bg { fill: rgba(88, 166, 255, 0.1); }
+  .svg-tab-ev.selected .ev-bg { fill: rgba(88, 166, 255, 0.22); }
+  .svg-tab-ev.playing .ev-bg { fill: rgba(240, 180, 41, 0.26); }
+
+  /* Swipe glide animations */
+  @keyframes glideFromRight {
+    from { transform: translateX(14px); opacity: 0.75; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes glideFromLeft {
+    from { transform: translateX(-14px); opacity: 0.75; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .glide-left { animation: glideFromRight 165ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .glide-right { animation: glideFromLeft 165ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* Inline Fretboard Note Circle Icon (direct dot matching Fretboard colors, with expanded touch hit area) */
+  .fb-note-token {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5.5px;
+    margin: 0 2px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.76em;
+    font-weight: 800;
+    line-height: 1;
+    vertical-align: middle;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: box-shadow 0.12s ease, transform 0.12s ease;
+  }
+  .fb-note-token::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+  .fb-note-token:hover {
+    box-shadow: 0 0 0 2px rgba(86, 212, 221, 0.7);
+  }
+  .fb-note-token.active {
+    box-shadow: 0 0 0 2px rgba(86, 212, 221, 0.95);
+    transform: scale(1.04);
+  }
+  .sf-pos-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+    align-items: center;
+  }
+
+  /* TAB Spotlight guide buttons */
+  .tab-spot-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(86, 212, 221, 0.28);
+  }
+  .tab-spot-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(86, 212, 221, 0.65);
+    background: rgba(86, 212, 221, 0.12);
+    color: #9bf0f6;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .tab-spot-btn:hover {
+    background: rgba(86, 212, 221, 0.24);
+    border-color: var(--cyan);
+  }
+  .tab-spot-btn.active {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #0d1117;
+    font-weight: 700;
+  }
+  .svg-tab-spotlight rect {
+    filter: drop-shadow(0 0 3px rgba(86, 212, 221, 0.55));
+  }
+
+  /* Desktop >= 960px side-by-side split stage */
+  @media (min-width: 960px) {
+    .app-shell {
+      height: 100vh;
+      max-height: 100vh;
+      padding: 8px 14px;
+      gap: 7px;
+    }
+    .hero { padding: 6px 12px; }
+    .hero-back, .hero-btn { min-height: 34px; min-width: 34px; }
+    .info-drawer {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      padding: 5px 0 0;
+      margin-top: 5px;
+      box-shadow: none;
+    }
+    .hero-title { font-size: 1.06rem; }
+    .hero-compact-meta { display: block; }
+    #btn-toggle-extras, #btn-toggle-legend, .swipe-hint { display: none; }
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(470px, 50%) minmax(0, 1fr);
+      gap: 12px;
+    }
+    .visual-pane {
+      height: 100%;
+      max-height: none;
+      overflow-y: auto;
+      padding: 10px;
+      gap: 6px;
+    }
+    .nav-step-btn { min-width: 34px; min-height: 34px; }
+    .nav-row select { height: 34px; }
+    .bar-scrubber { height: 18px; padding: 3px 0; }
+    .toggle-btn { min-height: 32px; min-width: 32px; padding: 2px 8px; }
+    .inspector-close { min-width: 28px; min-height: 28px; }
+    .extras-drawer, .visual-legend {
+      display: block !important;
+    }
+    .report-pane { height: 100%; }
+    .tab-btn {
+      flex: 1 1 auto;
+      min-height: 36px;
+      font-size: 0.78rem;
+    }
+    .slide-pager { min-height: 36px; padding: 3px 6px; }
+    .pager-btn { min-width: 30px; min-height: 30px; }
+    .pager-dot { min-width: 18px; min-height: 28px; }
+    .align-scope-btn { min-height: 30px; min-width: 30px; }
+    .bar-chip, .chord-anchor-btn { min-height: 28px; }
+    .tab-spot-btn { min-height: 32px; }
+    .report-deck { padding: 10px 12px; }
+    .slide-card { padding: 14px 16px; }
+    .slide-card p { font-size: 0.92rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="hero">
+    <div class="hero-bar">
+      <a class="hero-back" href="./index.html" aria-label="返回報告目錄">&lsaquo; 目錄</a>
+      <div class="hero-title-group">
+        <h1 class="hero-title" id="song-title">正在載入報告...</h1>
+        <div class="hero-compact-meta" id="hero-compact-meta"></div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="hero-btn" id="btn-toggle-extras" aria-expanded="false" aria-controls="extras-drawer">Meter</button>
+        <button type="button" class="hero-btn" id="btn-toggle-legend" aria-expanded="false" aria-controls="visual-legend">圖例</button>
+        <button type="button" class="hero-btn" id="btn-toggle-info" aria-expanded="false" aria-controls="info-drawer" title="報告資訊">資訊</button>
+      </div>
+    </div>
+    <div class="info-drawer" id="info-drawer">
+      <p class="hero-sub" id="song-subtitle"></p>
+      <div class="meta-pills" id="meta-pills"></div>
+      <div class="epistemic-detail" id="epistemic-detail"></div>
+      <div class="drawer-footer-row">
+        <span class="muted">離線零 CDN 報告 &middot; 事實 ＋ 作曲假設</span>
+        <button type="button" id="btn-toggle-tags">展開驗證標籤</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workbench-grid">
+    <!-- ALWAYS-VISIBLE COMPACT VISUAL STAGE -->
+    <section class="visual-pane" id="visual-pane" aria-label="互動式結他 Fretboard 與 Mini-TAB">
+      <div class="nav-row">
+        <button type="button" class="nav-step-btn" id="btn-prev-bar" aria-label="上一 Bar">&lsaquo;</button>
+        <select id="phrase-select" aria-label="選取 Bar 或 Phrase"></select>
+        <button type="button" class="nav-step-btn" id="btn-next-bar" aria-label="下一 Bar">&rsaquo;</button>
+      </div>
+
+      <div class="bar-scrubber" id="bar-scrubber" role="slider" tabindex="0" aria-label="Bar 快速跳轉列" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-valuetext="Bar 1"></div>
+
+      <div class="scroll-strip-wrap" id="controls-strip-wrap">
+        <div class="controls-strip" id="controls-strip" role="toolbar" aria-label="Fretboard 與播放控制">
+          <button type="button" class="toggle-btn play-btn" id="btn-play-bar" aria-label="試聽音訊">&#9654; Play</button>
+          <button type="button" class="toggle-btn active" id="btn-play-scope" title="切換試聽整段 Phrase 或單一 Bar">聽:Phrase</button>
+          <button type="button" class="toggle-btn" id="btn-rate-cycle" aria-label="切換播放 Tempo 倍率">1.0&times;</button>
+          <span class="audio-status" id="audio-status"></span>
+          <button type="button" class="toggle-btn active" data-overlay="intervals">Intervals</button>
+          <button type="button" class="toggle-btn" data-overlay="notes">Notes</button>
+          <button type="button" class="toggle-btn" data-overlay="frets">Frets</button>
+          <button type="button" class="toggle-btn" id="btn-ref-mode" aria-pressed="false" title="切換 Key 或 Chord Interval 基準">Ref:Key</button>
+          <button type="button" class="toggle-btn active" id="btn-fret-scope" title="切換顯示此 Bar 或整段 Phrase">Scope:Bar</button>
+          <button type="button" class="toggle-btn" id="btn-neck-zoom" data-zoom="auto">Full Neck</button>
+        </div>
+      </div>
+
+      <div class="visual-swipe-zone" id="visual-swipe-zone">
+        <div class="svg-wrap" id="fretboard-wrap"></div>
+
+        <div class="minitab-head">
+          <div class="minitab-head-left">
+            <span class="minitab-title" id="minitab-title">Bar 1 Mini-TAB</span>
+            <span class="pill accent" id="minitab-chord-pill" style="display:none"></span>
+            <span class="pill amber" id="bend-count-pill" style="display:none"></span>
+            <button type="button" class="pill cyan" id="tab-spot-pill" style="display:none" title="點擊清除 TAB 指引框"></button>
+          </div>
+          <span class="swipe-hint">&larr; 滑動換Bar &rarr;</span>
+        </div>
+
+        <div class="svg-wrap" id="minitab-wrap"></div>
+
+        <div class="note-inspector" id="note-inspector" role="status" aria-live="polite">
+          <span class="inspector-text" id="inspector-text"></span>
+          <button type="button" class="inspector-close" id="btn-close-inspector" aria-label="收起 Note 詳細資訊">&times;</button>
+        </div>
+      </div>
+
+      <div class="visual-legend" id="visual-legend">
+        <div class="legend-row">
+          <span class="legend-dot"><span class="legend-swatch" style="background:#f0b429"></span>R / 1</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#58a6ff"></span>b3 / 3</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#3fb950"></span>4 / 5</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#ff7b72"></span>#11 / b5 / b2</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#d2a8ff"></span>7 / 9 / 13</span>
+          <span class="legend-dot"><span class="legend-swatch" style="border:2px solid #56d4dd;background:transparent"></span>Open Pedal</span>
+        </div>
+        <div class="legend-row" style="margin-top:4px">
+          <span class="legend-dot" style="color:#ffd98a;font-weight:700">&#10548; / B = Bend</span>
+          <span class="legend-dot" style="color:#f0b429">--- (n) = Tie Sustain</span>
+          <span class="legend-dot">~ Vibrato</span>
+          <span class="legend-dot">/ Slide</span>
+          <span class="legend-dot">h/p Hammer-on / Pull-off</span>
+          <span class="legend-dot">H Harmonic</span>
+          <span class="legend-dot">x Dead Note</span>
+          <span class="legend-dot">PM Palm Mute</span>
+        </div>
+        <div class="legend-epistemic">註：原譜 JSON 僅記錄 Bend Note 位置，未含 Semitone 推弦幅度（如 1/2 或 Full Step）；試聽預設模擬 +2 Semitones，實際高度請搭配原曲校準。</div>
+      </div>
+
+      <div class="extras-drawer" id="extras-drawer">
+        <div class="extras-block">
+          <div>
+            <div class="extras-label">
+              <span>Subdivision</span>
+              <span class="pill amber" id="subdiv-pill">—</span>
+            </div>
+            <div class="svg-wrap" id="subdivision-wrap"></div>
+          </div>
+          <div>
+            <div class="extras-label">
+              <span>Tension &amp; Density 曲線</span>
+              <span class="muted" style="font-size:0.66rem">點擊跳轉 Bar</span>
+            </div>
+            <div class="svg-wrap" id="tension-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOWER HORIZONTAL SWIPEABLE SLIDE DECK -->
+    <section class="report-pane" aria-label="歌曲分析 Slide Deck">
+      <div class="scroll-strip-wrap tab-bar-wrap" id="tab-bar-wrap">
+        <nav class="tab-bar" id="tab-bar" role="tablist" aria-label="分析章節">
+          <button type="button" class="tab-btn" id="tab-phrases" role="tab" aria-selected="true" aria-controls="report-deck" data-tab="phrases">Phrase 詳解<span class="tab-count" id="cnt-phrases"></span></button>
+          <button type="button" class="tab-btn" id="tab-big-picture" role="tab" aria-selected="false" aria-controls="report-deck" data-tab="big-picture">整體架構<span class="tab-count" id="cnt-big-picture"></span></button>
+          <button type="button" class="tab-btn" id="tab-composers-mind" role="tab" aria-selected="false" aria-controls="report-deck" data-tab="composers-mind">作曲思維<span class="tab-count" id="cnt-composers-mind"></span></button>
+          <button type="button" class="tab-btn" id="tab-mechanics" role="tab" aria-selected="false" aria-controls="report-deck" data-tab="mechanics">Guitar Mechanics<span class="tab-count" id="cnt-mechanics"></span></button>
+          <button type="button" class="tab-btn" id="tab-drills" role="tab" aria-selected="false" aria-controls="report-deck" data-tab="drills">Practice Drills<span class="tab-count" id="cnt-drills"></span></button>
+        </nav>
+      </div>
+      <div class="slide-pager" id="slide-pager">
+        <div class="pager-left">
+          <button type="button" class="pager-btn" id="btn-prev-slide" aria-label="上一張卡片">&lsaquo;</button>
+          <div class="pager-dots" id="pager-dots"></div>
+          <span class="pager-label" id="pager-label">1 / 1</span>
+          <button type="button" class="pager-btn" id="btn-next-slide" aria-label="下一張卡片">&rsaquo;</button>
+        </div>
+        <button type="button" class="align-scope-btn active" id="btn-analysis-filter" aria-pressed="true">篩選:此Bar</button>
+      </div>
+      <div class="report-deck" id="report-deck" role="tabpanel" aria-labelledby="tab-phrases"></div>
+    </section>
+  </main>
+</div>
+
+<script type="application/json" id="facts-data">{{FACTS_JSON}}</script>
+<script type="application/json" id="analysis-data">{{ANALYSIS_JSON}}</script>
+<script>
+(function () {
+  "use strict";
+
+  function parseEmbeddedJson(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    try {
+      var raw = (el.textContent || "null").replace(/<\\!--/g, "<!--");
+      return JSON.parse(raw);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function escapeHtml(val) {
+    return String(val === null || val === undefined ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  var FACTS = parseEmbeddedJson("facts-data");
+  var ANALYSIS = parseEmbeddedJson("analysis-data");
+
+  if (!FACTS || !ANALYSIS) {
+    document.getElementById("song-title").textContent = "無法載入內嵌報告 JSON 資料。";
+    return;
+  }
+
+  var TOTAL_BARS = FACTS.metadata.total_bars;
+  var STRINGS = FACTS.instrument.tuning.strings || [];
+  var STRING_COUNT = FACTS.instrument.string_count || STRINGS.length || 6;
+  var FRET_COUNT = FACTS.instrument.fret_count || 24;
+  var HAS_TAB = Boolean(FACTS.metadata.has_tab_positions);
+
+  var PC_TO_SEMI = {
+    "C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4,
+    "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11
+  };
+  var SEMI_TO_DEGREE = ["R", "b2", "2", "b3", "3", "4", "#11", "5", "b6", "6", "b7", "7"];
+  var ARTIC_BADGE = {
+    "palm_mute": "PM",
+    "hammer_on": "h",
+    "pull_off": "p",
+    "slide": "/",
+    "bend": "B",
+    "vibrato": "~",
+    "let_ring": "lr",
+    "harmonic": "H",
+    "pinch_harmonic": "PH",
+    "dead_note": "x",
+    "tap": "T",
+    "grace_note": "g",
+    "staccato": ".",
+    "tie": "="
+  };
+  var ARTIC_LABEL = {
+    "palm_mute": "Palm Mute",
+    "hammer_on": "Hammer-on",
+    "pull_off": "Pull-off",
+    "slide": "Slide",
+    "bend": "Bend",
+    "vibrato": "Vibrato",
+    "let_ring": "Let Ring",
+    "harmonic": "Harmonic",
+    "pinch_harmonic": "Pinch Harmonic",
+    "dead_note": "Dead Note",
+    "tap": "Tap",
+    "grace_note": "Grace Note",
+    "staccato": "Staccato",
+    "tie": "Tie",
+    "accent": "Accent"
+  };
+  var EPISTEMIC_LABEL = {
+    "observed_fact": "客觀事實",
+    "compositional_hypothesis": "作曲假設"
+  };
+  var DIFFICULTY_LABEL = {
+    "foundation": "基礎 Foundation",
+    "intermediate": "進階 Intermediate",
+    "advanced": "高階 Advanced"
+  };
+  var RATE_STEPS = [1.0, 0.75, 0.5];
+
+  var BAR_BEND_COUNTS = [];
+  for (var bi = 0; bi < FACTS.bars.length; bi++) {
+    var bCount = 0;
+    var evs = FACTS.bars[bi].events || [];
+    for (var ei = 0; ei < evs.length; ei++) {
+      var nts = evs[ei].notes || [];
+      for (var ni = 0; ni < nts.length; ni++) {
+        if ((nts[ni].articulations || []).indexOf("bend") !== -1) bCount++;
+      }
+    }
+    BAR_BEND_COUNTS.push(bCount);
+  }
+
+  function intervalFromRootPc(notePc, rootPc, chordSymbol) {
+    var a = PC_TO_SEMI[notePc];
+    var b = PC_TO_SEMI[rootPc];
+    if (a === undefined || b === undefined) return "?";
+    var semi = (a - b + 12) % 12;
+    if (chordSymbol) {
+      if (semi === 3 && /#9/.test(chordSymbol)) return "#9";
+      if (semi === 1 && /b9/.test(chordSymbol)) return "b9";
+      if (semi === 6 && /b5|dim/.test(chordSymbol)) return "b5";
+      if (semi === 8 && /#5|aug/.test(chordSymbol)) return "#5";
+    }
+    return SEMI_TO_DEGREE[semi];
+  }
+
+  function formatArticList(arts) {
+    if (!arts || !arts.length) return "Normal";
+    return arts.map(function (a) { return ARTIC_LABEL[a] || a; }).join(" / ");
+  }
+
+  var state = {
+    focusBar: 1,
+    customRange: null,
+    fretScope: "bar",          // "bar" | "phrase"
+    analysisFilter: "aligned", // "aligned" | "all"
+    overlay: "intervals",
+    fullNeck: false,
+    intervalRef: "auto",
+    selectedChord: null,
+    selectedEventIdx: null,
+    deckBar: 1,
+    deckRange: null,
+    tabHighlight: null,        // { bar, label, key, boxes }
+    highlightNode: null,       // { string, fret }
+    playScope: "phrase",       // "phrase" | "bar"
+    audioRate: 1.0,
+    showAllTags: false,
+    activeTab: "phrases",
+    slideIdx: 0,
+    slides: []
+  };
+
+  var audioCtx = null;
+  var activeOscs = [];
+  var playTimers = [];
+  var isPlaying = false;
+  var playToken = 0;
+
+  function clampBar(b) {
+    var n = parseInt(b, 10);
+    if (!Number.isFinite(n)) return 1;
+    return Math.max(1, Math.min(TOTAL_BARS, n));
+  }
+
+  function barsOverlap(aStart, aEnd, bStart, bEnd) {
+    return aStart <= bEnd && bStart <= aEnd;
+  }
+
+  function findPhraseForBar(barNum) {
+    var list = ANALYSIS.phrases || [];
+    for (var i = 0; i < list.length; i++) {
+      if (barNum >= list[i].bars[0] && barNum <= list[i].bars[1]) return list[i];
+    }
+    return null;
+  }
+
+  function getActiveRange() {
+    if (state.customRange) return { start: state.customRange[0], end: state.customRange[1] };
+    if (state.fretScope === "phrase") {
+      var ph = findPhraseForBar(state.focusBar);
+      if (ph) return { start: ph.bars[0], end: ph.bars[1] };
+    }
+    return { start: state.focusBar, end: state.focusBar };
+  }
+
+  function getFilterRange() {
+    if (state.customRange) return { start: state.customRange[0], end: state.customRange[1] };
+    return { start: state.focusBar, end: state.focusBar };
+  }
+
+  function getDeckFilterRange() {
+    if (state.deckRange) return { start: state.deckRange[0], end: state.deckRange[1] };
+    return { start: state.deckBar, end: state.deckBar };
+  }
+
+  function getActiveBars() {
+    var r = getActiveRange();
+    return FACTS.bars.slice(r.start - 1, r.end);
+  }
+
+  function formatRangeLabel(s, e) {
+    return s === e ? ("Bar " + s) : ("Bars " + s + "\u2013" + e);
+  }
+
+  function chipHtml(s, e, focusBar) {
+    var start = clampBar(s);
+    var end = clampBar(e);
+    if (end < start) { var t = start; start = end; end = t; }
+    var r = getFilterRange();
+    var isActive = barsOverlap(start, end, r.start, r.end);
+    var focusAttr = focusBar ? (' data-focus-bar="' + clampBar(focusBar) + '"') : "";
+    return (
+      '<button type="button" class="bar-chip' + (isActive ? " active" : "") + '" ' +
+      'data-bar-start="' + start + '" data-bar-end="' + end + '"' + focusAttr + ">" +
+      escapeHtml("[" + formatRangeLabel(start, end) + "]") +
+      "</button>"
+    );
+  }
+
+  // Pre-index exact score spellings and per-bar bend flags for (bar, string, fret)
+  var SF_INDEX = {};
+  var SF_BAR_INDEX = {};
+  (FACTS.bars || []).forEach(function (b) {
+    (b.events || []).forEach(function (ev) {
+      (ev.notes || []).forEach(function (n) {
+        if (n.string === null || n.fret === null) return;
+        var k = n.string + ":" + n.fret;
+        var bk = b.bar + ":" + k;
+        var isB = (n.articulations || []).indexOf("bend") !== -1;
+        if (!SF_INDEX[k]) {
+          SF_INDEX[k] = {
+            string: n.string,
+            fret: n.fret,
+            pitch: n.pitch,
+            pitch_class: n.pitch_class,
+            midi: n.midi,
+            hasBend: isB
+          };
+        } else if (isB) {
+          SF_INDEX[k].hasBend = true;
+        }
+        if (!SF_BAR_INDEX[bk]) {
+          SF_BAR_INDEX[bk] = {
+            string: n.string,
+            fret: n.fret,
+            pitch: n.pitch,
+            pitch_class: n.pitch_class,
+            midi: n.midi,
+            hasBend: isB
+          };
+        } else if (isB) {
+          SF_BAR_INDEX[bk].hasBend = true;
+        }
+      });
+    });
+  });
+
+  var CHROMA_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  var CHROMA_FLAT  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+  function prefersFlats() {
+    var ke = FACTS.metadata.key_estimate || {};
+    return /b/.test(ke.tonic || "");
+  }
+
+  function lookupNoteForSF(stringNum, fretNum, pitchOverride, barNum) {
+    var s = parseInt(stringNum, 10);
+    var f = parseInt(fretNum, 10);
+    var k = s + ":" + f;
+    var barBase = barNum ? SF_BAR_INDEX[clampBar(barNum) + ":" + k] : null;
+    var base = barBase || SF_INDEX[k];
+    if (base) {
+      if (pitchOverride) {
+        var pcOv = String(pitchOverride).replace(/\d+$/, "");
+        return { string: s, fret: f, pitch: pitchOverride, pitch_class: pcOv, hasBend: base.hasBend };
+      }
+      return base;
+    }
+    if (pitchOverride) {
+      return { string: s, fret: f, pitch: pitchOverride, pitch_class: String(pitchOverride).replace(/\d+$/, ""), hasBend: false };
+    }
+    var sMeta = STRINGS[s - 1];
+    if (sMeta && typeof sMeta.midi === "number") {
+      var midi = sMeta.midi + f;
+      var tbl = prefersFlats() ? CHROMA_FLAT : CHROMA_SHARP;
+      var pc = tbl[((midi % 12) + 12) % 12];
+      var oct = Math.floor(midi / 12) - 1;
+      return { string: s, fret: f, pitch: pc + oct, pitch_class: pc, hasBend: false };
+    }
+    return { string: s, fret: f, pitch: "?", pitch_class: "?", hasBend: false };
+  }
+
+  function getIntervalRefForBar(barNum) {
+    if (!barNum) return getEffectiveIntervalRef();
+    var bn = clampBar(barNum);
+    if (state.intervalRef === "key") {
+      var ki = getKeyInfo();
+      return { mode: "key", rootPc: ki.root, chordSymbol: "", label: "Ref:Key" };
+    }
+    if (bn === state.focusBar) return getEffectiveIntervalRef();
+    var bObj = FACTS.bars[bn - 1];
+    var cands = bObj ? getPhraseAlignedChords([bObj], bn, bn) : [];
+    if (cands.length && PC_TO_SEMI[cands[0].root] !== undefined) {
+      return { mode: "chord", rootPc: cands[0].root, chordSymbol: cands[0].symbol, label: "Ref:" + cands[0].symbol };
+    }
+    return getEffectiveIntervalRef();
+  }
+
+  function computeBadgeVisual(info, explicitInterval, barNum) {
+    var ref = getIntervalRefForBar(barNum);
+    var iv = explicitInterval || intervalFromRootPc(info.pitch_class, ref.rootPc, ref.chordSymbol);
+    var col = intervalColor(iv);
+    var isOpen = info.fret === 0;
+    var bg = isOpen ? "#0a0e14" : col;
+    var fg = isOpen ? col : "#0d1117";
+    var bd = info.hasBend ? "#f0b429" : (isOpen ? col : "#0d1117");
+    var txt = info.pitch + (info.hasBend ? "\u2934" : "");
+    return { iv: iv, text: txt, style: "background:" + bg + ";color:" + fg + ";border:1.8px solid " + bd + ";" };
+  }
+
+  function renderFretboardNoteBadge(stringNum, fretNum, opts) {
+    var o = opts || {};
+    var barVal = o.bar ? clampBar(o.bar) : 0;
+    var info = lookupNoteForSF(stringNum, fretNum, o.pitchOverride, barVal);
+    var vis = computeBadgeVisual(info, o.interval || "", barVal);
+    var barAttr = barVal ? (' data-sf-bar="' + barVal + '"') : "";
+    var ivAttr = o.interval ? (' data-sf-interval="' + escapeHtml(o.interval) + '"') : "";
+    var activeCls = (state.highlightNode && state.highlightNode.string === info.string && state.highlightNode.fret === info.fret && (!barVal || state.focusBar === barVal)) ? " active" : "";
+    var ttl = "String " + info.string + " \u00b7 Fret " + info.fret + " \u00b7 " + info.pitch + " \u00b7 Interval " + vis.iv + (info.hasBend ? " (Bend)" : "") + (barVal ? (" \u00b7 Bar " + barVal) : "");
+    return (
+      '<button type="button" class="fb-note-token' + activeCls + '" style="' + vis.style + '" ' +
+      'data-sf-string="' + info.string + '" data-sf-fret="' + info.fret + '"' +
+      barAttr + ivAttr + ' title="' + escapeHtml(ttl) + '" aria-label="' + escapeHtml(ttl) + '">' +
+      escapeHtml(vis.text) +
+      "</button>"
+    );
+  }
+
+  function formatRichText(text, fallbackBar) {
+    var escaped = escapeHtml(text);
+    var ctxBar = fallbackBar ? clampBar(fallbackBar) : state.focusBar;
+    var tokenRe = /(\[Bars?\s+(\d+)(?:\s*(?:-|\u2013|\u2014)\s*(\d+))?\])|(\{\{note:([1-6]):(\d+)(?::(\d+))?\}\})|(s([1-6])f(\d+)(?:\s*[\(\uFF08]([A-G][#b]?\d)[\)\uFF09])?)/g;
+    return escaped.replace(tokenRe, function (_m, barAll, ba, bb, noteTokAll, ntS, ntF, ntB, sfAll, sStr, fStr, pOv) {
+      if (barAll) {
+        var start = clampBar(ba);
+        var end = bb ? clampBar(bb) : start;
+        if (end < start) { var tmp = start; start = end; end = tmp; }
+        ctxBar = start;
+        var r = getFilterRange();
+        var isActive = barsOverlap(start, end, r.start, r.end);
+        return (
+          '<button type="button" class="inline-bar-link' + (isActive ? " active" : "") + '" ' +
+          'data-bar-start="' + start + '" data-bar-end="' + end + '">' +
+          escapeHtml("[" + formatRangeLabel(start, end) + "]") +
+          "</button>"
+        );
+      }
+      if (noteTokAll) {
+        return renderFretboardNoteBadge(ntS, ntF, { bar: ntB ? clampBar(ntB) : ctxBar });
+      }
+      if (sfAll) {
+        return renderFretboardNoteBadge(sStr, fStr, { bar: ctxBar, pitchOverride: pOv || "" });
+      }
+      return _m;
+    });
+  }
+
+  function makeSpotlightKey(barNum, boxes) {
+    return String(barNum) + ":" + JSON.stringify(boxes || []);
+  }
+
+  function boxMatchesNote(bx, evIdx, sNum, fNum) {
+    if (!bx || bx.is_rest) return false;
+    if (evIdx < bx.ev_start || evIdx > bx.ev_end) return false;
+    if (Array.isArray(bx.strings) && bx.strings.length && bx.strings.indexOf(sNum) === -1) return false;
+    if (bx.fret !== undefined && bx.fret !== null && bx.fret !== fNum) return false;
+    return true;
+  }
+
+  function isNoteInSpotlight(barNum, evIdx, sNum, fNum) {
+    var hl = state.tabHighlight;
+    if (!hl || hl.bar !== barNum || !Array.isArray(hl.boxes)) return false;
+    for (var i = 0; i < hl.boxes.length; i++) {
+      if (boxMatchesNote(hl.boxes[i], evIdx, sNum, fNum)) return true;
+    }
+    return false;
+  }
+
+  function isRestInSpotlight(barNum, evIdx) {
+    var hl = state.tabHighlight;
+    if (!hl || hl.bar !== barNum || !Array.isArray(hl.boxes)) return false;
+    for (var i = 0; i < hl.boxes.length; i++) {
+      var bx = hl.boxes[i];
+      if (bx && bx.is_rest && evIdx >= bx.ev_start && evIdx <= bx.ev_end) return true;
+    }
+    return false;
+  }
+
+  function groupIndicesToNoteBoxes(idxs, sNum, fNum) {
+    if (!idxs || !idxs.length) return [];
+    var boxes = [];
+    var start = idxs[0];
+    var prev = idxs[0];
+    for (var i = 1; i < idxs.length; i++) {
+      if (idxs[i] === prev + 1) {
+        prev = idxs[i];
+      } else {
+        boxes.push({ ev_start: start, ev_end: prev, strings: [sNum], fret: fNum });
+        start = idxs[i];
+        prev = idxs[i];
+      }
+    }
+    boxes.push({ ev_start: start, ev_end: prev, strings: [sNum], fret: fNum });
+    return boxes;
+  }
+
+  function renderSpotlightButtons(spotlights) {
+    if (!Array.isArray(spotlights) || !spotlights.length) return "";
+    return (
+      '<div class="tab-spot-row">' +
+      spotlights.map(function (sp) {
+        var boxes = Array.isArray(sp.boxes) ? sp.boxes : [];
+        var key = makeSpotlightKey(sp.bar, boxes);
+        var hl = state.tabHighlight;
+        var isAct = hl && hl.key === key;
+        return (
+          '<button type="button" class="tab-spot-btn' + (isAct ? " active" : "") + '" ' +
+          'data-spot-bar="' + sp.bar + '" data-spot-key="' + escapeHtml(key) + '" ' +
+          'data-spot-boxes="' + escapeHtml(JSON.stringify(boxes)) + '" ' +
+          'data-spot-label="' + escapeHtml(sp.label) + '">' +
+          "&#x25A2; 指引 TAB：" + escapeHtml(sp.label) + " (Bar " + sp.bar + ")" +
+          "</button>"
+        );
+      }).join("") +
+      "</div>"
+    );
+  }
+
+  function findEventsForSFInBar(barNum, sNum, fNum) {
+    var b = FACTS.bars[clampBar(barNum) - 1];
+    if (!b || !b.events) return [];
+    var idxs = [];
+    for (var i = 0; i < b.events.length; i++) {
+      var ev = b.events[i];
+      if (ev.is_rest) continue;
+      for (var j = 0; j < ev.notes.length; j++) {
+        if (ev.notes[j].string === sNum && ev.notes[j].fret === fNum) {
+          idxs.push(i);
+          break;
+        }
+      }
+    }
+    return idxs;
+  }
+
+  function findFirstBarForSF(sNum, fNum, hintBar) {
+    if (hintBar && findEventsForSFInBar(hintBar, sNum, fNum).length) return clampBar(hintBar);
+    var r = getActiveRange();
+    for (var bn = r.start; bn <= r.end; bn++) {
+      if (findEventsForSFInBar(bn, sNum, fNum).length) return bn;
+    }
+    return hintBar ? clampBar(hintBar) : state.focusBar;
+  }
+
+  function renderTags(tags) {
+    if (!Array.isArray(tags) || !tags.length) return "";
+    return (
+      '<details class="ev-drawer"' + (state.showAllTags ? " open" : "") + ">" +
+      "<summary>驗證標籤 (" + tags.length + ")</summary>" +
+      '<div class="tags-row">' +
+      tags.map(function (t) {
+        return '<span class="ev-tag">' + escapeHtml(t) + "</span>";
+      }).join("") +
+      "</div></details>"
+    );
+  }
+
+  function intervalColor(iv) {
+    if (!iv) return "#6e7681";
+    if (iv === "R" || iv === "1") return "#f0b429";
+    if (iv === "b3" || iv === "3" || iv === "#9") return "#58a6ff";
+    if (iv === "4" || iv === "11" || iv === "5") return "#3fb950";
+    if (iv === "#11" || iv === "#4" || iv === "b5" || iv === "b2" || iv === "b9" || iv === "#5") return "#ff7b72";
+    return "#d2a8ff";
+  }
+
+  function getKeyInfo() {
+    var ke = FACTS.metadata.key_estimate || {};
+    var root = ke.tonic || "E";
+    var mode = (ke.mode || "minor").replace(/_/g, " ");
+    return { root: root, mode: mode };
+  }
+
+  function getPhraseAlignedChords(barsSlice, rangeStart, rangeEnd) {
+    var bySymbol = {};
+    var orderedSymbols = [];
+    barsSlice.forEach(function (b) {
+      (b.harmony.chord_candidates || []).forEach(function (c) {
+        if (!bySymbol[c.symbol]) {
+          bySymbol[c.symbol] = { symbol: c.symbol, root: c.root };
+          orderedSymbols.push(c.symbol);
+        }
+      });
+    });
+
+    var prioritized = [];
+    var seen = {};
+    var exactPhrases = [];
+    var overlapPhrases = [];
+    (ANALYSIS.phrases || []).forEach(function (ph) {
+      if (ph.bars[0] === rangeStart && ph.bars[1] === rangeEnd) exactPhrases.push(ph);
+      else if (barsOverlap(ph.bars[0], ph.bars[1], rangeStart, rangeEnd)) overlapPhrases.push(ph);
+    });
+
+    exactPhrases.concat(overlapPhrases).forEach(function (ph) {
+      (ph.cited_chords || []).forEach(function (sym) {
+        if (bySymbol[sym] && !seen[sym]) {
+          seen[sym] = true;
+          prioritized.push(bySymbol[sym]);
+        }
+      });
+    });
+
+    orderedSymbols.forEach(function (sym) {
+      if (!seen[sym]) {
+        seen[sym] = true;
+        prioritized.push(bySymbol[sym]);
+      }
+    });
+    return prioritized;
+  }
+
+  function getEffectiveIntervalRef() {
+    var keyInfo = getKeyInfo();
+    var r = getActiveRange();
+    var mode;
+    if (state.intervalRef === "key") mode = "key";
+    else if (state.intervalRef === "chord") mode = "chord";
+    else mode = (r.start === r.end) ? "chord" : "key";
+
+    if (mode === "chord") {
+      var chosen = state.selectedChord;
+      if (!chosen) {
+        var focusObj = FACTS.bars[state.focusBar - 1];
+        var focusCands = getPhraseAlignedChords([focusObj], focusObj.bar, focusObj.bar);
+        if (focusCands.length) chosen = focusCands[0];
+        else {
+          var rangeCands = getPhraseAlignedChords(getActiveBars(), r.start, r.end);
+          if (rangeCands.length) chosen = rangeCands[0];
+        }
+      }
+      if (chosen && PC_TO_SEMI[chosen.root] !== undefined) {
+        return {
+          mode: "chord",
+          rootPc: chosen.root,
+          chordSymbol: chosen.symbol,
+          label: "Ref:" + chosen.symbol
+        };
+      }
+    }
+    return {
+      mode: "key",
+      rootPc: keyInfo.root,
+      chordSymbol: "",
+      label: "Ref:Key"
+    };
+  }
+
+  // Note Inspector (on-demand!)
+  function showInspectorHtml(html) {
+    var box = document.getElementById("note-inspector");
+    var txt = document.getElementById("inspector-text");
+    txt.innerHTML = html;
+    box.classList.add("visible");
+  }
+
+  function hideInspector() {
+    var box = document.getElementById("note-inspector");
+    box.classList.remove("visible");
+  }
+
+  // Header & Scrubber initialization
+  function renderHeader() {
+    var m = FACTS.metadata;
+    var keyInfo = getKeyInfo();
+    var keyStr = (m.key_estimate && m.key_estimate.tonic) ? (keyInfo.root + " " + keyInfo.mode) : "Unknown Key";
+    var firstSubdiv = (FACTS.bars && FACTS.bars[0] && FACTS.bars[0].time_signature && FACTS.bars[0].time_signature.subdivision_label) || "";
+    var tsPillText = firstSubdiv ? (m.time_signature_initial + " (" + firstSubdiv + ")") : m.time_signature_initial;
+
+    document.getElementById("song-title").textContent = m.title || FACTS.source.slug;
+    document.getElementById("hero-compact-meta").textContent =
+      (m.artist ? (m.artist + " \u00b7 ") : "") +
+      m.time_signature_initial + " \u00b7 " + Math.round(m.tempo_bpm) + " BPM \u00b7 " + keyStr + " \u00b7 " + TOTAL_BARS + " Bars";
+    document.getElementById("song-subtitle").textContent =
+      (m.artist || "Unknown") + (m.album ? (" \u2022 " + m.album) : "") + " \u2022 Track: " + (m.track_name || "Guitar");
+
+    var pills = [
+      { cls: "accent", text: tsPillText },
+      { cls: "", text: Math.round(m.tempo_bpm) + " BPM" },
+      { cls: "emerald", text: keyStr },
+      { cls: "", text: FACTS.instrument.tuning.name },
+      { cls: "", text: TOTAL_BARS + " Bars" },
+      { cls: HAS_TAB ? "" : "amber", text: HAS_TAB ? ("Fingering: " + m.fingering_source) : "Pitch-only (unmapped)" }
+    ];
+    document.getElementById("meta-pills").innerHTML = pills.map(function (p) {
+      return '<span class="pill ' + p.cls + '">' + escapeHtml(p.text) + "</span>";
+    }).join("");
+
+    document.getElementById("epistemic-detail").textContent =
+      "知識邊界標示 [" + (EPISTEMIC_LABEL[ANALYSIS.epistemic_framing.intent_status] || ANALYSIS.epistemic_framing.intent_status) + "]：" +
+      ANALYSIS.epistemic_framing.disclaimer;
+  }
+
+  function renderScrubberOnce() {
+    var track = document.getElementById("bar-scrubber");
+    track.setAttribute("aria-valuemax", String(TOTAL_BARS));
+    var html = FACTS.bars.map(function (b, idx) {
+      var bc = BAR_BEND_COUNTS[idx];
+      var bendCls = bc > 0 ? " has-bend" : "";
+      return '<span class="scrub-seg' + bendCls + '" data-scrub-bar="' + b.bar + '" aria-hidden="true"></span>';
+    }).join("");
+    track.innerHTML = html;
+  }
+
+  function syncScrubber() {
+    var ph = findPhraseForBar(state.focusBar);
+    var pStart = ph ? ph.bars[0] : state.focusBar;
+    var pEnd = ph ? ph.bars[1] : state.focusBar;
+    var track = document.getElementById("bar-scrubber");
+    if (track) {
+      var bc = BAR_BEND_COUNTS[state.focusBar - 1] || 0;
+      track.setAttribute("aria-valuenow", String(state.focusBar));
+      track.setAttribute("aria-valuetext", "Bar " + state.focusBar + " / " + TOTAL_BARS + (bc > 0 ? (" (\u2934 Bend \u00d7" + bc + ")") : ""));
+    }
+    document.querySelectorAll(".scrub-seg").forEach(function (el) {
+      var bn = parseInt(el.getAttribute("data-scrub-bar"), 10);
+      el.classList.toggle("active", bn === state.focusBar);
+      el.classList.toggle("in-phrase", bn !== state.focusBar && bn >= pStart && bn <= pEnd);
+    });
+  }
+
+  function populateSelector() {
+    var sel = document.getElementById("phrase-select");
+    var groups = [];
+
+    var barOpts = FACTS.bars.map(function (b, idx) {
+      var cands = getPhraseAlignedChords([b], b.bar, b.bar);
+      var chord = cands.length ? cands[0].symbol : "Rest";
+      var bc = BAR_BEND_COUNTS[idx];
+      var bendTag = bc > 0 ? (" \u2022 \u2934B\u00d7" + bc) : "";
+      return (
+        '<option value="bar:' + b.bar + '">' +
+        escapeHtml("Bar " + b.bar + "/" + TOTAL_BARS + " \u2022 " + chord + " \u2022 " + b.time_signature.subdivision_label + bendTag) +
+        "</option>"
+      );
+    });
+    groups.push('<optgroup label="Single Bars">' + barOpts.join("") + "</optgroup>");
+
+    if (ANALYSIS.phrases && ANALYSIS.phrases.length) {
+      var phOpts = ANALYSIS.phrases.map(function (ph) {
+        return (
+          '<option value="phrase:' + ph.bars[0] + '-' + ph.bars[1] + ':' + ph.focus_bar + '">' +
+          escapeHtml("[" + formatRangeLabel(ph.bars[0], ph.bars[1]) + "] " + ph.title) +
+          "</option>"
+        );
+      });
+      groups.push('<optgroup label="Phrases">' + phOpts.join("") + "</optgroup>");
+    }
+
+    sel.innerHTML = groups.join("");
+  }
+
+  function syncSelectToBar() {
+    var sel = document.getElementById("phrase-select");
+    var want = "bar:" + state.focusBar;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === want) {
+        sel.selectedIndex = i;
+        break;
+      }
+    }
+    document.getElementById("btn-prev-bar").disabled = state.focusBar <= 1;
+    document.getElementById("btn-next-bar").disabled = state.focusBar >= TOTAL_BARS;
+  }
+
+  // Inline HTML5 SVG Fretboard (Ultra-Compact + Bend Arrow)
+  var lastNodeDetails = {};
+
+  function renderFretboard() {
+    var wrap = document.getElementById("fretboard-wrap");
+    var ref = getEffectiveIntervalRef();
+    var keyRoot = getKeyInfo().root;
+    var r = getActiveRange();
+
+    var refBtn = document.getElementById("btn-ref-mode");
+    refBtn.textContent = ref.label;
+    refBtn.setAttribute("aria-pressed", ref.mode === "chord" ? "true" : "false");
+    refBtn.classList.toggle("active", ref.mode === "chord");
+
+    var scopeBtn = document.getElementById("btn-fret-scope");
+    scopeBtn.textContent = state.fretScope === "phrase" ? "Scope:Phrase" : "Scope:Bar";
+    scopeBtn.classList.toggle("active", state.fretScope === "bar");
+
+    if (!HAS_TAB) {
+      wrap.classList.remove("full-neck");
+      var pcs = [];
+      getActiveBars().forEach(function (b) {
+        b.harmony.pitch_classes.forEach(function (pc) {
+          if (pcs.indexOf(pc) === -1) pcs.push(pc);
+        });
+      });
+      wrap.innerHTML =
+        '<div class="fallback-box">' +
+        "<strong>Pitch-Only Score (No Tab Positions)</strong><br>" +
+        escapeHtml(formatRangeLabel(r.start, r.end)) + " Pitch Classes：" +
+        escapeHtml(pcs.join(", ") || "Rest") +
+        "</div>";
+      return;
+    }
+
+    var selectedNodes = {};
+    var spotlightActiveOnBar = Boolean(state.tabHighlight && state.tabHighlight.bar === state.focusBar);
+    if (state.selectedEventIdx !== null) {
+      var focusBarObj = FACTS.bars[state.focusBar - 1];
+      var selEv = focusBarObj.events && focusBarObj.events[state.selectedEventIdx];
+      if (selEv && !selEv.is_rest) {
+        selEv.notes.forEach(function (sn) {
+          if (sn.string !== null && sn.fret !== null) {
+            selectedNodes[sn.string + ":" + sn.fret] = true;
+          }
+        });
+      }
+    } else if (state.highlightNode) {
+      selectedNodes[state.highlightNode.string + ":" + state.highlightNode.fret] = true;
+    } else if (spotlightActiveOnBar) {
+      var spBarObj = FACTS.bars[state.focusBar - 1];
+      var spEvs = spBarObj.events || [];
+      for (var si = 0; si < spEvs.length; si++) {
+        var spEv = spEvs[si];
+        if (!spEv || spEv.is_rest) continue;
+        (spEv.notes || []).forEach(function (sn) {
+          if (sn.string !== null && sn.fret !== null && isNoteInSpotlight(state.focusBar, si, sn.string, sn.fret)) {
+            selectedNodes[sn.string + ":" + sn.fret] = true;
+          }
+        });
+      }
+    }
+
+    var slice = getActiveBars();
+    var nodeMap = {};
+    var pedalStrings = {};
+    var frettedMin = 999;
+    var frettedMax = -1;
+
+    slice.forEach(function (b) {
+      b.mechanics.open_string_pedals.forEach(function (p) {
+        pedalStrings[p.string] = p.pitch;
+      });
+      b.events.forEach(function (ev) {
+        ev.notes.forEach(function (n) {
+          if (n.string === null || n.fret === null) return;
+          var key = n.string + ":" + n.fret;
+          if (!nodeMap[key]) {
+            nodeMap[key] = {
+              string: n.string,
+              fret: n.fret,
+              pitch: n.pitch,
+              pitch_class: n.pitch_class,
+              interval: intervalFromRootPc(n.pitch_class, ref.rootPc, ref.chordSymbol),
+              keyDegree: intervalFromRootPc(n.pitch_class, keyRoot, ""),
+              articulations: n.articulations.slice(),
+              count: 1,
+              bars: [b.bar]
+            };
+          } else {
+            nodeMap[key].count += 1;
+            if (nodeMap[key].bars.indexOf(b.bar) === -1) nodeMap[key].bars.push(b.bar);
+            n.articulations.forEach(function (a) {
+              if (nodeMap[key].articulations.indexOf(a) === -1) nodeMap[key].articulations.push(a);
+            });
+          }
+          if (n.fret > 0) {
+            if (n.fret < frettedMin) frettedMin = n.fret;
+            if (n.fret > frettedMax) frettedMax = n.fret;
+          }
+        });
+      });
+    });
+
+    var startFret = 1;
+    var endFret = Math.min(FRET_COUNT, 12);
+    if (state.fullNeck) {
+      wrap.classList.add("full-neck");
+      startFret = 1;
+      endFret = FRET_COUNT;
+    } else {
+      wrap.classList.remove("full-neck");
+      if (frettedMax >= 1) {
+        startFret = Math.max(1, frettedMin - 1);
+        endFret = Math.min(FRET_COUNT, Math.max(startFret + 4, frettedMax + 1));
+      } else {
+        startFret = 1;
+        endFret = 5;
+      }
+    }
+
+    var numFrets = endFret - startFret + 1;
+    var leftPad = 48;
+    var rightPad = 12;
+    var topPad = 20;
+    var bottomPad = 18;
+    var fretW = state.fullNeck ? 34 : Math.max(40, Math.floor(322 / numFrets));
+    var strGap = 18;
+    var width = leftPad + numFrets * fretW + rightPad;
+    var height = topPad + (STRING_COUNT - 1) * strGap + bottomPad;
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Interactive Guitar Fretboard">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#0a0e14"/>');
+
+    var boardY = topPad - 7;
+    var boardH = (STRING_COUNT - 1) * strGap + 14;
+    parts.push('<rect x="' + leftPad + '" y="' + boardY + '" width="' + (numFrets * fretW) + '" height="' + boardH + '" rx="4" fill="#151b24" stroke="#30363d" stroke-width="1"/>');
+
+    if (frettedMax >= frettedMin && frettedMin >= 1) {
+      var sx1 = leftPad + (frettedMin - startFret) * fretW + 2;
+      var sx2 = leftPad + (frettedMax - startFret + 1) * fretW - 2;
+      var spanFrets = frettedMax - frettedMin;
+      parts.push('<text x="' + ((sx1 + sx2) / 2) + '" y="' + (height - 3.2) + '" fill="#79c0ff" font-size="7.9" text-anchor="middle" font-family="monospace">' + escapeHtml(formatRangeLabel(r.start, r.end)) + ' \u00b7 ' + spanFrets + 'fr (' + frettedMin + '\u2013' + frettedMax + ')</text>');
+    } else {
+      parts.push('<text x="' + (leftPad + (numFrets * fretW) / 2) + '" y="' + (height - 3.2) + '" fill="#79c0ff" font-size="7.9" text-anchor="middle" font-family="monospace">' + escapeHtml(formatRangeLabel(r.start, r.end)) + ' \u00b7 Open</text>');
+    }
+
+    var inlays = { 3: 1, 5: 1, 7: 1, 9: 1, 12: 2, 15: 1, 17: 1, 19: 1, 21: 1, 24: 2 };
+    for (var f = startFret; f <= endFret; f++) {
+      var fx = leftPad + (f - startFret + 1) * fretW;
+      parts.push('<line x1="' + fx + '" y1="' + boardY + '" x2="' + fx + '" y2="' + (boardY + boardH) + '" stroke="#3b4452" stroke-width="1.1"/>');
+      var cx = fx - fretW / 2;
+      parts.push('<text x="' + cx + '" y="9.5" fill="#9da7b3" font-size="8.6" text-anchor="middle" font-family="monospace">' + f + "</text>");
+      if (inlays[f] === 1) {
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH / 2) + '" r="2.8" fill="#222a36"/>');
+      } else if (inlays[f] === 2) {
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH * 0.3) + '" r="2.8" fill="#222a36"/>');
+        parts.push('<circle cx="' + cx + '" cy="' + (boardY + boardH * 0.7) + '" r="2.8" fill="#222a36"/>');
+      }
+    }
+
+    parts.push('<line x1="' + leftPad + '" y1="' + boardY + '" x2="' + leftPad + '" y2="' + (boardY + boardH) + '" stroke="' + (startFret === 1 ? "#c9d1d9" : "#3b4452") + '" stroke-width="' + (startFret === 1 ? "3.2" : "1.3") + '"/>');
+
+    for (var sIdx = 0; sIdx < STRING_COUNT; sIdx++) {
+      var sNum = sIdx + 1;
+      var sy = topPad + sIdx * strGap;
+      var sw = 0.85 + sIdx * 0.3;
+      var sMeta = STRINGS[sIdx] || { note: "S" + sNum };
+      var isPedal = Boolean(pedalStrings[sNum]);
+      parts.push('<line x1="' + leftPad + '" y1="' + sy + '" x2="' + (leftPad + numFrets * fretW) + '" y2="' + sy + '" stroke="' + (isPedal ? "#56d4dd" : "#566070") + '" stroke-width="' + sw.toFixed(2) + '"/>');
+      parts.push('<text x="5" y="' + (sy + 2.9) + '" fill="' + (isPedal ? "#56d4dd" : "#9da7b3") + '" font-size="8.8" font-family="monospace">' + escapeHtml(sNum + " " + sMeta.note) + "</text>");
+    }
+
+    var hasEvFilter = (state.selectedEventIdx !== null) || spotlightActiveOnBar || Boolean(state.highlightNode);
+    var isCyanHalo = spotlightActiveOnBar || Boolean(state.highlightNode);
+    lastNodeDetails = {};
+    Object.keys(nodeMap).forEach(function (k) {
+      var n = nodeMap[k];
+      var y = topPad + (n.string - 1) * strGap;
+      var x;
+      if (n.fret === 0) {
+        x = leftPad - 12;
+      } else {
+        if (n.fret < startFret || n.fret > endFret) return;
+        x = leftPad + (n.fret - startFret + 0.5) * fretW;
+      }
+      var col = intervalColor(n.interval);
+      var lbl = state.overlay === "intervals" ? n.interval : (state.overlay === "notes" ? n.pitch_class : String(n.fret));
+      var nodeId = "s" + n.string + "f" + n.fret;
+      lastNodeDetails[nodeId] = n;
+      var isPedalRing = (n.fret === 0 && pedalStrings[n.string]);
+      var hasBend = (n.articulations || []).indexOf("bend") !== -1;
+      var isSelectedEv = hasEvFilter && Boolean(selectedNodes[k]);
+      var nodeOpacity = (hasEvFilter && !isSelectedEv) ? ' opacity="0.28"' : "";
+      parts.push(
+        '<g class="svg-node" data-node-id="' + escapeHtml(nodeId) + '" ' +
+        'data-pc="' + escapeHtml(n.pitch_class) + '" data-interval="' + escapeHtml(n.interval) + '"' + nodeOpacity + ">"
+      );
+      parts.push('<circle cx="' + x + '" cy="' + y + '" r="12" fill="transparent"/>');
+      if (isSelectedEv) {
+        parts.push('<circle cx="' + x + '" cy="' + y + '" r="10.8" fill="none" stroke="' + (isCyanHalo ? "#56d4dd" : "#e6edf3") + '" stroke-width="2.0"/>');
+      } else if (isPedalRing) {
+        parts.push('<circle cx="' + x + '" cy="' + y + '" r="10.2" fill="none" stroke="#56d4dd" stroke-width="1.5" stroke-dasharray="3 2"/>');
+      }
+      parts.push('<circle cx="' + x + '" cy="' + y + '" r="7.8" fill="' + (n.fret === 0 ? "#0a0e14" : col) + '" stroke="' + (hasBend ? "#f0b429" : (n.fret === 0 ? col : "#0d1117")) + '" stroke-width="' + (hasBend ? "2.0" : "1.6") + '"/>');
+      parts.push('<text x="' + x + '" y="' + (y + 2.8) + '" fill="' + (n.fret === 0 ? col : "#0d1117") + '" font-size="' + (lbl.length >= 3 ? "6.6" : "7.8") + '" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(lbl) + "</text>");
+      if (hasBend) {
+        var bx0 = x + 5.8;
+        var by0 = y - 3.8;
+        var bax = x + 10.6;
+        var bty = y - 10.4;
+        parts.push('<path class="svg-fb-bend" d="M ' + bx0 + " " + by0 + " Q " + bax + " " + (by0 - 0.8) + " " + bax + " " + (bty + 1.5) + '" fill="none" stroke="#f0b429" stroke-width="1.6" stroke-linecap="round"/>');
+        parts.push('<polygon class="svg-fb-bend" points="' + (bax - 2.3) + "," + (bty + 2.8) + " " + bax + "," + (bty - 1.2) + " " + (bax + 2.3) + "," + (bty + 2.8) + '" fill="#f0b429"/>');
+      }
+      parts.push("</g>");
+    });
+
+    parts.push("</svg>");
+    wrap.innerHTML = parts.join("");
+  }
+
+  // Inline HTML5 SVG Focus-Bar Mini-TAB (Compact + Clear Bend Arrows & Held-Bend Ties)
+  function renderMiniTab() {
+    var wrap = document.getElementById("minitab-wrap");
+    var b = FACTS.bars[state.focusBar - 1];
+    var events = b.events || [];
+    var bendCount = BAR_BEND_COUNTS[state.focusBar - 1] || 0;
+
+    document.getElementById("minitab-title").textContent = "Bar " + b.bar + " Mini-TAB";
+    var cands = getPhraseAlignedChords([b], b.bar, b.bar);
+    var chPill = document.getElementById("minitab-chord-pill");
+    if (cands.length) {
+      chPill.textContent = cands[0].symbol;
+      chPill.style.display = "inline-flex";
+    } else {
+      chPill.style.display = "none";
+    }
+
+    var bendPill = document.getElementById("bend-count-pill");
+    if (bendCount > 0) {
+      bendPill.textContent = "\u2934 Bend \u00d7" + bendCount;
+      bendPill.style.display = "inline-flex";
+    } else {
+      bendPill.style.display = "none";
+    }
+
+    if (!events.length) {
+      wrap.innerHTML = '<div class="fallback-box">Bar ' + b.bar + " 無 Note 事件。</div>";
+      return;
+    }
+    if (!HAS_TAB) {
+      var pitchSummary = events.map(function (ev) {
+        return ev.is_rest ? "Rest" : ev.notes.map(function (n) { return n.pitch; }).join("+");
+      }).join(" \u00b7 ");
+      wrap.innerHTML = '<div class="fallback-box"><strong>Pitch-Only Events (Bar ' + b.bar + ")：</strong> " + escapeHtml(pitchSummary) + "</div>";
+      return;
+    }
+
+    var hasAnyBend = bendCount > 0;
+    var ref = getEffectiveIntervalRef();
+    var leftPad = 40;
+    var rightPad = 12;
+    var topPad = 26;
+    var strGap = 13.5;
+    var bottomPad = 30;
+    var eventStep = hasAnyBend ? 42 : 30;
+    var minWidth = 388;
+    var width = Math.max(minWidth, leftPad + events.length * eventStep + rightPad);
+    var colW = (width - leftPad - rightPad) / Math.max(1, events.length);
+    var height = topPad + (STRING_COUNT - 1) * strGap + bottomPad;
+    var palette = ["#58a6ff", "#f0b429", "#3fb950", "#d2a8ff", "#56d4dd"];
+    var svgStyle = width > 440 ? (' style="min-width:' + Math.round(width * 0.85) + 'px"') : "";
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height.toFixed(1) + '"' + svgStyle + ' role="img" aria-label="Bar ' + b.bar + ' Mini-TAB">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height.toFixed(1) + '" fill="#0a0e14"/>');
+
+    for (var sIdx = 0; sIdx < STRING_COUNT; sIdx++) {
+      var sNum = sIdx + 1;
+      var rowY = topPad + sIdx * strGap;
+      var sMeta = STRINGS[sIdx] || { note: "S" + sNum };
+      parts.push('<line x1="' + leftPad + '" y1="' + rowY.toFixed(1) + '" x2="' + (width - rightPad) + '" y2="' + rowY.toFixed(1) + '" stroke="#30363d" stroke-width="1"/>');
+      parts.push('<text x="5" y="' + (rowY + 2.9).toFixed(1) + '" fill="#9da7b3" font-size="8.2" font-family="monospace">' + escapeHtml(sNum + " " + sMeta.note) + "</text>");
+    }
+
+    var spotActive = Boolean(
+      state.tabHighlight &&
+      state.tabHighlight.bar === b.bar &&
+      events.length &&
+      Array.isArray(state.tabHighlight.boxes) &&
+      state.tabHighlight.boxes.length
+    );
+    var lastGroup = -1;
+    var activeBendByString = {};
+    var holdConnectors = [];
+
+    events.forEach(function (ev, idx) {
+      var colX = leftPad + idx * colW;
+      var midX = colX + colW / 2;
+      var gIdx = (ev.group_index !== undefined && ev.group_index !== null) ? ev.group_index : 0;
+      var gColor = palette[gIdx % palette.length];
+      var isSel = (state.selectedEventIdx === idx);
+
+      if (idx > 0 && gIdx !== lastGroup) {
+        parts.push('<line x1="' + colX.toFixed(1) + '" y1="5" x2="' + colX.toFixed(1) + '" y2="' + (height - 20).toFixed(1) + '" stroke="' + gColor + '" stroke-width="1" stroke-dasharray="3 2" opacity="0.58"/>');
+      }
+      lastGroup = gIdx;
+
+      parts.push('<g class="svg-tab-ev' + (isSel ? " selected" : "") + '" data-ev-idx="' + idx + '" role="button" aria-label="Bar ' + b.bar + ' Event ' + (idx + 1) + '">');
+      parts.push('<rect class="ev-bg" x="' + colX.toFixed(1) + '" y="1" width="' + colW.toFixed(1) + '" height="' + (height - 2).toFixed(1) + '" rx="4"/>');
+
+      var hasAcc = false;
+      var colHasBend = false;
+      var badgeSet = {};
+      var badges = [];
+      if (!ev.is_rest) {
+        (ev.notes || []).forEach(function (n) {
+          var arts = n.articulations || [];
+          var isBend = arts.indexOf("bend") !== -1;
+          var isTie = arts.indexOf("tie") !== -1;
+          var isVib = arts.indexOf("vibrato") !== -1;
+          if (isBend) colHasBend = true;
+
+          arts.forEach(function (art) {
+            if (art === "accent") { hasAcc = true; return; }
+            var tok = ARTIC_BADGE[art];
+            if (tok && !badgeSet[tok]) {
+              badgeSet[tok] = true;
+              badges.push(tok);
+            }
+          });
+          if (n.string === null || n.fret === null) return;
+
+          var noteY = topPad + (n.string - 1) * strGap;
+          var iv = intervalFromRootPc(n.pitch_class, ref.rootPc, ref.chordSymbol);
+          var noteCol = intervalColor(iv);
+          var rawFret = String(n.fret);
+          var heldBend = isTie && activeBendByString[n.string] && activeBendByString[n.string].fret === n.fret;
+          var dispStr = isTie ? ("(" + rawFret + ")") : rawFret;
+          var boxW = dispStr.length >= 4 ? 22 : (dispStr.length === 3 ? 18.5 : (dispStr.length === 2 ? 16 : 12.5));
+
+          var noteInSpot = !spotActive || isNoteInSpotlight(b.bar, idx, n.string, n.fret);
+          var noteGroupOp = noteInSpot ? "" : ' opacity="0.30"';
+          parts.push('<g class="svg-tab-note" data-ev-idx="' + idx + '" data-s="' + n.string + '" data-f="' + n.fret + '"' + noteGroupOp + ">");
+
+          if (isBend) {
+            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.8).toFixed(1) + '" width="' + boxW + '" height="11.6" rx="2.6" fill="#2a200e" stroke="#f0b429" stroke-width="1.7"/>');
+            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.9).toFixed(1) + '" fill="' + noteCol + '" font-size="8.4" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(dispStr) + "</text>");
+
+            var x0 = midX + boxW / 2 + 1;
+            var dx = Math.min(16, Math.max(8, (colW - boxW) * 0.42));
+            var arrowX = x0 + dx;
+            var arrowTipY = noteY - 12;
+            var bendLbl = n.bend_label ? String(n.bend_label) : (typeof n.bend_semitones === "number" ? (n.bend_semitones === 2 ? "full" : (n.bend_semitones === 1 ? "1/2" : ("+" + n.bend_semitones))) : (colW >= 54 ? "bend" : "B"));
+            if (isVib) bendLbl += "~";
+
+            parts.push('<path class="svg-bend-arrow" d="M ' + x0.toFixed(1) + " " + noteY.toFixed(1) + " Q " + arrowX.toFixed(1) + " " + noteY.toFixed(1) + " " + arrowX.toFixed(1) + " " + (arrowTipY + 2.2).toFixed(1) + '" fill="none" stroke="#f0b429" stroke-width="1.6" stroke-linecap="round"/>');
+            parts.push('<polygon class="svg-bend-arrow" points="' + (arrowX - 2.8).toFixed(1) + "," + (arrowTipY + 3.8).toFixed(1) + " " + arrowX.toFixed(1) + "," + (arrowTipY - 0.9).toFixed(1) + " " + (arrowX + 2.8).toFixed(1) + "," + (arrowTipY + 3.8).toFixed(1) + '" fill="#f0b429"/>');
+            parts.push('<text class="svg-bend-arrow" x="' + arrowX.toFixed(1) + '" y="' + (arrowTipY - 2.5).toFixed(1) + '" fill="#f0b429" font-size="7.6" font-weight="700" text-anchor="middle" font-family="monospace">' + escapeHtml(bendLbl) + "</text>");
+
+            activeBendByString[n.string] = { fret: n.fret, tipY: arrowTipY, tipX: arrowX };
+          } else if (heldBend) {
+            var prev = activeBendByString[n.string];
+            var holdOp = noteInSpot ? "0.9" : "0.28";
+            holdConnectors.push('<line x1="' + (prev.tipX + 4).toFixed(1) + '" y1="' + prev.tipY.toFixed(1) + '" x2="' + (midX + 4).toFixed(1) + '" y2="' + prev.tipY.toFixed(1) + '" stroke="#f0b429" stroke-dasharray="3 2" stroke-width="1.35" opacity="' + holdOp + '"/>');
+            prev.tipX = midX + 4;
+            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.8).toFixed(1) + '" width="' + boxW + '" height="11.6" rx="2.6" fill="#1b1812" stroke="#f0b429" stroke-dasharray="2 2" stroke-width="1.05" opacity="0.82"/>');
+            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.8).toFixed(1) + '" fill="#ffd98a" font-size="7.6" font-weight="600" text-anchor="middle" font-family="monospace" opacity="0.86">' + escapeHtml(dispStr) + "</text>");
+          } else {
+            if (!isTie) delete activeBendByString[n.string];
+            var boxOpacity = isTie ? ' opacity="0.72"' : "";
+            var boxDash = isTie ? ' stroke-dasharray="2 2"' : "";
+            parts.push('<rect x="' + (midX - boxW / 2).toFixed(1) + '" y="' + (noteY - 5.8).toFixed(1) + '" width="' + boxW + '" height="11.6" rx="2.6" fill="#151b24" stroke="' + noteCol + '"' + boxDash + ' stroke-width="1"' + boxOpacity + "/>");
+            parts.push('<text x="' + midX.toFixed(1) + '" y="' + (noteY + 2.9).toFixed(1) + '" fill="' + noteCol + '" font-size="' + (isTie ? "7.5" : "8.2") + '" font-weight="700" text-anchor="middle" font-family="monospace"' + boxOpacity + ">" + escapeHtml(dispStr) + "</text>");
+          }
+          parts.push("</g>");
+        });
+      } else {
+        activeBendByString = {};
+        var restY = topPad + ((STRING_COUNT - 1) * strGap) / 2;
+        var restOp = (!spotActive || isRestInSpotlight(b.bar, idx)) ? "" : ' opacity="0.30"';
+        parts.push('<text x="' + midX.toFixed(1) + '" y="' + (restY + 2.8).toFixed(1) + '" fill="#8b949e" font-size="8.6" text-anchor="middle" font-family="monospace"' + restOp + ">\u2014</text>");
+      }
+
+      if (hasAcc) {
+        parts.push('<text x="' + midX.toFixed(1) + '" y="9" fill="' + gColor + '" font-size="8.5" font-weight="700" text-anchor="middle" font-family="monospace">&gt;</text>');
+      }
+
+      if (badges.length) {
+        var badgeTxt = badges.slice(0, 3).join(" ");
+        parts.push('<text x="' + midX.toFixed(1) + '" y="' + (height - 14).toFixed(1) + '" fill="' + (colHasBend ? "#f0b429" : "#9da7b3") + '" font-size="7.6" font-weight="' + (colHasBend ? "700" : "500") + '" text-anchor="middle" font-family="monospace">' + escapeHtml(badgeTxt) + "</text>");
+      }
+
+      var offNum = Number(ev.offset_quarters || 0);
+      var offLbl = (offNum === Math.floor(offNum)) ? String(offNum) : String(offNum).replace(/^0\./, ".").slice(0, 4);
+      parts.push('<text x="' + midX.toFixed(1) + '" y="' + (height - 3.5).toFixed(1) + '" fill="#8b949e" font-size="6.8" text-anchor="middle" font-family="monospace">' + escapeHtml(offLbl) + "</text>");
+      parts.push("</g>");
+    });
+
+    if (holdConnectors.length) {
+      parts.push('<g class="svg-bend-holds" pointer-events="none">' + holdConnectors.join("") + "</g>");
+    }
+
+    var spotPill = document.getElementById("tab-spot-pill");
+    var hlScrollRatio = null;
+    if (spotActive) {
+      var minBoxX = Infinity;
+      var maxBoxX = -Infinity;
+      var spotRects = [];
+      state.tabHighlight.boxes.forEach(function (bx) {
+        var hs = Math.max(0, Math.min(events.length - 1, bx.ev_start));
+        var he = Math.max(hs, Math.min(events.length - 1, bx.ev_end));
+        var endHasBend = false;
+        var matchedStrings = [];
+        if (!bx.is_rest) {
+          for (var ei = hs; ei <= he; ei++) {
+            var evi = events[ei];
+            if (!evi || evi.is_rest) continue;
+            (evi.notes || []).forEach(function (nn) {
+              if (nn.string === null || nn.fret === null) return;
+              if (boxMatchesNote(bx, ei, nn.string, nn.fret)) {
+                if (matchedStrings.indexOf(nn.string) === -1) matchedStrings.push(nn.string);
+                if (ei === he && (nn.articulations || []).indexOf("bend") !== -1) endHasBend = true;
+              }
+            });
+          }
+          if (!matchedStrings.length && Array.isArray(bx.strings)) matchedStrings = bx.strings.slice();
+        }
+        var midStart = leftPad + hs * colW + colW / 2;
+        var midEnd = leftPad + he * colW + colW / 2;
+        var padL = Math.min(colW / 2 - 1.5, 14.5);
+        var padR = Math.min(colW / 2 - 1.5, endHasBend ? 25 : 14.5);
+        var bx1 = midStart - padL;
+        var bx2 = midEnd + padR;
+        var bw = Math.max(18, bx2 - bx1);
+        if (bw > bx2 - bx1) {
+          var midSpan = (bx1 + bx2) / 2;
+          bx1 = midSpan - bw / 2;
+        }
+        var by1, by2;
+        if (bx.is_rest) {
+          var ry = topPad + ((STRING_COUNT - 1) * strGap) / 2;
+          by1 = ry - 10;
+          by2 = ry + 10;
+        } else if (matchedStrings.length) {
+          var minS = Math.min.apply(null, matchedStrings);
+          var maxS = Math.max.apply(null, matchedStrings);
+          var topHasBend = false;
+          for (var ti = hs; ti <= he; ti++) {
+            var evt = events[ti];
+            if (!evt || evt.is_rest) continue;
+            (evt.notes || []).forEach(function (tn) {
+              if (tn.string === minS && boxMatchesNote(bx, ti, tn.string, tn.fret) && (tn.articulations || []).indexOf("bend") !== -1) {
+                topHasBend = true;
+              }
+            });
+          }
+          by1 = topPad + (minS - 1) * strGap - (topHasBend && minS === 1 ? 15 : 7.0);
+          by2 = topPad + (maxS - 1) * strGap + 7.0;
+        } else {
+          by1 = topPad - 7.0;
+          by2 = topPad + (STRING_COUNT - 1) * strGap + 7.0;
+        }
+        var bh = Math.max(12, by2 - by1);
+        if (bx1 < minBoxX) minBoxX = bx1;
+        if (bx1 + bw > maxBoxX) maxBoxX = bx1 + bw;
+        spotRects.push(
+          '<rect class="svg-spot-rect" x="' + bx1.toFixed(1) + '" y="' + by1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" ' +
+          'rx="4" fill="rgba(86,212,221,0.16)" stroke="#56d4dd" stroke-width="1.9" stroke-dasharray="4 2.2"/>'
+        );
+      });
+      parts.push('<g class="svg-tab-spotlight" pointer-events="none">' + spotRects.join("") + "</g>");
+      if (spotPill) {
+        spotPill.textContent = "\u25a2 " + state.tabHighlight.label + " \u00d7";
+        spotPill.style.display = "inline-flex";
+      }
+      if (isFinite(minBoxX) && isFinite(maxBoxX)) {
+        hlScrollRatio = ((minBoxX + maxBoxX) / 2) / width;
+      }
+    } else if (spotPill) {
+      spotPill.style.display = "none";
+    }
+
+    parts.push("</svg>");
+    wrap.innerHTML = parts.join("");
+
+    if (hlScrollRatio !== null && wrap.scrollWidth > wrap.clientWidth + 2) {
+      wrap.scrollLeft = Math.max(0, hlScrollRatio * wrap.scrollWidth - wrap.clientWidth / 2);
+    } else {
+      wrap.scrollLeft = 0;
+    }
+  }
+
+  // Subdivision Strip
+  function renderSubdivisionStrip() {
+    var b = FACTS.bars[state.focusBar - 1];
+    var ts = b.time_signature;
+    document.getElementById("subdiv-pill").textContent =
+      "Bar " + b.bar + " \u2022 " + ts.label + " (" + ts.subdivision_label + ")";
+
+    var num = ts.numerator;
+    var den = ts.denominator;
+    var groups = ts.subdivision_groups;
+    var accents = {};
+    ts.accent_positions.forEach(function (a) { accents[a] = true; });
+
+    var pulseCounts = {};
+    var pulseQ = 4 / den;
+    b.events.forEach(function (ev) {
+      if (ev.is_rest || !ev.notes.length) return;
+      var pIdx = Math.min(num, Math.max(1, Math.floor(ev.offset_quarters / pulseQ + 0.001) + 1));
+      pulseCounts[pIdx] = (pulseCounts[pIdx] || 0) + ev.notes.length;
+    });
+
+    var padX = 14;
+    var slotW = Math.max(36, Math.min(54, Math.floor(380 / Math.max(1, num))));
+    var width = padX * 2 + num * slotW;
+    var height = 80;
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Subdivision">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#0a0e14"/>');
+
+    var pCursor = 1;
+    var palette = ["#58a6ff", "#f0b429", "#3fb950", "#d2a8ff", "#56d4dd"];
+    groups.forEach(function (gLen, gIdx) {
+      var xStart = padX + (pCursor - 1) * slotW + 3;
+      var xEnd = padX + (pCursor - 1 + gLen) * slotW - 3;
+      var mid = (xStart + xEnd) / 2;
+      var gColor = palette[gIdx % palette.length];
+      parts.push('<path d="M ' + xStart + " 22 L " + xStart + " 14 L " + xEnd + " 14 L " + xEnd + ' 22" fill="none" stroke="' + gColor + '" stroke-width="1.8"/>');
+      parts.push('<text x="' + mid + '" y="11" fill="' + gColor + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="monospace">' + gLen + "</text>");
+      for (var k = 0; k < gLen; k++) {
+        var pNum = pCursor + k;
+        var px = padX + (pNum - 1) * slotW + 3;
+        var pw = slotW - 6;
+        var isAcc = Boolean(accents[pNum]);
+        var hits = pulseCounts[pNum] || 0;
+        parts.push('<rect x="' + px + '" y="26" width="' + pw + '" height="38" rx="5" fill="' + (isAcc ? "rgba(240,180,41,0.16)" : "#151b24") + '" stroke="' + (isAcc ? gColor : "#30363d") + '" stroke-width="' + (isAcc ? "1.8" : "1") + '"/>');
+        parts.push('<text x="' + (px + pw / 2) + '" y="43" fill="' + (isAcc ? "#e6edf3" : "#9da7b3") + '" font-size="10.5" font-weight="' + (isAcc ? "700" : "500") + '" text-anchor="middle" font-family="monospace">' + pNum + "</text>");
+        if (hits > 0) {
+          var dots = Math.min(3, hits);
+          for (var d = 0; d < dots; d++) {
+            var dotX = px + pw / 2 + (d - (dots - 1) / 2) * 7;
+            parts.push('<circle cx="' + dotX + '" cy="56" r="2.5" fill="' + gColor + '"/>');
+          }
+        }
+        if (isAcc) {
+          parts.push('<text x="' + (px + pw / 2) + '" y="75" fill="' + gColor + '" font-size="8.2" font-weight="700" text-anchor="middle" font-family="monospace">&gt;</text>');
+        }
+      }
+      pCursor += gLen;
+    });
+
+    parts.push("</svg>");
+    document.getElementById("subdivision-wrap").innerHTML = parts.join("");
+  }
+
+  // Tension & Density Curve
+  function renderTensionCurve() {
+    var r = getActiveRange();
+    var width = 440;
+    var height = 104;
+    var padL = 28;
+    var padR = 12;
+    var padT = 15;
+    var padB = 20;
+    var plotW = width - padL - padR;
+    var plotH = height - padT - padB;
+    var n = FACTS.bars.length;
+    var maxDens = 1;
+    FACTS.bars.forEach(function (b) {
+      if (b.mechanics.note_density > maxDens) maxDens = b.mechanics.note_density;
+    });
+
+    function xFor(idx) {
+      if (n <= 1) return padL + plotW / 2;
+      return padL + (idx / (n - 1)) * plotW;
+    }
+
+    var bandW = n > 1 ? plotW / (n - 1) : plotW;
+    var bx1 = Math.max(padL, xFor(r.start - 1) - bandW * 0.45);
+    var bx2 = Math.min(padL + plotW, xFor(r.end - 1) + bandW * 0.45);
+
+    var tensionPairs = [];
+    var densPairs = [];
+    FACTS.bars.forEach(function (b, idx) {
+      var x = xFor(idx);
+      var tensY = padT + (1 - Math.min(1, b.mechanics.tension_score)) * plotH;
+      var densY = padT + (1 - b.mechanics.note_density / maxDens) * plotH;
+      tensionPairs.push(x.toFixed(1) + "," + tensY.toFixed(1));
+      densPairs.push(x.toFixed(1) + "," + densY.toFixed(1));
+    });
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Tension and Density Curve">');
+    parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#0a0e14"/>');
+    parts.push('<rect x="' + bx1.toFixed(1) + '" y="' + padT + '" width="' + Math.max(8, bx2 - bx1).toFixed(1) + '" height="' + plotH + '" fill="rgba(88,166,255,0.16)" stroke="#58a6ff" stroke-width="1"/>');
+
+    [0, 0.5, 1].forEach(function (val) {
+      var gy = padT + (1 - val) * plotH;
+      parts.push('<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#212834" stroke-width="1"/>');
+      parts.push('<text x="4" y="' + (gy + 3).toFixed(1) + '" fill="#8b949e" font-size="8.2" font-family="monospace">' + val.toFixed(1) + "</text>");
+    });
+
+    if (n > 1) {
+      parts.push('<polyline fill="none" stroke="#56d4dd" stroke-width="1.8" stroke-dasharray="4 3" points="' + densPairs.join(" ") + '"/>');
+      parts.push('<polyline fill="none" stroke="#ff7b72" stroke-width="2.1" points="' + tensionPairs.join(" ") + '"/>');
+    }
+
+    FACTS.bars.forEach(function (b, idx) {
+      var x = xFor(idx);
+      var tensY = padT + (1 - Math.min(1, b.mechanics.tension_score)) * plotH;
+      var inRange = b.bar >= r.start && b.bar <= r.end;
+      var isFocus = b.bar === state.focusBar;
+      var showLabel = n <= 16 || b.bar === 1 || b.bar === n || b.bar % 4 === 0 || isFocus;
+      parts.push('<circle cx="' + x.toFixed(1) + '" cy="' + tensY.toFixed(1) + '" r="' + (isFocus ? "4.6" : (inRange ? "3.2" : "2.2")) + '" fill="' + (isFocus ? "#f0b429" : "#ff7b72") + '"/>');
+      if (showLabel) {
+        parts.push('<text x="' + x.toFixed(1) + '" y="' + (height - 5) + '" fill="' + (isFocus ? "#f0b429" : "#9da7b3") + '" font-size="8.2" text-anchor="middle" font-family="monospace">' + b.bar + "</text>");
+      }
+      var hitX = Math.max(padL - 8, x - bandW / 2);
+      parts.push('<rect class="svg-bar-hit" data-bar="' + b.bar + '" x="' + hitX.toFixed(1) + '" y="' + padT + '" width="' + Math.max(12, bandW).toFixed(1) + '" height="' + (plotH + padB) + '" fill="transparent"/>');
+    });
+
+    parts.push('<text x="' + (width - padR) + '" y="10.5" fill="#ff7b72" font-size="8.2" text-anchor="end" font-family="monospace">\u2014 Tension  -- Density</text>');
+    parts.push("</svg>");
+    document.getElementById("tension-wrap").innerHTML = parts.join("");
+  }
+
+  // Web Audio Phrase / Bar Playback with Pitch Bend, Held-Bend Tie & Vibrato LFO
+  function setAudioStatus(msg) {
+    var el = document.getElementById("audio-status");
+    if (el) el.textContent = msg || "";
+  }
+
+  function stopAudio() {
+    playToken += 1;
+    isPlaying = false;
+    while (playTimers.length) {
+      clearTimeout(playTimers.pop());
+    }
+    while (activeOscs.length) {
+      var osc = activeOscs.pop();
+      try { osc.stop(); } catch (_err) {}
+    }
+    document.querySelectorAll(".svg-tab-ev.playing").forEach(function (g) {
+      g.classList.remove("playing");
+    });
+    var btn = document.getElementById("btn-play-bar");
+    if (btn) {
+      btn.textContent = "\u25b6 Play";
+      btn.classList.remove("active");
+    }
+    setAudioStatus("");
+  }
+
+  function syncPlayingBar(barNum, posIdx, totalCount, barBpm) {
+    if (!isPlaying) return;
+    if (state.focusBar !== barNum) {
+      state.focusBar = barNum;
+      state.customRange = null;
+      state.selectedChord = null;
+      state.selectedEventIdx = null;
+      syncScrubber();
+      syncSelectToBar();
+      renderFretboard();
+      renderMiniTab();
+      renderSubdivisionStrip();
+      renderTensionCurve();
+      refreshTabCountsAndHighlightsOnly();
+    }
+    if (totalCount > 1) {
+      setAudioStatus("Phrase " + (posIdx + 1) + "/" + totalCount + " \u00b7 " + Math.round(barBpm) + " BPM");
+    } else {
+      setAudioStatus("Bar " + barNum + " \u00b7 " + Math.round(barBpm) + " BPM");
+    }
+  }
+
+  function scrollPlayingEventIntoView(colEl) {
+    var wrap = document.getElementById("minitab-wrap");
+    if (!wrap || !colEl || wrap.scrollWidth <= wrap.clientWidth + 4) return;
+    var wrapRect = wrap.getBoundingClientRect();
+    var colRect = colEl.getBoundingClientRect();
+    if (colRect.left < wrapRect.left + 12 || colRect.right > wrapRect.right - 12) {
+      var targetLeft = wrap.scrollLeft + (colRect.left - wrapRect.left) - wrap.clientWidth * 0.35;
+      wrap.scrollLeft = Math.max(0, Math.min(wrap.scrollWidth - wrap.clientWidth, targetLeft));
+    }
+  }
+
+  function scheduleBarsAudio(barsToPlay, token) {
+    if (!isPlaying || token !== playToken) return;
+    var now = audioCtx.currentTime + 0.05;
+    var cumSec = 0;
+    var maxEndSec = 0;
+    var bentStrings = {};
+
+    barsToPlay.forEach(function (b, bIdx) {
+      var barStartSec = cumSec;
+      var barBpm = (b.tempo_bpm || FACTS.metadata.tempo_bpm || 120) * state.audioRate;
+      var secPerQ = 60 / barBpm;
+      var ts = b.time_signature || { numerator: 4, denominator: 4 };
+      var barQuarters = (ts.numerator || 4) * (4 / (ts.denominator || 4));
+      var events = b.events || [];
+
+      playTimers.push(setTimeout(function () {
+        if (token !== playToken) return;
+        syncPlayingBar(b.bar, bIdx, barsToPlay.length, barBpm);
+      }, Math.max(0, Math.round(barStartSec * 1000) + 15)));
+
+      events.forEach(function (ev, idx) {
+        var evStartSec = barStartSec + (ev.offset_quarters || 0) * secPerQ;
+        var durSec = Math.max(0.08, (ev.duration_quarters || 0.25) * secPerQ);
+        if (evStartSec + durSec > maxEndSec) maxEndSec = evStartSec + durSec;
+
+        playTimers.push(setTimeout(function () {
+          if (token !== playToken) return;
+          document.querySelectorAll(".svg-tab-ev.playing").forEach(function (g) {
+            g.classList.remove("playing");
+          });
+          var colEl = document.querySelector('.svg-tab-ev[data-ev-idx="' + idx + '"]');
+          if (colEl) {
+            colEl.classList.add("playing");
+            scrollPlayingEventIntoView(colEl);
+          }
+        }, Math.max(0, Math.round(evStartSec * 1000) + 35)));
+
+        if (ev.is_rest || !ev.notes.length) {
+          bentStrings = {};
+          return;
+        }
+        var noteStart = now + evStartSec;
+        ev.notes.forEach(function (n) {
+          if (typeof n.midi !== "number") return;
+          var arts = n.articulations || [];
+          var isPM = arts.indexOf("palm_mute") !== -1;
+          var isLR = arts.indexOf("let_ring") !== -1;
+          var isAcc = arts.indexOf("accent") !== -1;
+          var isBend = arts.indexOf("bend") !== -1;
+          var isTie = arts.indexOf("tie") !== -1;
+          var isVib = arts.indexOf("vibrato") !== -1;
+          var isDead = arts.indexOf("dead_note") !== -1;
+          var isHarm = arts.indexOf("harmonic") !== -1 || arts.indexOf("pinch_harmonic") !== -1;
+          var ringDur = isDead
+            ? Math.min(durSec, 0.065)
+            : (isPM ? Math.min(durSec, 0.22) : (isLR ? Math.max(durSec, 0.65) : Math.max(durSec, 0.24)));
+          var freq = 440 * Math.pow(2, (n.midi - 69) / 12);
+          var heldBend = isTie && bentStrings[n.string] && bentStrings[n.string].fret === n.fret;
+          var baseFreq = heldBend ? bentStrings[n.string].targetFreq : freq;
+          var bendDur = 0;
+
+          try {
+            var osc = audioCtx.createOscillator();
+            var filt = audioCtx.createBiquadFilter();
+            var gain = audioCtx.createGain();
+            osc.type = isHarm ? "sine" : (isPM || isDead ? "triangle" : "sawtooth");
+            osc.frequency.setValueAtTime(baseFreq, noteStart);
+
+            if (isBend) {
+              var semi = (typeof n.bend_semitones === "number") ? n.bend_semitones : 2;
+              var targetFreq = freq * Math.pow(2, semi / 12);
+              bendDur = Math.min(0.18, Math.max(0.05, ringDur * 0.42));
+              osc.frequency.exponentialRampToValueAtTime(targetFreq, noteStart + bendDur);
+              bentStrings[n.string] = { fret: n.fret, targetFreq: targetFreq };
+              baseFreq = targetFreq;
+            } else if (!heldBend) {
+              delete bentStrings[n.string];
+            }
+
+            if (isVib && !isDead) {
+              var lfo = audioCtx.createOscillator();
+              var lfoGain = audioCtx.createGain();
+              lfo.type = "sine";
+              lfo.frequency.setValueAtTime(5.5, noteStart);
+              lfoGain.gain.setValueAtTime(baseFreq * 0.012, noteStart + bendDur);
+              lfo.connect(lfoGain);
+              lfoGain.connect(osc.frequency);
+              lfo.start(noteStart + bendDur);
+              lfo.stop(noteStart + ringDur + 0.02);
+              activeOscs.push(lfo);
+            }
+
+            filt.type = "lowpass";
+            filt.frequency.setValueAtTime(isDead ? 420 : (isHarm ? 3400 : (isPM ? 900 : (isLR ? 2600 : 1850))), noteStart);
+            filt.frequency.exponentialRampToValueAtTime(isDead ? 160 : (isPM ? 320 : 620), noteStart + ringDur);
+            var basePeak = isDead ? 0.07 : (isTie ? 0.055 : (isAcc ? 0.16 : 0.11));
+            var peak = basePeak / Math.max(1, Math.sqrt(ev.notes.length));
+            var atk = isTie ? 0.045 : (isDead ? 0.005 : 0.012);
+            gain.gain.setValueAtTime(0.0001, noteStart);
+            gain.gain.linearRampToValueAtTime(peak, noteStart + Math.min(atk, ringDur * 0.45));
+            gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + ringDur);
+            osc.connect(filt);
+            filt.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(noteStart);
+            osc.stop(noteStart + ringDur + 0.02);
+            activeOscs.push(osc);
+          } catch (_oscErr) {}
+        });
+      });
+
+      cumSec += barQuarters * secPerQ;
+    });
+
+    playTimers.push(setTimeout(function () {
+      if (token === playToken) stopAudio();
+    }, Math.round(Math.max(maxEndSec, cumSec) * 1000 + 250)));
+  }
+
+  function playAudio() {
+    stopAudio();
+    var AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) {
+      setAudioStatus("No Audio");
+      return;
+    }
+
+    var barsToPlay = [];
+    if (state.playScope === "phrase") {
+      var ph = findPhraseForBar(state.focusBar);
+      if (ph) barsToPlay = FACTS.bars.slice(ph.bars[0] - 1, ph.bars[1]);
+    }
+    if (!barsToPlay.length) barsToPlay = [FACTS.bars[state.focusBar - 1]];
+
+    var resumePromise = null;
+    try {
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
+        resumePromise = audioCtx.resume();
+      }
+    } catch (_err) {
+      setAudioStatus("Audio Blocked");
+      return;
+    }
+
+    isPlaying = true;
+    var myToken = playToken;
+    var btn = document.getElementById("btn-play-bar");
+    btn.textContent = "\u25a0 Stop";
+    btn.classList.add("active");
+
+    if (resumePromise && typeof resumePromise.then === "function") {
+      resumePromise.then(function () {
+        scheduleBarsAudio(barsToPlay, myToken);
+      }).catch(function () {
+        if (myToken === playToken) {
+          stopAudio();
+          setAudioStatus("Audio Blocked");
+        }
+      });
+    } else {
+      scheduleBarsAudio(barsToPlay, myToken);
+    }
+  }
+
+  // Slide Builder for Horizontal Swipeable Lower Deck
+  function buildInlineMetricsHtml() {
+    var b = FACTS.bars[state.focusBar - 1];
+    var cands = getPhraseAlignedChords([b], b.bar, b.bar).slice(0, 4);
+    var ref = getEffectiveIntervalRef();
+    var bc = BAR_BEND_COUNTS[state.focusBar - 1];
+    var parts = [];
+    parts.push('<span class="snap-item"><strong>Bar ' + b.bar + '</strong> ' + escapeHtml(b.time_signature.label + " (" + b.time_signature.subdivision_label + ")") + "</span>");
+    if (cands.length) {
+      parts.push(cands.map(function (c) {
+        var isAct = (ref.mode === "chord" && ref.chordSymbol === c.symbol);
+        return '<button type="button" class="chord-anchor-btn' + (isAct ? " active" : "") + '" data-chord-symbol="' + escapeHtml(c.symbol) + '" data-chord-root="' + escapeHtml(c.root) + '">' + escapeHtml(c.symbol) + "</button>";
+      }).join(""));
+    }
+    parts.push('<span class="snap-item">Tension <strong>' + b.mechanics.tension_score.toFixed(2) + "</strong></span>");
+    parts.push('<span class="snap-item">Density <strong>' + b.mechanics.note_density.toFixed(1) + "/q</strong></span>");
+    parts.push('<span class="snap-item">Span <strong>' + b.mechanics.stretch_span + "fr</strong></span>");
+    if (bc > 0) parts.push('<span class="pill amber">\u2934 Bend &times;' + bc + "</span>");
+    return '<div class="inline-bar-metrics">' + parts.join("") + "</div>";
+  }
+
+  function buildSlidesForTab(tabId) {
+    var fr = getDeckFilterRange();
+    var isAligned = state.analysisFilter === "aligned";
+    var slides = [];
+
+    function matches(bars) {
+      if (!isAligned) return true;
+      return barsOverlap(bars[0], bars[1], fr.start, fr.end);
+    }
+
+    function hlClass(bars) {
+      return barsOverlap(bars[0], bars[1], fr.start, fr.end) ? " synced-highlight" : "";
+    }
+
+    if (tabId === "phrases") {
+      (ANALYSIS.phrases || []).forEach(function (ph) {
+        if (!matches(ph.bars)) return;
+        var chText = ph.cited_chords.length ? ph.cited_chords.join(" → ") : "Rest";
+        var rnText = ph.roman_numerals.length ? ph.roman_numerals.join(" → ") : "—";
+        var degText = ph.cited_scale_degrees.join(", ") || "—";
+        var hl = hlClass(ph.bars);
+        var phTag = escapeHtml(ph.title.split("：")[0]);
+        var spotHtml = renderSpotlightButtons(ph.tab_spotlights);
+
+        slides.push({
+          id: "ph:" + ph.id + ":harmony",
+          label: "Harmony",
+          html:
+            '<article class="slide-card' + hl + '">' +
+            '<div class="slide-eyebrow">' + phTag + ' &middot; Harmony &amp; Chords</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(ph.title) + "</h4>" + chipHtml(ph.bars[0], ph.bars[1], ph.focus_bar) + "</div>" +
+            buildInlineMetricsHtml() +
+            '<div class="kv-grid">' +
+            '<div class="kv-box"><span class="kv-label">Tonal Center</span>' + escapeHtml(ph.tonal_center) + "</div>" +
+            '<div class="kv-box"><span class="kv-label">Scale Degrees</span><code>' + escapeHtml(degText) + "</code></div>" +
+            '<div class="kv-box"><span class="kv-label">Chords</span><code>' + escapeHtml(chText) + "</code></div>" +
+            '<div class="kv-box"><span class="kv-label">Roman Numerals</span><code>' + escapeHtml(rnText) + "</code></div>" +
+            "</div>" +
+            spotHtml +
+            '<div class="slide-hint-row">&larr; 左滑看 Voice Leading &amp; Rhythm &rarr;</div>' +
+            "</article>"
+        });
+
+        slides.push({
+          id: "ph:" + ph.id + ":vl",
+          label: "Voice Leading",
+          html:
+            '<article class="slide-card' + hl + '">' +
+            '<div class="slide-eyebrow">' + phTag + ' &middot; Voice Leading &amp; Rhythm</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(ph.title) + "</h4>" + chipHtml(ph.bars[0], ph.bars[1], ph.focus_bar) + "</div>" +
+            "<p><strong>Voice Leading：</strong> " + formatRichText(ph.voice_leading_summary, ph.bars[0]) + "</p>" +
+            '<div class="groove-callout"><strong>Meter &amp; Subdivision：</strong> ' + formatRichText(ph.meter_subdivision_note, ph.bars[0]) + "</div>" +
+            spotHtml +
+            "</article>"
+        });
+
+        slides.push({
+          id: "ph:" + ph.id + ":takeaway",
+          label: "Takeaway",
+          html:
+            '<article class="slide-card' + hl + '">' +
+            '<div class="slide-eyebrow">' + phTag + ' &middot; 演奏重點 Takeaway</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(ph.title) + "</h4>" + chipHtml(ph.bars[0], ph.bars[1], ph.focus_bar) + "</div>" +
+            "<p><strong>演奏重點：</strong> " + formatRichText(ph.pedagogy_takeaway, ph.focus_bar) + "</p>" +
+            spotHtml +
+            renderTags(ph.evidence_tags) +
+            "</article>"
+        });
+      });
+
+      ((ANALYSIS.rhythm_groove && ANALYSIS.rhythm_groove.passages) || []).forEach(function (rp, rpIdx) {
+        if (!matches(rp.bars)) return;
+        slides.push({
+          id: "rg:" + (rp.id || rpIdx),
+          label: "Rhythm",
+          html:
+            '<article class="slide-card' + hlClass(rp.bars) + '">' +
+            '<div class="slide-eyebrow">Rhythm &amp; Subdivision</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(rp.title) + "</h4>" + chipHtml(rp.bars[0], rp.bars[1]) + "</div>" +
+            "<p><strong>Meter：</strong> <code>" + escapeHtml(rp.time_signature + " (" + rp.subdivision_label + ")") + "</code> — " + escapeHtml(rp.accent_feel) + "</p>" +
+            '<div class="groove-callout">' + formatRichText(rp.picking_or_groove_note, rp.bars[0]) + "</div>" +
+            renderSpotlightButtons(rp.tab_spotlights) +
+            renderTags(rp.evidence_tags) +
+            "</article>"
+        });
+      });
+    } else if (tabId === "big-picture") {
+      var bp = ANALYSIS.big_picture;
+      var rg = ANALYSIS.rhythm_groove;
+      slides.push({
+        id: "bp:oneliner",
+        label: "總覽",
+        html:
+          '<article class="slide-card">' +
+          '<div class="slide-eyebrow">Big Picture &middot; One-Liner</div>' +
+          '<div class="one-liner">' + formatRichText(bp.one_liner, 1) + "</div>" +
+          '<div class="slide-hint-row">&larr; 左滑看 Macro Form 與 Tension Arc &rarr;</div>' +
+          "</article>"
+      });
+      (bp.macro_form || []).forEach(function (sec, secIdx) {
+        if (!matches(sec.bars)) return;
+        var matchPh = (ANALYSIS.phrases || []).find(function (ph) {
+          return (sec.section_id && ph.section_id === sec.section_id) ||
+            (ph.bars && ph.bars[0] === sec.bars[0] && ph.bars[1] === sec.bars[1]);
+        });
+        var secFocus = (matchPh && matchPh.focus_bar) ? matchPh.focus_bar : sec.bars[0];
+        slides.push({
+          id: "bp:mf:" + (sec.section_id || secIdx),
+          label: "Macro Form",
+          html:
+            '<article class="slide-card' + hlClass(sec.bars) + '">' +
+            '<div class="slide-eyebrow">Macro Form</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(sec.label) + "</h4>" + chipHtml(sec.bars[0], sec.bars[1], secFocus) + "</div>" +
+            '<div class="kv-grid">' +
+            '<div class="kv-box"><span class="kv-label">Harmonic Center</span>' + escapeHtml(sec.harmonic_center) + "</div>" +
+            '<div class="kv-box"><span class="kv-label">Meter</span>' + escapeHtml(sec.meter_summary) + "</div>" +
+            "</div>" +
+            "<p><strong>Function：</strong> " + formatRichText(sec.function, sec.bars[0]) + "</p>" +
+            "<p><strong>Tension Role：</strong> " + formatRichText(sec.tension_role, sec.bars[0]) + "</p>" +
+            renderTags(sec.evidence_tags) +
+            "</article>"
+        });
+      });
+      var ta = bp.tension_arc;
+      if (ta && matches(ta.bars)) {
+        slides.push({
+          id: "bp:tension",
+          label: "Tension Arc",
+          html:
+            '<article class="slide-card' + hlClass(ta.bars) + '">' +
+            '<div class="slide-eyebrow">Tension Arc</div>' +
+            '<div class="item-header"><h4 class="item-title">Peak Tension：Bar ' + ta.peak_bar + "</h4>" + chipHtml(ta.bars[0], ta.bars[1], ta.peak_bar) + "</div>" +
+            "<p>" + formatRichText(ta.summary, ta.peak_bar) + "</p>" +
+            renderTags(ta.evidence_tags) +
+            "</article>"
+        });
+      }
+      if (rg && rg.overview && matches(rg.overview.bars)) {
+        slides.push({
+          id: "bp:groove",
+          label: "Groove 概覽",
+          html:
+            '<article class="slide-card' + hlClass(rg.overview.bars) + '">' +
+            '<div class="slide-eyebrow">Groove Overview</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(rg.overview.primary_meter + " • " + rg.overview.primary_subdivision) + "</h4>" + chipHtml(rg.overview.bars[0], rg.overview.bars[1]) + "</div>" +
+            "<p>" + formatRichText(rg.overview.summary, rg.overview.bars[0]) + "</p>" +
+            '<div class="groove-callout"><strong>Groove Feel：</strong> ' + escapeHtml(rg.overview.groove_feel) + "</div>" +
+            renderTags(rg.overview.evidence_tags) +
+            "</article>"
+        });
+      }
+      (bp.key_ideas || []).forEach(function (ki, kiIdx) {
+        if (!matches(ki.bars)) return;
+        var bCls = ki.epistemic_status === "observed_fact" ? "fact" : "hypothesis";
+        var bTxt = EPISTEMIC_LABEL[ki.epistemic_status] || ki.epistemic_status;
+        slides.push({
+          id: "bp:ki:" + kiIdx,
+          label: "Key Idea",
+          html:
+            '<article class="slide-card' + hlClass(ki.bars) + '">' +
+            '<div class="slide-eyebrow">Key Idea</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(ki.title) + '</h4><div><span class="badge ' + bCls + '">' + escapeHtml(bTxt) + "</span> " + chipHtml(ki.bars[0], ki.bars[1]) + "</div></div>" +
+            "<p>" + formatRichText(ki.claim, ki.bars[0]) + "</p>" +
+            renderTags(ki.evidence_tags) +
+            "</article>"
+        });
+      });
+    } else if (tabId === "composers-mind") {
+      var cm = ANALYSIS.composers_mind;
+      (cm.hypotheses || []).forEach(function (h, hIdx) {
+        if (!matches(h.bars)) return;
+        slides.push({
+          id: "cm:hyp:" + hIdx,
+          label: "問題→解法",
+          html:
+            '<article class="slide-card' + hlClass(h.bars) + '">' +
+            '<div class="slide-eyebrow">Problem → Solution</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(h.title) + '</h4><div><span class="badge hypothesis">作曲假設</span> ' + chipHtml(h.bars[0], h.bars[1]) + "</div></div>" +
+            "<p><strong>問題：</strong> " + formatRichText(h.problem, h.bars[0]) + "</p>" +
+            "<p><strong>解法：</strong> " + formatRichText(h.solution, h.bars[0]) + "</p>" +
+            "<p><strong>為何有效：</strong> " + formatRichText(h.why_it_works, h.bars[0]) + "</p>" +
+            renderSpotlightButtons(h.tab_spotlights) +
+            renderTags(h.evidence_tags) +
+            "</article>"
+        });
+      });
+      (cm.counterfactuals || []).forEach(function (cf, cfIdx) {
+        if (!matches(cf.bars)) return;
+        slides.push({
+          id: "cm:cf:" + cfIdx,
+          label: "反事實假設",
+          html:
+            '<article class="slide-card' + hlClass(cf.bars) + '">' +
+            '<div class="slide-eyebrow">What If? Counterfactual</div>' +
+            '<div class="item-header"><h4 class="item-title">' + formatRichText(cf.question, cf.bars[0]) + '</h4><div><span class="badge counterfactual">反事實假設</span> ' + chipHtml(cf.bars[0], cf.bars[1]) + "</div></div>" +
+            '<div class="kv-grid">' +
+            '<div class="kv-box"><span class="kv-label">原譜實際選擇</span>' + formatRichText(cf.actual_choice, cf.bars[0]) + "</div>" +
+            '<div class="kv-box"><span class="kv-label">假設替代寫法</span>' + formatRichText(cf.alternative_move, cf.bars[0]) + "</div>" +
+            "</div>" +
+            "<p><strong>效果比較：</strong> " + formatRichText(cf.effect_comparison, cf.bars[0]) + "</p>" +
+            renderSpotlightButtons(cf.tab_spotlights) +
+            renderTags(cf.evidence_tags) +
+            "</article>"
+        });
+      });
+      (cm.idiom_vs_subversion || []).forEach(function (iv, ivIdx) {
+        if (!matches(iv.bars)) return;
+        slides.push({
+          id: "cm:ivs:" + ivIdx,
+          label: "慣例 vs 顛覆",
+          html:
+            '<article class="slide-card' + hlClass(iv.bars) + '">' +
+            '<div class="slide-eyebrow">Idiom vs. Subversion</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(iv.genre_expectation) + '</h4><div><span class="badge hypothesis">作曲假設</span> ' + chipHtml(iv.bars[0], iv.bars[1]) + "</div></div>" +
+            "<p><strong>實際手法：</strong> " + formatRichText(iv.actual_move, iv.bars[0]) + "</p>" +
+            "<p><strong>顛覆效果：</strong> " + formatRichText(iv.subversion_effect, iv.bars[0]) + "</p>" +
+            renderSpotlightButtons(iv.tab_spotlights) +
+            renderTags(iv.evidence_tags) +
+            "</article>"
+        });
+      });
+    } else if (tabId === "mechanics") {
+      var gm = ANALYSIS.guitar_mechanics;
+      var taMech = gm.tuning_and_architecture;
+      if (taMech && matches(taMech.bars)) {
+        slides.push({
+          id: "mech:ta",
+          label: "Tuning & Neck",
+          html:
+            '<article class="slide-card' + hlClass(taMech.bars) + '">' +
+            '<div class="slide-eyebrow">Tuning &amp; Neck Architecture</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(taMech.tuning_name) + "</h4>" + chipHtml(taMech.bars[0], taMech.bars[1]) + "</div>" +
+            "<p>" + formatRichText(taMech.summary, taMech.bars[0]) + "</p>" +
+            "<p><strong>Open-String 優勢：</strong> " + formatRichText(taMech.open_string_affordances, taMech.bars[0]) + "</p>" +
+            renderTags(taMech.evidence_tags) +
+            "</article>"
+        });
+      }
+      (gm.open_string_pedals || []).forEach(function (p, ospIdx) {
+        if (!matches(p.bars)) return;
+        slides.push({
+          id: "mech:osp:" + ospIdx,
+          label: "Open Pedal",
+          html:
+            '<article class="slide-card' + hlClass(p.bars) + '">' +
+            '<div class="slide-eyebrow">Open-String Pedal</div>' +
+            '<div class="item-header"><h4 class="item-title">String ' + p.string + " (" + escapeHtml(p.pitch) + " Open)</h4>" + chipHtml(p.bars[0], p.bars[1]) + "</div>" +
+            "<p><strong>Harmony 角色：</strong> " + formatRichText(p.harmonic_role, p.bars[0]) + "</p>" +
+            "<p><strong>演奏提示：</strong> " + formatRichText(p.execution_tip, p.bars[0]) + "</p>" +
+            renderSpotlightButtons(p.tab_spotlights) +
+            renderTags(p.evidence_tags) +
+            "</article>"
+        });
+      });
+      (gm.shape_families || []).forEach(function (sf, sfIdx) {
+        if (!matches(sf.bars)) return;
+        var posHtml = sf.positions.length
+          ? ('<div class="sf-pos-row">' + sf.positions.map(function (pos) {
+              return renderFretboardNoteBadge(pos.string, pos.fret, { bar: sf.bars[0], interval: pos.interval });
+            }).join("") + "</div>")
+          : '<p class="muted" style="font-size:0.75rem">Pitch-only</p>';
+        slides.push({
+          id: "mech:sf:" + sfIdx,
+          label: "Shape Family",
+          html:
+            '<article class="slide-card' + hlClass(sf.bars) + '">' +
+            '<div class="slide-eyebrow">Fretboard Shape Family</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(sf.name) + "</h4>" + chipHtml(sf.bars[0], sf.bars[1]) + "</div>" +
+            "<p>" + formatRichText(sf.description, sf.bars[0]) + "</p>" +
+            '<p><strong>Fret Window：</strong> <code>' + sf.fret_window[0] + "–" + sf.fret_window[1] + "</code></p>" +
+            posHtml +
+            renderSpotlightButtons(sf.tab_spotlights) +
+            renderTags(sf.evidence_tags) +
+            "</article>"
+        });
+      });
+      (gm.ergonomic_notes || []).forEach(function (en, enIdx) {
+        if (!matches(en.bars)) return;
+        var techText = (en.techniques && en.techniques.length) ? formatArticList(en.techniques) : "Standard";
+        var strText = (en.max_stretch_frets !== undefined) ? (" • Max stretch: " + en.max_stretch_frets + " fr") : "";
+        slides.push({
+          id: "mech:en:" + enIdx,
+          label: "Ergonomics",
+          html:
+            '<article class="slide-card' + hlClass(en.bars) + '">' +
+            '<div class="slide-eyebrow">Ergonomics &amp; Articulation</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(en.topic) + "</h4>" + chipHtml(en.bars[0], en.bars[1]) + "</div>" +
+            "<p>" + formatRichText(en.detail, en.bars[0]) + "</p>" +
+            "<p><strong>建議指法：</strong> " + formatRichText(en.fingering_solution, en.bars[0]) + "</p>" +
+            '<p class="muted" style="font-size:0.74rem">Techniques: <code>' + escapeHtml(techText) + "</code>" + escapeHtml(strText) + "</p>" +
+            renderSpotlightButtons(en.tab_spotlights) +
+            renderTags(en.evidence_tags) +
+            "</article>"
+        });
+      });
+    } else if (tabId === "drills") {
+      (ANALYSIS.practice_drills || []).forEach(function (pd, pdIdx) {
+        if (!matches(pd.bars)) return;
+        var tl = pd.tempo_ladder;
+        var diffLbl = DIFFICULTY_LABEL[pd.difficulty] || pd.difficulty;
+        var stepsHtml = pd.steps.map(function (st) { return "<li>" + formatRichText(st, pd.bars[0]) + "</li>"; }).join("");
+        var critHtml = pd.success_criteria.map(function (cr) { return "<li>" + formatRichText(cr, pd.bars[0]) + "</li>"; }).join("");
+        var hl = hlClass(pd.bars);
+        var spotHtml = renderSpotlightButtons(pd.tab_spotlights);
+
+        slides.push({
+          id: "drill:" + pdIdx + ":steps",
+          label: "練習步驟",
+          html:
+            '<article class="slide-card' + hl + '">' +
+            '<div class="slide-eyebrow">Practice Drill &middot; Steps</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(pd.title) + '</h4><div><span class="badge diff-' + escapeHtml(pd.difficulty) + '">' + escapeHtml(diffLbl) + "</span> " + chipHtml(pd.bars[0], pd.bars[1]) + "</div></div>" +
+            "<p><strong>偷學這招：</strong> " + formatRichText(pd.move_stolen, pd.bars[0]) + "</p>" +
+            "<p><strong>目標：</strong> " + formatRichText(pd.goal, pd.bars[0]) + "</p>" +
+            '<p><strong>Tempo Ladder：</strong> <code>' + tl.start_bpm + " → " + tl.mid_bpm + " → " + tl.target_bpm + " BPM</code></p>" +
+            '<ol class="list-tight">' + stepsHtml + "</ol>" +
+            spotHtml +
+            "</article>"
+        });
+
+        slides.push({
+          id: "drill:" + pdIdx + ":check",
+          label: "遷移與檢核",
+          html:
+            '<article class="slide-card' + hl + '">' +
+            '<div class="slide-eyebrow">Practice Drill &middot; Transfer &amp; Check</div>' +
+            '<div class="item-header"><h4 class="item-title">' + escapeHtml(pd.title) + "</h4>" + chipHtml(pd.bars[0], pd.bars[1]) + "</div>" +
+            '<div class="groove-callout"><strong>舉一反三 (Transfer)：</strong> ' + formatRichText(pd.transfer_prompt, pd.bars[0]) + "</div>" +
+            '<p style="margin-top:6px"><strong>檢核標準 (Success Criteria)：</strong></p>' +
+            '<ul class="list-tight">' + critHtml + "</ul>" +
+            spotHtml +
+            renderTags(pd.evidence_tags) +
+            "</article>"
+        });
+      });
+    }
+
+    return slides;
+  }
+
+  function syncDeckInlineBadges() {
+    document.querySelectorAll("#report-deck .fb-note-token").forEach(function (btn) {
+      var s = parseInt(btn.getAttribute("data-sf-string"), 10);
+      var f = parseInt(btn.getAttribute("data-sf-fret"), 10);
+      var bVal = parseInt(btn.getAttribute("data-sf-bar"), 10) || 0;
+      var explicitIv = btn.getAttribute("data-sf-interval") || "";
+      var info = lookupNoteForSF(s, f, "", bVal);
+      var vis = computeBadgeVisual(info, explicitIv, bVal);
+      btn.setAttribute("style", vis.style);
+      btn.textContent = vis.text;
+      var isAct = Boolean(state.highlightNode && state.highlightNode.string === s && state.highlightNode.fret === f && (!bVal || state.focusBar === bVal));
+      btn.classList.toggle("active", isAct);
+    });
+  }
+
+  function refreshTabCountsAndHighlightsOnly() {
+    var fr = getFilterRange();
+    document.querySelectorAll(".bar-chip, .inline-bar-link").forEach(function (el) {
+      var cs = parseInt(el.getAttribute("data-bar-start"), 10);
+      var ce = parseInt(el.getAttribute("data-bar-end"), 10);
+      el.classList.toggle("active", barsOverlap(cs, ce, fr.start, fr.end));
+    });
+    document.querySelectorAll(".tab-spot-btn").forEach(function (el) {
+      var sk = el.getAttribute("data-spot-key") || "";
+      var isAct = Boolean(state.tabHighlight && state.tabHighlight.key === sk);
+      el.classList.toggle("active", isAct);
+    });
+    syncDeckInlineBadges();
+    var metrics = document.querySelector("#report-deck .inline-bar-metrics");
+    if (metrics) metrics.outerHTML = buildInlineMetricsHtml();
+  }
+
+  // Peek at a Bar / TAB spotlight / Fretboard note WITHOUT resetting the lower reading slide!
+  function peekBarFromDeck(barNum, opts) {
+    var o = opts || {};
+    var next = clampBar(barNum);
+    var prev = state.focusBar;
+    state.focusBar = next;
+    state.customRange = o.customRange || null;
+    state.tabHighlight = o.spotlight || null;
+    state.highlightNode = o.highlightNode || null;
+    state.selectedEventIdx = null;
+    state.selectedChord = null;
+    state.intervalRef = "auto";
+    if (!o.keepInspector) hideInspector();
+    stopAudio();
+
+    syncScrubber();
+    syncSelectToBar();
+    renderFretboard();
+    renderMiniTab();
+    renderSubdivisionStrip();
+    renderTensionCurve();
+    refreshTabCountsAndHighlightsOnly();
+
+    var dir = next > prev ? "left" : (next < prev ? "right" : "");
+    if (dir) {
+      triggerGlide(document.getElementById("fretboard-wrap"), dir);
+      triggerGlide(document.getElementById("minitab-wrap"), dir);
+    }
+  }
+
+  function findNextSlideBar(delta) {
+    if (state.analysisFilter !== "aligned") return null;
+    if (state.activeTab === "phrases") {
+      var ph = findPhraseForBar(state.deckBar);
+      if (ph) {
+        var phTarget = delta > 0 ? (ph.bars[1] + 1) : (ph.bars[0] - 1);
+        if (phTarget >= 1 && phTarget <= TOTAL_BARS) return phTarget;
+        return null;
+      }
+    }
+    var curIds = state.slides.map(function (s) { return s.id; }).join("|");
+    var savedBar = state.deckBar;
+    var savedRange = state.deckRange;
+    var found = null;
+    for (var b = savedBar + delta; b >= 1 && b <= TOTAL_BARS; b += delta) {
+      state.deckBar = b;
+      state.deckRange = null;
+      var cand = buildSlidesForTab(state.activeTab);
+      if (cand.length) {
+        var candIds = cand.map(function (s) { return s.id; }).join("|");
+        if (candIds !== curIds) {
+          found = b;
+          break;
+        }
+      }
+    }
+    state.deckBar = savedBar;
+    state.deckRange = savedRange;
+    return found;
+  }
+
+  function renderDeck(glideDir, preserveIdx) {
+    var tabIds = ["phrases", "big-picture", "composers-mind", "mechanics", "drills"];
+    tabIds.forEach(function (tid) {
+      var list = buildSlidesForTab(tid);
+      var cntEl = document.getElementById("cnt-" + tid);
+      if (cntEl) cntEl.textContent = " (" + list.length + ")";
+      if (tid === state.activeTab) state.slides = list;
+    });
+
+    var fr = getDeckFilterRange();
+    var isAligned = state.analysisFilter === "aligned";
+    var filterBtn = document.getElementById("btn-analysis-filter");
+    filterBtn.textContent = isAligned ? "篩選:此Bar" : "篩選:全曲";
+    filterBtn.setAttribute("aria-pressed", isAligned ? "true" : "false");
+    filterBtn.title = isAligned ? "目前僅顯示此 Bar 相關卡片，點擊切換全曲" : "目前顯示全曲卡片，點擊切換僅看此 Bar";
+    filterBtn.classList.toggle("active", isAligned);
+
+    var deck = document.getElementById("report-deck");
+    var dotsEl = document.getElementById("pager-dots");
+    var lblEl = document.getElementById("pager-label");
+    var prevS = document.getElementById("btn-prev-slide");
+    var nextS = document.getElementById("btn-next-slide");
+    var prevCrossBar = isAligned ? findNextSlideBar(-1) : null;
+    var nextCrossBar = isAligned ? findNextSlideBar(1) : null;
+
+    if (!state.slides.length) {
+      state.slideIdx = 0;
+      dotsEl.innerHTML = "";
+      lblEl.textContent = "0 / 0";
+      prevS.disabled = prevCrossBar === null;
+      nextS.disabled = nextCrossBar === null;
+      deck.innerHTML =
+        '<div class="empty-filter-box">' +
+        escapeHtml(formatRangeLabel(fr.start, fr.end)) + " 在此分頁無直接對應內容。" +
+        '<br><button type="button" data-action="show-all-cards">切換顯示全曲卡片</button>' +
+        "</div>";
+      return;
+    }
+
+    if (preserveIdx && typeof preserveIdx === "object" && preserveIdx.byId) {
+      var foundIdx = -1;
+      for (var fi = 0; fi < state.slides.length; fi++) {
+        if (state.slides[fi].id === preserveIdx.byId) { foundIdx = fi; break; }
+      }
+      if (foundIdx !== -1) state.slideIdx = foundIdx;
+      else if (!preserveIdx.fallbackSameIdx) state.slideIdx = 0;
+    } else if (!preserveIdx) {
+      state.slideIdx = 0;
+    }
+    if (state.slideIdx >= state.slides.length) state.slideIdx = state.slides.length - 1;
+    if (state.slideIdx < 0) state.slideIdx = 0;
+
+    var cur = state.slides[state.slideIdx];
+    deck.innerHTML = cur.html;
+    deck.scrollTop = 0;
+
+    if (state.slides.length <= 8) {
+      dotsEl.innerHTML = state.slides.map(function (_s, i) {
+        return '<button type="button" class="pager-dot' + (i === state.slideIdx ? " active" : "") + '" data-slide-idx="' + i + '" aria-label="卡片 ' + (i + 1) + '"><span class="pager-dot-pill"></span></button>';
+      }).join("");
+    } else {
+      dotsEl.innerHTML = "";
+    }
+
+    lblEl.textContent = (state.slideIdx + 1) + "/" + state.slides.length + " \u00b7 " + cur.label;
+    prevS.disabled = state.slideIdx <= 0 && prevCrossBar === null;
+    nextS.disabled = state.slideIdx >= state.slides.length - 1 && nextCrossBar === null;
+
+    if (glideDir) triggerGlide(deck, glideDir);
+  }
+
+  function triggerGlide(el, dir) {
+    if (!el || !dir) return;
+    var cls = dir === "left" ? "glide-left" : "glide-right";
+    el.classList.remove("glide-left", "glide-right");
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function syncAll(glideDir, preserveSlideIdx) {
+    syncScrubber();
+    syncSelectToBar();
+    renderFretboard();
+    renderMiniTab();
+    renderSubdivisionStrip();
+    renderTensionCurve();
+    renderDeck(glideDir, preserveSlideIdx);
+
+    if (glideDir) {
+      triggerGlide(document.getElementById("fretboard-wrap"), glideDir);
+      triggerGlide(document.getElementById("minitab-wrap"), glideDir);
+    }
+  }
+
+  function setFocusBar(barNum, opts) {
+    var next = clampBar(barNum);
+    var prev = state.focusBar;
+    var prevSlideId = (state.slides[state.slideIdx] && state.slides[state.slideIdx].id) ? state.slides[state.slideIdx].id : "";
+
+    state.focusBar = next;
+    state.customRange = (opts && opts.customRange) ? opts.customRange : null;
+    state.deckBar = next;
+    state.deckRange = state.customRange;
+    state.intervalRef = "auto";
+    state.selectedChord = null;
+    state.selectedEventIdx = null;
+    state.tabHighlight = null;
+    state.highlightNode = null;
+    hideInspector();
+    stopAudio();
+
+    var dir = (opts && opts.glideDir) ? opts.glideDir : (next > prev ? "left" : (next < prev ? "right" : ""));
+    var preserveOpt;
+    if (opts && opts.forceReset) {
+      preserveOpt = false;
+    } else if (opts && opts.keepSlide) {
+      preserveOpt = true;
+    } else if (prevSlideId) {
+      preserveOpt = { byId: prevSlideId, fallbackSameIdx: false };
+    } else {
+      preserveOpt = false;
+    }
+    syncAll(dir, preserveOpt);
+  }
+
+  function stepBar(delta, dir) {
+    var target = clampBar(state.focusBar + delta);
+    if (target === state.focusBar) return;
+    setFocusBar(target, { glideDir: dir });
+  }
+
+  function stepSlide(delta, dir) {
+    var target = state.slideIdx + delta;
+    if (target >= 0 && target < state.slides.length) {
+      state.slideIdx = target;
+      renderDeck(dir, true);
+      return;
+    }
+    if (state.analysisFilter === "aligned") {
+      var crossBar = findNextSlideBar(delta > 0 ? 1 : -1);
+      if (crossBar !== null) {
+        setFocusBar(crossBar, { glideDir: delta > 0 ? "left" : "right", forceReset: true });
+      }
+    }
+  }
+
+  function setActiveTab(tabId) {
+    if (state.activeTab === tabId) return;
+    state.activeTab = tabId;
+    state.deckBar = state.focusBar;
+    state.deckRange = state.customRange;
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === tabId ? "true" : "false");
+    });
+    var deckEl = document.getElementById("report-deck");
+    if (deckEl) deckEl.setAttribute("aria-labelledby", "tab-" + tabId);
+    renderDeck("", false);
+  }
+
+  // Edge-aware touch swipe handler
+  function attachVisualSwipe(el) {
+    if (!el) return;
+    var sx = 0, sy = 0, sLeft = 0, sTarget = null, active = false;
+    el.addEventListener("touchstart", function (ev) {
+      if (!ev.touches || ev.touches.length !== 1) { active = false; return; }
+      sx = ev.touches[0].clientX;
+      sy = ev.touches[0].clientY;
+      sTarget = ev.target.closest("#fretboard-wrap, #minitab-wrap");
+      sLeft = sTarget ? sTarget.scrollLeft : 0;
+      active = true;
+    }, { passive: true });
+    el.addEventListener("touchend", function (ev) {
+      if (!active || !ev.changedTouches || ev.changedTouches.length !== 1) return;
+      active = false;
+      var dx = ev.changedTouches[0].clientX - sx;
+      var dy = ev.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+      if (sTarget && sTarget.scrollWidth > sTarget.clientWidth + 4) {
+        if (dx < 0 && sLeft + sTarget.clientWidth < sTarget.scrollWidth - 4) return;
+        if (dx > 0 && sLeft > 4) return;
+      }
+      if (dx < 0) stepBar(1, "left");
+      else stepBar(-1, "right");
+    }, { passive: true });
+  }
+
+  function attachDeckSwipe(el) {
+    if (!el) return;
+    var sx = 0, sy = 0, active = false;
+    el.addEventListener("touchstart", function (ev) {
+      if (!ev.touches || ev.touches.length !== 1) { active = false; return; }
+      sx = ev.touches[0].clientX;
+      sy = ev.touches[0].clientY;
+      active = true;
+    }, { passive: true });
+    el.addEventListener("touchend", function (ev) {
+      if (!active || !ev.changedTouches || ev.changedTouches.length !== 1) return;
+      active = false;
+      var dx = ev.changedTouches[0].clientX - sx;
+      var dy = ev.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+      if (dx < 0) stepSlide(1, "left");
+      else stepSlide(-1, "right");
+    }, { passive: true });
+  }
+
+  attachVisualSwipe(document.getElementById("visual-swipe-zone"));
+  attachDeckSwipe(document.getElementById("report-deck"));
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", function (ev) {
+    var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : "";
+    if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+    if (ev.key === "[" || (ev.shiftKey && ev.key === "ArrowLeft")) {
+      ev.preventDefault();
+      stepSlide(-1, "right");
+    } else if (ev.key === "]" || (ev.shiftKey && ev.key === "ArrowRight")) {
+      ev.preventDefault();
+      stepSlide(1, "left");
+    } else if (ev.key === "ArrowLeft") {
+      ev.preventDefault();
+      stepBar(-1, "right");
+    } else if (ev.key === "ArrowRight") {
+      ev.preventDefault();
+      stepBar(1, "left");
+    }
+  });
+
+  // Event listeners
+  document.getElementById("phrase-select").addEventListener("change", function (ev) {
+    var raw = ev.target.value;
+    if (raw.indexOf("bar:") === 0) {
+      setFocusBar(raw.slice(4));
+    } else if (raw.indexOf("phrase:") === 0) {
+      var parts = raw.slice(7).split(":");
+      var bounds = parts[0].split("-");
+      setFocusBar(parts[1] || bounds[0], { customRange: [clampBar(bounds[0]), clampBar(bounds[1])] });
+    }
+  });
+
+  document.getElementById("btn-prev-bar").addEventListener("click", function () { stepBar(-1, "right"); });
+  document.getElementById("btn-next-bar").addEventListener("click", function () { stepBar(1, "left"); });
+  document.getElementById("btn-prev-slide").addEventListener("click", function () { stepSlide(-1, "right"); });
+  document.getElementById("btn-next-slide").addEventListener("click", function () { stepSlide(1, "left"); });
+
+  document.querySelectorAll("[data-overlay]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.overlay = btn.getAttribute("data-overlay");
+      document.querySelectorAll("[data-overlay]").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      renderFretboard();
+      syncDeckInlineBadges();
+    });
+  });
+
+  document.getElementById("btn-ref-mode").addEventListener("click", function () {
+    var currentRef = getEffectiveIntervalRef();
+    if (currentRef.mode === "chord") {
+      state.intervalRef = "key";
+      state.selectedChord = null;
+    } else {
+      state.intervalRef = "chord";
+    }
+    renderFretboard();
+    renderMiniTab();
+    refreshTabCountsAndHighlightsOnly();
+  });
+
+  document.getElementById("btn-fret-scope").addEventListener("click", function () {
+    state.customRange = null;
+    state.fretScope = state.fretScope === "bar" ? "phrase" : "bar";
+    renderFretboard();
+    renderTensionCurve();
+  });
+
+  document.getElementById("btn-neck-zoom").addEventListener("click", function (ev) {
+    state.fullNeck = !state.fullNeck;
+    ev.currentTarget.textContent = state.fullNeck ? "Auto" : "Full Neck";
+    ev.currentTarget.classList.toggle("active", state.fullNeck);
+    renderFretboard();
+  });
+
+  document.getElementById("btn-play-bar").addEventListener("click", function () {
+    if (isPlaying) stopAudio();
+    else playAudio();
+  });
+
+  document.getElementById("btn-play-scope").addEventListener("click", function (ev) {
+    state.playScope = state.playScope === "phrase" ? "bar" : "phrase";
+    ev.currentTarget.textContent = state.playScope === "phrase" ? "聽:Phrase" : "聽:Bar";
+    ev.currentTarget.classList.toggle("active", state.playScope === "phrase");
+    if (isPlaying) playAudio();
+  });
+
+  document.getElementById("btn-rate-cycle").addEventListener("click", function (ev) {
+    var idx = RATE_STEPS.indexOf(state.audioRate);
+    var nextIdx = (idx + 1) % RATE_STEPS.length;
+    state.audioRate = RATE_STEPS[nextIdx];
+    ev.currentTarget.textContent = state.audioRate.toFixed(state.audioRate === 0.75 ? 2 : 1) + "\u00d7";
+    if (isPlaying) playAudio();
+  });
+
+  document.getElementById("btn-toggle-info").addEventListener("click", function (ev) {
+    var open = document.getElementById("info-drawer").classList.toggle("open");
+    ev.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
+    ev.currentTarget.classList.toggle("active", open);
+  });
+
+  document.getElementById("btn-toggle-extras").addEventListener("click", function (ev) {
+    var open = document.getElementById("extras-drawer").classList.toggle("open");
+    ev.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
+    ev.currentTarget.classList.toggle("active", open);
+  });
+
+  document.getElementById("btn-toggle-legend").addEventListener("click", function (ev) {
+    var open = document.getElementById("visual-legend").classList.toggle("open");
+    ev.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
+    ev.currentTarget.classList.toggle("active", open);
+  });
+
+  document.getElementById("btn-close-inspector").addEventListener("click", function () {
+    state.selectedEventIdx = null;
+    state.highlightNode = null;
+    if (state.tabHighlight && String(state.tabHighlight.key || "").indexOf("note:") === 0) {
+      state.tabHighlight = null;
+    }
+    hideInspector();
+    renderFretboard();
+    renderMiniTab();
+    syncDeckInlineBadges();
+  });
+
+  document.getElementById("btn-analysis-filter").addEventListener("click", function () {
+    var curId = (state.slides[state.slideIdx] && state.slides[state.slideIdx].id) ? state.slides[state.slideIdx].id : "";
+    state.analysisFilter = state.analysisFilter === "aligned" ? "all" : "aligned";
+    renderDeck("", curId ? { byId: curId } : false);
+  });
+
+  document.getElementById("btn-toggle-tags").addEventListener("click", function (ev) {
+    state.showAllTags = !state.showAllTags;
+    document.querySelectorAll(".ev-drawer").forEach(function (d) {
+      d.open = state.showAllTags;
+    });
+    ev.currentTarget.textContent = state.showAllTags ? "收起驗證標籤" : "展開驗證標籤";
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setActiveTab(btn.getAttribute("data-tab"));
+    });
+  });
+
+  document.addEventListener("click", function (ev) {
+    var dot = ev.target.closest(".pager-dot");
+    if (dot) {
+      var ti = parseInt(dot.getAttribute("data-slide-idx"), 10);
+      var dir = ti > state.slideIdx ? "left" : "right";
+      state.slideIdx = ti;
+      renderDeck(dir, true);
+      return;
+    }
+    var showAllBtn = ev.target.closest("[data-action='show-all-cards']");
+    if (showAllBtn) {
+      state.analysisFilter = "all";
+      renderDeck("", false);
+      return;
+    }
+    var spotPill = ev.target.closest("#tab-spot-pill");
+    if (spotPill) {
+      state.tabHighlight = null;
+      state.highlightNode = null;
+      renderFretboard();
+      renderMiniTab();
+      refreshTabCountsAndHighlightsOnly();
+      return;
+    }
+    var spotBtn = ev.target.closest(".tab-spot-btn");
+    if (spotBtn) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var sb = clampBar(spotBtn.getAttribute("data-spot-bar"));
+      var sl = spotBtn.getAttribute("data-spot-label") || "";
+      var sk = spotBtn.getAttribute("data-spot-key") || "";
+      var sBoxes = [];
+      try { sBoxes = JSON.parse(spotBtn.getAttribute("data-spot-boxes") || "[]"); } catch (_err) { sBoxes = []; }
+      var sameSpot = state.tabHighlight && state.tabHighlight.key === sk;
+      if (sameSpot) {
+        state.tabHighlight = null;
+        renderFretboard();
+        renderMiniTab();
+        refreshTabCountsAndHighlightsOnly();
+      } else {
+        peekBarFromDeck(sb, { spotlight: { bar: sb, label: sl, key: sk, boxes: sBoxes } });
+      }
+      return;
+    }
+    var noteTok = ev.target.closest(".fb-note-token");
+    if (noteTok) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var ns = parseInt(noteTok.getAttribute("data-sf-string"), 10);
+      var nf = parseInt(noteTok.getAttribute("data-sf-fret"), 10);
+      var hintBar = parseInt(noteTok.getAttribute("data-sf-bar"), 10) || state.focusBar;
+      var targetBar = findFirstBarForSF(ns, nf, hintBar);
+      var evIdxs = findEventsForSFInBar(targetBar, ns, nf);
+      var infoObj = lookupNoteForSF(ns, nf, "", targetBar);
+      var noteBoxes = groupIndicesToNoteBoxes(evIdxs, ns, nf);
+      var spObj = noteBoxes.length ? {
+        bar: targetBar,
+        label: infoObj.pitch,
+        key: "note:" + targetBar + ":" + ns + ":" + nf,
+        boxes: noteBoxes
+      } : null;
+      peekBarFromDeck(targetBar, {
+        highlightNode: { string: ns, fret: nf },
+        spotlight: spObj,
+        keepInspector: true
+      });
+      var refTok = getEffectiveIntervalRef();
+      var ivTok = intervalFromRootPc(infoObj.pitch_class, refTok.rootPc, refTok.chordSymbol);
+      showInspectorHtml(
+        (infoObj.hasBend ? '<span class="inspector-bend-badge">\u2934 Bend</span> ' : "") +
+        renderFretboardNoteBadge(ns, nf, { bar: targetBar }) + " " +
+        escapeHtml("String " + ns + " \u2022 Fret " + nf + " (" + ivTok + ") \u2022 Bar " + targetBar)
+      );
+      return;
+    }
+    var chip = ev.target.closest(".bar-chip, .inline-bar-link");
+    if (chip) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var s = clampBar(chip.getAttribute("data-bar-start"));
+      var e = clampBar(chip.getAttribute("data-bar-end"));
+      if (e < s) { var tmp = s; s = e; e = tmp; }
+      var fb = clampBar(chip.getAttribute("data-focus-bar") || s);
+      // NEVER reset lower reading slide when peeking at a blue bar tag!
+      peekBarFromDeck(fb, { customRange: s === e ? null : [s, e] });
+      return;
+    }
+    var chordBtn = ev.target.closest(".chord-anchor-btn");
+    if (chordBtn) {
+      state.selectedChord = {
+        symbol: chordBtn.getAttribute("data-chord-symbol"),
+        root: chordBtn.getAttribute("data-chord-root")
+      };
+      state.intervalRef = "chord";
+      state.selectedEventIdx = null;
+      renderFretboard();
+      renderMiniTab();
+      refreshTabCountsAndHighlightsOnly();
+      return;
+    }
+    var tabEv = ev.target.closest(".svg-tab-ev");
+    if (tabEv) {
+      var evIdx = parseInt(tabEv.getAttribute("data-ev-idx"), 10);
+      state.tabHighlight = null;
+      state.highlightNode = null;
+      if (state.selectedEventIdx === evIdx) {
+        state.selectedEventIdx = null;
+        hideInspector();
+      } else {
+        state.selectedEventIdx = evIdx;
+        var bObj = FACTS.bars[state.focusBar - 1];
+        var evObj = bObj.events && bObj.events[evIdx];
+        if (evObj) {
+          var refNow = getEffectiveIntervalRef();
+          if (evObj.is_rest || !evObj.notes.length) {
+            showInspectorHtml(escapeHtml("Bar " + bObj.bar + " \u2022 Offset " + evObj.offset_quarters + "q \u2022 Rest"));
+          } else {
+            var hasBendHit = false;
+            var summaryHtml = evObj.notes.map(function (n) {
+              if ((n.articulations || []).indexOf("bend") !== -1) hasBendHit = true;
+              var iv = intervalFromRootPc(n.pitch_class, refNow.rootPc, refNow.chordSymbol);
+              var artTxt = formatArticList(n.articulations);
+              return renderFretboardNoteBadge(n.string, n.fret, { bar: bObj.bar }) +
+                escapeHtml(" (" + iv + ", " + artTxt + ")");
+            }).join(" + ");
+            showInspectorHtml(
+              (hasBendHit ? '<span class="inspector-bend-badge">\u2934 Bend</span> ' : "") +
+              escapeHtml("Bar " + bObj.bar + " \u2022 @" + evObj.offset_quarters + "q (" + evObj.duration_quarters + "q)：") +
+              summaryHtml
+            );
+          }
+        }
+      }
+      renderFretboard();
+      renderMiniTab();
+      return;
+    }
+    var node = ev.target.closest(".svg-node");
+    if (node) {
+      var id = node.getAttribute("data-node-id");
+      var info = lastNodeDetails[id];
+      if (info) {
+        var refInfo = getEffectiveIntervalRef();
+        var isBendNode = (info.articulations || []).indexOf("bend") !== -1;
+        var art = formatArticList(info.articulations);
+        var degExtra = refInfo.mode === "chord" ? (", Key: " + info.keyDegree) : "";
+        showInspectorHtml(
+          (isBendNode ? '<span class="inspector-bend-badge">\u2934 Bend</span> ' : "") +
+          renderFretboardNoteBadge(info.string, info.fret, { bar: state.focusBar }) + " " +
+          escapeHtml(
+            "String " + info.string + " \u2022 Fret " + info.fret +
+            " (" + info.interval + degExtra + ")" +
+            " \u2022 Bars: " + info.bars.join(", ") +
+            " \u2022 " + art + " (" + info.count + "x)"
+          )
+        );
+      }
+      return;
+    }
+    var barHit = ev.target.closest(".svg-bar-hit");
+    if (barHit) {
+      setFocusBar(barHit.getAttribute("data-bar"));
+    }
+  });
+
+  function bindScrubberSlider() {
+    var track = document.getElementById("bar-scrubber");
+    if (!track) return;
+    var dragging = false;
+    function barFromClientX(clientX) {
+      var rect = track.getBoundingClientRect();
+      if (!rect || rect.width <= 0) return state.focusBar;
+      var ratio = Math.max(0, Math.min(0.9999, (clientX - rect.left) / rect.width));
+      return clampBar(Math.floor(ratio * TOTAL_BARS) + 1);
+    }
+    track.addEventListener("pointerdown", function (ev) {
+      dragging = true;
+      if (typeof track.setPointerCapture === "function") {
+        try { track.setPointerCapture(ev.pointerId); } catch (_err) {}
+      }
+      var targetBar = barFromClientX(ev.clientX);
+      if (targetBar !== state.focusBar) setFocusBar(targetBar);
+    });
+    track.addEventListener("pointermove", function (ev) {
+      if (!dragging) return;
+      var targetBar = barFromClientX(ev.clientX);
+      if (targetBar !== state.focusBar) setFocusBar(targetBar, { glideDir: "" });
+    });
+    function stopDrag(ev) {
+      if (!dragging) return;
+      dragging = false;
+      if (typeof track.releasePointerCapture === "function") {
+        try { track.releasePointerCapture(ev.pointerId); } catch (_err) {}
+      }
+    }
+    track.addEventListener("pointerup", stopDrag);
+    track.addEventListener("pointercancel", stopDrag);
+    track.addEventListener("keydown", function (ev) {
+      if (ev.key === "Home") {
+        ev.preventDefault();
+        setFocusBar(1, { glideDir: "right" });
+      } else if (ev.key === "End") {
+        ev.preventDefault();
+        setFocusBar(TOTAL_BARS, { glideDir: "left" });
+      }
+    });
+  }
+
+  function bindScrollStripCue(wrapId, stripId) {
+    var wrap = document.getElementById(wrapId);
+    var strip = document.getElementById(stripId);
+    if (!wrap || !strip) return;
+    function updateCue() {
+      var canL = strip.scrollLeft > 4;
+      var canR = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4;
+      wrap.classList.toggle("can-scroll-left", canL);
+      wrap.classList.toggle("can-scroll-right", canR);
+    }
+    strip.addEventListener("scroll", updateCue, { passive: true });
+    window.addEventListener("resize", updateCue, { passive: true });
+    updateCue();
+  }
+
+  renderHeader();
+  renderScrubberOnce();
+  bindScrubberSlider();
+  populateSelector();
+  setFocusBar(1);
+  bindScrollStripCue("controls-strip-wrap", "controls-strip");
+  bindScrollStripCue("tab-bar-wrap", "tab-bar");
+})();
+</script>
+</body>
+</html>

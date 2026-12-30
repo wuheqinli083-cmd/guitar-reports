@@ -1,0 +1,2109 @@
+{
+  "schema_version": "1.0.0",
+  "song_slug": "obsidian-pulse-7-8",
+  "epistemic_framing": {
+    "intent_status": "compositional_hypothesis",
+    "disclaimer": "可觀測的樂譜結構（Pitch、Chord、Fret 座標、Odd-Meter Subdivision 與 Tension 分數）皆直接來自 data/mock.facts.json；所有關於作曲家意圖、問題 → 解法、反事實推演與曲風顛覆的解讀，皆標示為作曲假設 (compositional hypothesis)。"
+  },
+  "big_picture": {
+    "one_liner": "一段 16-Bar、7/8 的 E minor 研究曲，由 Open Low-E {{note:6:0:1}} Pedal、Cmaj7#11/E 上的 Lydian #11 色彩，以及在 [Bar 12] 從 2+2+3 重組為 3+2+2 的戲劇性 (dramatic) Climax 推動。",
+    "macro_form": [
+      {
+        "section_id": "sec-a",
+        "label": "A：Opening Pulse",
+        "bars": [
+          1,
+          4
+        ],
+        "harmonic_center": "E minor Pedal Zone (Em9 <-> Dadd9/E)",
+        "meter_summary": "7/8 grouped 2+2+3 (Accent 1, 3, 5)",
+        "function": "在 [Bars 1–4] 以 Palm Mute Low-E Open Pedal 為錨點，建立不對稱 (asymmetric) 2+2+3 Pulse。",
+        "tension_role": "低至中度基準 Groove（Tension 0.264–0.347），替後續抬升建立對比。",
+        "cited_chords": [
+          "Em9",
+          "Dadd9/E"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "b3",
+          "5",
+          "b7",
+          "9"
+        ],
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          },
+          {
+            "string": 4,
+            "fret": 5
+          },
+          {
+            "string": 1,
+            "fret": 2
+          }
+        ],
+        "evidence_tags": [
+          "bar:1-4",
+          "form:sec-a",
+          "meter:7/8(2+2+3)",
+          "pedal:s6f0",
+          "chord:Em9",
+          "chord:Dadd9/E",
+          "degree:b7",
+          "technique:palm_mute",
+          "voice:oblique"
+        ]
+      },
+      {
+        "section_id": "sec-b",
+        "label": "B：Lydian Bloom",
+        "bars": [
+          5,
+          8
+        ],
+        "harmonic_center": "E Pedal 搭配 bVI Lydian 色彩 (Cmaj7#11/E <-> Dadd9/E)",
+        "meter_summary": "7/8 grouped 2+2+3 (Accent 1, 3, 5)",
+        "function": "在 [Bars 5–8] 以共鳴 (ringing) Open String 打開 High Register，延伸出至 Fret 7 的 4-Fret 跨度。",
+        "tension_role": "在保留 Low-E 錨點的同時，藉 #11 拓寬 Harmony 明亮度 (brightness)。",
+        "cited_chords": [
+          "Cmaj7#11/E",
+          "Dadd9/E"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "b6",
+          "#11"
+        ],
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          },
+          {
+            "string": 5,
+            "fret": 3
+          },
+          {
+            "string": 1,
+            "fret": 7
+          }
+        ],
+        "evidence_tags": [
+          "bar:5-8",
+          "form:sec-b",
+          "meter:7/8(2+2+3)",
+          "pedal:s6f0",
+          "chord:Cmaj7#11/E",
+          "interval:#11",
+          "stretch:4",
+          "technique:slide",
+          "technique:hammer_on"
+        ]
+      },
+      {
+        "section_id": "sec-c",
+        "label": "C：Regrouped Climax",
+        "bars": [
+          9,
+          12
+        ],
+        "harmonic_center": "iv9 到 V7#9 的 Tension 爬升 (Am9 -> B7#9)",
+        "meter_summary": "7/8 regrouped 3+2+2 (Accent 1, 4, 6)",
+        "function": "在 [Bars 9–12] 釋放 Low-E Pedal，將 Bass 抬升至 Open {{note:5:0:9}} 並一路推向 Dominant Climax。",
+        "tension_role": "推高 Density 與 Harmony 摩擦，衝上 [Bar 12] 的全曲 Peak（Tension 0.534）。",
+        "cited_chords": [
+          "Am9",
+          "B7#9"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "b3",
+          "4",
+          "7",
+          "#9"
+        ],
+        "cited_frets": [
+          {
+            "string": 5,
+            "fret": 0
+          },
+          {
+            "string": 5,
+            "fret": 2
+          },
+          {
+            "string": 1,
+            "fret": 7
+          }
+        ],
+        "evidence_tags": [
+          "bar:9-12",
+          "form:sec-c",
+          "meter:7/8(3+2+2)",
+          "pedal:s5f0",
+          "chord:Am9",
+          "chord:B7#9",
+          "interval:#9",
+          "stretch:6",
+          "technique:bend",
+          "voice:contrary"
+        ]
+      },
+      {
+        "section_id": "sec-d",
+        "label": "D：Open Resolution",
+        "bars": [
+          13,
+          16
+        ],
+        "harmonic_center": "Cmaj7#11/E Resolution 至共鳴 (ringing) Em9",
+        "meter_summary": "7/8 回到 2+2+3 (Accent 1, 3, 5)",
+        "function": "在 [Bars 13–16] 恢復 Low-E Pedal 與 2+2+3 搖曳感 (feel)，最後收在 Sustain Em9 Chord。",
+        "tension_role": "將 Dominant Tension 釋放回寬闊共鳴 (resonant) 的 Tonic 穩定感。",
+        "cited_chords": [
+          "Cmaj7#11/E",
+          "Em9"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "b3",
+          "5",
+          "b7"
+        ],
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          },
+          {
+            "string": 1,
+            "fret": 2
+          }
+        ],
+        "evidence_tags": [
+          "bar:13-16",
+          "form:sec-d",
+          "meter:7/8(2+2+3)",
+          "pedal:s6f0",
+          "chord:Cmaj7#11/E",
+          "chord:Em9",
+          "technique:pull_off",
+          "technique:let_ring"
+        ]
+      }
+    ],
+    "tension_arc": {
+      "summary": "Tension 在 [Bars 1–8] 圍繞 Low-E Pedal 保持穩定；[Bars 9–11] Meter 翻轉為 3+2+2 且 Bass 離開 E2 後急劇攀升；於 [Bar 12] 以 16th-note B7#9 爆發達 Peak；最後在 [Bars 13–16] 柔和 (gently) 沉澱收束。",
+      "peak_bar": 12,
+      "bars": [
+        1,
+        16
+      ],
+      "evidence_tags": [
+        "bar:1-16",
+        "bar:12",
+        "meter:7/8(3+2+2)",
+        "chord:B7#9",
+        "technique:bend",
+        "technique:vibrato"
+      ]
+    },
+    "key_ideas": [
+      {
+        "id": "open-e-engine",
+        "title": "Open Low-E 錨點穩住 Odd-Meter Groove",
+        "claim": "在 [Bars 1–8] 與 [Bars 13–16]，Open String 6 {{note:6:0:1}} 鎖定每個 Pulse 群組的 Downbeat，讓上方聲部在 Em9、Dadd9/E 與 Cmaj7#11/E 間變換而不失 Rhythm 重心。",
+        "epistemic_status": "observed_fact",
+        "bars": [
+          1,
+          8
+        ],
+        "cited_chords": [
+          "Em9",
+          "Dadd9/E",
+          "Cmaj7#11/E"
+        ],
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:1-8",
+          "pedal:s6f0",
+          "fret:s6f0",
+          "meter:7/8(2+2+3)"
+        ]
+      },
+      {
+        "id": "regroup-as-lift",
+        "title": "Metric Regrouping 放大 Resolution 前高峰",
+        "claim": "在 [Bars 9–12] 由 2+2+3 切換為 3+2+2，聽感宛如將內部 Accent 延後一個 Eighth-note，即使 Tempo 固定 138 BPM，仍讓切入 B7#9 的過渡聽起來更急迫 (urgent)。",
+        "epistemic_status": "compositional_hypothesis",
+        "bars": [
+          9,
+          12
+        ],
+        "cited_chords": [
+          "Am9",
+          "B7#9"
+        ],
+        "evidence_tags": [
+          "bar:9-12",
+          "meter:7/8(3+2+2)",
+          "chord:B7#9",
+          "hypothesis:regrouping-lift"
+        ]
+      }
+    ]
+  },
+  "phrases": [
+    {
+      "id": "phrase-a-pedal-riff",
+      "title": "Phrase 1：Em9 <-> Dadd9/E Pedal Ostinato",
+      "section_id": "sec-a",
+      "bars": [
+        1,
+        4
+      ],
+      "focus_bar": 1,
+      "tonal_center": "E minor",
+      "cited_chords": [
+        "Em9",
+        "Dadd9/E"
+      ],
+      "roman_numerals": [
+        "i9",
+        "bVIIadd9/1"
+      ],
+      "cited_scale_degrees": [
+        "R",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "b7"
+      ],
+      "cited_frets": [
+        {
+          "string": 6,
+          "fret": 0
+        },
+        {
+          "string": 4,
+          "fret": 5
+        },
+        {
+          "string": 4,
+          "fret": 4
+        },
+        {
+          "string": 1,
+          "fret": 2
+        }
+      ],
+      "voice_leading_summary": "Bass 鎖定 E2（[Bars 2–4] Oblique Motion），同時 Inner Voice 由 G3（Fret 5）降至 F#3（Fret 4），Top Note 從 F#4 移向 Open E4。",
+      "meter_subdivision_note": "以 2+2+3 分組，Accent 落在 Eighth-note Pulses 1、3、5 的 Low-E；尾端 3-Pulse 空間讓高 Chord 充分 Sustain。",
+      "pedagogy_takeaway": "把 Palm Mute Low-E 當 Metronome，讓上方 Voicing 在 Pulses 6、7 乾淨共鳴 (cleanly ring)。",
+      "evidence_tags": [
+        "bar:1-4",
+        "form:sec-a",
+        "meter:7/8(2+2+3)",
+        "pedal:s6f0",
+        "chord:Em9",
+        "chord:Dadd9/E",
+        "voice:oblique",
+        "technique:palm_mute",
+        "technique:let_ring"
+      ],
+      "tab_spotlights": [
+        {
+          "bar": 1,
+          "label": "Low-E Pedal 2+2+3",
+          "boxes": [
+            {
+              "ev_start": 0,
+              "ev_end": 0,
+              "strings": [
+                6
+              ]
+            },
+            {
+              "ev_start": 2,
+              "ev_end": 2,
+              "strings": [
+                6
+              ]
+            },
+            {
+              "ev_start": 4,
+              "ev_end": 4,
+              "strings": [
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phrase-b-lydian-color",
+      "title": "Phrase 2：Cmaj7#11/E Stretch & Brightness",
+      "section_id": "sec-b",
+      "bars": [
+        5,
+        8
+      ],
+      "focus_bar": 5,
+      "tonal_center": "帶 C Lydian 色彩 (tint) 的 E minor",
+      "cited_chords": [
+        "Cmaj7#11/E",
+        "Dadd9/E"
+      ],
+      "roman_numerals": [
+        "bVImaj7#11/1",
+        "bVIIadd9/1"
+      ],
+      "cited_scale_degrees": [
+        "R",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "b6",
+        "#11"
+      ],
+      "cited_frets": [
+        {
+          "string": 5,
+          "fret": 3
+        },
+        {
+          "string": 4,
+          "fret": 4
+        },
+        {
+          "string": 1,
+          "fret": 7
+        }
+      ],
+      "voice_leading_summary": "Oblique Motion 在 Low-E 上延續，高線條於 [Bar 5] 與 [Bar 7] 攀上 B4（String 1, Fret 7）再落回 D4。{{note:4:4:5}} 擔任 Common-Tone Pivot——在 [Bar 5] 與 [Bar 7] 閃耀 (glows) 為 Cmaj7#11/E 的 #11，在 [Bar 6] 與 [Bar 8] 轉化為 Dadd9/E 的 Major 3rd，同時 C3 Ascending Resolution 至 D4。",
+      "meter_subdivision_note": "維持 2+2+3，滑向 Fret 4 的 Slide 恰好落在 Pulse 3，躍向 Fret 7 則抓住 3-Group 尾端反拍。",
+      "pedagogy_takeaway": "從 String 5 Fret 3 移到 String 4 Fret 4 時保持食指放鬆 (relaxed)，善用 Open Strings 3、2 爭取換 Position 時間。",
+      "evidence_tags": [
+        "bar:5-8",
+        "form:sec-b",
+        "meter:7/8(2+2+3)",
+        "chord:Cmaj7#11/E",
+        "interval:#11",
+        "stretch:4",
+        "technique:slide",
+        "technique:hammer_on",
+        "voice:oblique"
+      ],
+      "tab_spotlights": [
+        {
+          "bar": 5,
+          "label": "Fret 3→4 Slide",
+          "boxes": [
+            {
+              "ev_start": 1,
+              "ev_end": 2,
+              "strings": [
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "bar": 5,
+          "label": "Open → B4 (Fret 7)",
+          "boxes": [
+            {
+              "ev_start": 3,
+              "ev_end": 3,
+              "strings": [
+                2,
+                3
+              ]
+            },
+            {
+              "ev_start": 5,
+              "ev_end": 6,
+              "strings": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phrase-c-climax",
+      "title": "Phrase 3：Am9 -> B7#9 Metric Pivot & Peak",
+      "section_id": "sec-c",
+      "bars": [
+        9,
+        12
+      ],
+      "focus_bar": 12,
+      "tonal_center": "E minor Dominant Drive",
+      "cited_chords": [
+        "Am9",
+        "B7#9"
+      ],
+      "roman_numerals": [
+        "iv9",
+        "V7#9"
+      ],
+      "cited_scale_degrees": [
+        "R",
+        "b3",
+        "4",
+        "5",
+        "b6",
+        "b7",
+        "7",
+        "#9"
+      ],
+      "cited_frets": [
+        {
+          "string": 5,
+          "fret": 0
+        },
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 7
+        }
+      ],
+      "voice_leading_summary": "Outer Voices 在 Parallel 與 Contrary Motion 間轉換，Bass 步進 A2 -> B2，{{note:4:1:12}} 在 B7#9 內引入 Leading Tone（E minor 7 度）對抗尖銳刺耳 (biting) 的 D4（#9 / b3），強烈拉回 Tonic。",
+      "meter_subdivision_note": "重組為 3+2+2（Accent 1、4、6）；[Bar 12] 細分為 16th-note 跑句，最後落在共鳴 (resonant) 的 Eighth-note B7#9 Stab（Pulse 7）。",
+      "pedagogy_takeaway": "加入 [Bar 12] 16th-note Bend 前，先大聲數拍「ONE-two-three FOUR-five SIX-seven」。",
+      "evidence_tags": [
+        "bar:9-12",
+        "form:sec-c",
+        "meter:7/8(3+2+2)",
+        "pedal:s5f0",
+        "chord:Am9",
+        "chord:B7#9",
+        "degree:7",
+        "interval:#9",
+        "stretch:6",
+        "technique:bend",
+        "voice:contrary"
+      ],
+      "tab_spotlights": [
+        {
+          "bar": 12,
+          "label": "Bend + Octave Dyad",
+          "boxes": [
+            {
+              "ev_start": 5,
+              "ev_end": 5,
+              "strings": [
+                2
+              ]
+            },
+            {
+              "ev_start": 6,
+              "ev_end": 6,
+              "strings": [
+                5
+              ]
+            },
+            {
+              "ev_start": 6,
+              "ev_end": 6,
+              "strings": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bar": 12,
+          "label": "Bend → B7#9 Stab",
+          "boxes": [
+            {
+              "ev_start": 9,
+              "ev_end": 9,
+              "strings": [
+                2
+              ]
+            },
+            {
+              "ev_start": 10,
+              "ev_end": 11,
+              "strings": [
+                1
+              ]
+            },
+            {
+              "ev_start": 12,
+              "ev_end": 12,
+              "strings": [
+                2,
+                4,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phrase-d-release",
+      "title": "Phrase 4：Cmaj7#11/E -> Em9 Ringing Cadence",
+      "section_id": "sec-d",
+      "bars": [
+        13,
+        16
+      ],
+      "focus_bar": 16,
+      "tonal_center": "E minor",
+      "cited_chords": [
+        "Cmaj7#11/E",
+        "Em9"
+      ],
+      "roman_numerals": [
+        "bVImaj7#11/1",
+        "i9"
+      ],
+      "cited_scale_degrees": [
+        "R",
+        "2",
+        "b3",
+        "5",
+        "b6",
+        "b7",
+        "#11"
+      ],
+      "cited_frets": [
+        {
+          "string": 6,
+          "fret": 0
+        },
+        {
+          "string": 5,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 2
+        }
+      ],
+      "voice_leading_summary": "Bass 在 [Bar 13] 落回 E2 並在 [Bars 14–16] 保持 Oblique Motion，保留 {{note:4:4:13}} → {{note:1:2:14}} 與 Open {{note:3:0:13}} → {{note:4:5:14}} 作 Common Tone，讓 Cmaj7#11/E 毫無阻力滑回寬闊 (wide) Em9 Voicing。",
+      "meter_subdivision_note": "恢復 2+2+3 的搖曳感 (lilt)；[Bar 16] 在最後 3-Pulse 群組（1.5 Quarter Beats）完整 Sustain Em9 Chord。",
+      "pedagogy_takeaway": "讓 [Bar 16] 每個 Chord Tone 充分綻放 (bloom) 勿提早 Mute——尾音淡出後的寂靜完整收束 7/8 呼吸。",
+      "evidence_tags": [
+        "bar:13-16",
+        "form:sec-d",
+        "meter:7/8(2+2+3)",
+        "pedal:s6f0",
+        "chord:Cmaj7#11/E",
+        "chord:Em9",
+        "technique:let_ring",
+        "technique:pull_off",
+        "voice:oblique"
+      ],
+      "tab_spotlights": [
+        {
+          "bar": 16,
+          "label": "Sustain Em9 Chord",
+          "boxes": [
+            {
+              "ev_start": 4,
+              "ev_end": 4,
+              "strings": [
+                1,
+                2,
+                3,
+                4,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rhythm_groove": {
+    "overview": {
+      "summary": "全部 16 Bars 位於 7/8（每 Bar 3.5 Quarter-note Beats），使用兩種對比加法分組——紮實推進的 2+2+3 與製造高潮推動力的 3+2+2。",
+      "primary_meter": "7/8",
+      "primary_subdivision": "2+2+3",
+      "groove_feel": "前置重音驅動 (front-loaded driving) 的 Eighth-note，搭配餘韻綿延 (lingering) 的 3-Pulse 尾端",
+      "bars": [
+        1,
+        16
+      ],
+      "evidence_tags": [
+        "bar:1-16",
+        "meter:7/8(2+2+3)",
+        "meter:7/8(3+2+2)"
+      ]
+    },
+    "passages": [
+      {
+        "id": "groove-223",
+        "title": "錨定型 2+2+3 Groove",
+        "bars": [
+          1,
+          8
+        ],
+        "time_signature": "7/8",
+        "subdivision_label": "2+2+3",
+        "accent_feel": "SHORT-SHORT-LONG（Accent 在 Pulses 1、3、5）",
+        "picking_or_groove_note": "以 Alternate Picking 或全 Downstroke 彈 Pulses 1、3、5 的 Mute Low-E；讓高 Open String 在 Pulses 6–7 Sustain。",
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:1-8",
+          "meter:7/8(2+2+3)",
+          "pedal:s6f0",
+          "technique:palm_mute"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 1,
+            "label": "2+2+3 Low-E Pedal",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 0,
+                "strings": [
+                  6
+                ]
+              },
+              {
+                "ev_start": 2,
+                "ev_end": 2,
+                "strings": [
+                  6
+                ]
+              },
+              {
+                "ev_start": 4,
+                "ev_end": 4,
+                "strings": [
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "groove-322",
+        "title": "Regrouped 3+2+2 Climax",
+        "bars": [
+          9,
+          12
+        ],
+        "time_signature": "7/8",
+        "subdivision_label": "3+2+2",
+        "accent_feel": "LONG-SHORT-SHORT（Accent 在 Pulses 1、4、6）",
+        "picking_or_groove_note": "將第二個 Accent 延後至 Pulse 4，製造直衝 [Bar 12] 16th-note Peak 的前傾張力 (forward lean)。",
+        "cited_frets": [
+          {
+            "string": 5,
+            "fret": 0
+          },
+          {
+            "string": 5,
+            "fret": 2
+          }
+        ],
+        "evidence_tags": [
+          "bar:9-12",
+          "meter:7/8(3+2+2)",
+          "technique:accent",
+          "technique:bend"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 9,
+            "label": "3+2+2 Open-A",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 0,
+                "strings": [
+                  5
+                ]
+              },
+              {
+                "ev_start": 3,
+                "ev_end": 3,
+                "strings": [
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "bar": 12,
+            "label": "B7#9 16th Peak",
+            "boxes": [
+              {
+                "ev_start": 5,
+                "ev_end": 12,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "groove-return",
+        "title": "2+2+3 Resolution Tail",
+        "bars": [
+          13,
+          16
+        ],
+        "time_signature": "7/8",
+        "subdivision_label": "2+2+3",
+        "accent_feel": "放鬆 (relaxed) 的 SHORT-SHORT-LONG 釋放感",
+        "picking_or_groove_note": "解開 Low-E 的 Mute，讓 2+2+3 輪廓自由呼吸融入 [Bar 16] 的 Sustain Chord。",
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:13-16",
+          "meter:7/8(2+2+3)",
+          "technique:let_ring"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 16,
+            "label": "Em9 Sustain",
+            "boxes": [
+              {
+                "ev_start": 4,
+                "ev_end": 4,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "composers_mind": {
+    "hypotheses": [
+      {
+        "id": "hyp-pedal-simplifies-odd-meter",
+        "title": "Low-E Pedal 降低 7/8 內認知負荷",
+        "epistemic_status": "compositional_hypothesis",
+        "problem": "當 Harmony 與 Bass Accent 位置同時移動時，不對稱 (asymmetric) 7/8 Riff 易顯生硬破碎 (jagged)。",
+        "solution": "在 [Bars 1–8] Pulses 1、3、5 保留 Open Low-E {{note:6:0:1}}，鎖定可預測錨點，讓上方 Chord 自由交替。",
+        "why_it_works": "聽眾立刻抓穩 Pedal Pitch，騰出注意力享受 2+2+3 搖曳感 (lilt) 與 Lydian #11 光澤 (sparkle)。",
+        "bars": [
+          1,
+          8
+        ],
+        "cited_chords": [
+          "Em9",
+          "Dadd9/E",
+          "Cmaj7#11/E"
+        ],
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:1-8",
+          "pedal:s6f0",
+          "meter:7/8(2+2+3)",
+          "hypothesis:pedal-anchors-odd-meter"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 1,
+            "label": "Low-E Pedal",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 0,
+                "strings": [
+                  6
+                ]
+              },
+              {
+                "ev_start": 2,
+                "ev_end": 2,
+                "strings": [
+                  6
+                ]
+              },
+              {
+                "ev_start": 4,
+                "ev_end": 4,
+                "strings": [
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hyp-regroup-for-drama",
+        "title": "2+2+3 翻轉 3+2+2 替代換 Tempo",
+        "epistemic_status": "compositional_hypothesis",
+        "problem": "連續 16 Bars 固定 138 BPM Odd-Meter 若缺乏橋段抬升易顯靜態單調 (static)。",
+        "solution": "在 [Bars 9–12] 重組 Accent 為 3+2+2，同時將 Bass 由 E2 抬升至 {{note:5:0:9}} 與 B2，直驅 [Bar 12] B7#9 Climax。",
+        "why_it_works": "純粹靠 Accent 位移與功能性 Dominant 拉力，耳朵即感受動能湧升。",
+        "bars": [
+          9,
+          12
+        ],
+        "cited_chords": [
+          "Am9",
+          "B7#9"
+        ],
+        "cited_scale_degrees": [
+          "7",
+          "#9"
+        ],
+        "evidence_tags": [
+          "bar:9-12",
+          "meter:7/8(3+2+2)",
+          "chord:B7#9",
+          "hypothesis:regroup-drives-climax"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 12,
+            "label": "B7#9 Climax",
+            "boxes": [
+              {
+                "ev_start": 5,
+                "ev_end": 12,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "counterfactuals": [
+      {
+        "id": "cf-straight-4-4",
+        "epistemic_status": "compositional_hypothesis",
+        "question": "如果 [Bars 1–4] 留在對稱 (symmetric) 4/4 Groove 而非 7/8 會怎樣？",
+        "actual_choice": "[Bars 1–4] 每 Bar 7 個 Eighth-note Pulses（2+2+3），演奏 Em9 <-> Dadd9/E Pedal Ostinato。",
+        "alternative_move": "多補一個 Eighth-note 湊成對稱 8-Pulse Bar，會磨平轉折並削弱期待感。",
+        "effect_comparison": "實際 7/8 稍截短尾拍，讓每個 Downbeat 比搖滾預期早抵達，維持輕柔前傾推進力 (forward lean)。",
+        "bars": [
+          1,
+          4
+        ],
+        "cited_chords": [
+          "Em9",
+          "Dadd9/E"
+        ],
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:1-4",
+          "meter:7/8(2+2+3)",
+          "chord:Em9",
+          "counterfactual:square-meter-vs-7-8"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 1,
+            "label": "7/8 (2+2+3) Bar",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 6,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cf-plain-triad-climax",
+        "epistemic_status": "compositional_hypothesis",
+        "question": "如果 [Bar 12] 落在單純 Triad 而非 Altered B7#9 上會怎樣？",
+        "actual_choice": "[Bars 9–12] Climax 攀進兼具 Leading Tone（D#）與 #9 刺激感（還原 D）的 B7#9，搭配 Bend 與 Vibrato。",
+        "alternative_move": "移除高延伸音改用單純 Dominant Triad，會軟化 Harmony 邊緣並縮小 [Bar 13] 前對比。",
+        "effect_comparison": "#9 衝突替 16th-note Peak 帶來粗獷 (gritty) Blues-Fusion 張力，讓 [Bar 13] 寬闊 (spacious) 的 Cmaj7#11/E 更顯遼闊。",
+        "bars": [
+          9,
+          12
+        ],
+        "cited_chords": [
+          "Am9",
+          "B7#9"
+        ],
+        "cited_scale_degrees": [
+          "7",
+          "#9"
+        ],
+        "evidence_tags": [
+          "bar:9-12",
+          "chord:B7#9",
+          "degree:7",
+          "technique:bend",
+          "counterfactual:plain-triad-vs-b7sharp9"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 12,
+            "label": "B7#9 Bend + Stab",
+            "boxes": [
+              {
+                "ev_start": 9,
+                "ev_end": 9,
+                "strings": [
+                  2
+                ]
+              },
+              {
+                "ev_start": 10,
+                "ev_end": 11,
+                "strings": [
+                  1
+                ]
+              },
+              {
+                "ev_start": 12,
+                "ev_end": 12,
+                "strings": [
+                  2,
+                  4,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "idiom_vs_subversion": [
+      {
+        "id": "idiom-deceptive-return",
+        "epistemic_status": "compositional_hypothesis",
+        "genre_expectation": "小調前衛結他音樂中，緊繃的 V7#9 Climax 通常直接砸向厚重 (crunchy) Root Power Chord。",
+        "actual_move": "[Bar 13] 不直接彈回 Em9，先落在共鳴 (ringing) Cmaj7#11/E，至 [Bar 14]、[Bar 16] 才沉澱回 Em9。",
+        "subversion_effect": "延遲 Resolution 將 Climax 餘波轉為寬敞閃耀 (spacious, shimmering) 的吐氣感，而非生硬衝擊。",
+        "bars": [
+          13,
+          16
+        ],
+        "cited_chords": [
+          "Cmaj7#11/E",
+          "Em9"
+        ],
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:13-16",
+          "chord:Cmaj7#11/E",
+          "chord:Em9",
+          "hypothesis:delayed-resolution-exhale"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 16,
+            "label": "Delayed Em9",
+            "boxes": [
+              {
+                "ev_start": 4,
+                "ev_end": 4,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "idiom-open-string-odd-meter",
+        "epistemic_status": "compositional_hypothesis",
+        "genre_expectation": "Odd-Meter 前衛／金屬 Riff 通常仰賴緊實 (tight)、重度 Mute 的 Chromatic Chugging 勾勒不規則分組。",
+        "actual_move": "[Bars 1–8] 僅 Bass Pedal 用 Palm Mute，Open Strings 6、3、2、1 在 Em9、Dadd9/E、Cmaj7#11/E 間自由共鳴。",
+        "subversion_effect": "乾脆 (dry) 敲擊感 Bass Accent 配寬廣 Modal Overtone，賦予 7/8 Groove 輕盈共鳴 (airy, resonant) 的光澤。",
+        "bars": [
+          1,
+          8
+        ],
+        "cited_chords": [
+          "Em9",
+          "Dadd9/E",
+          "Cmaj7#11/E"
+        ],
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          },
+          {
+            "string": 3,
+            "fret": 0
+          },
+          {
+            "string": 2,
+            "fret": 0
+          },
+          {
+            "string": 1,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:1-8",
+          "meter:7/8(2+2+3)",
+          "pedal:s6f0",
+          "chord:Em9",
+          "chord:Cmaj7#11/E",
+          "technique:palm_mute",
+          "technique:let_ring",
+          "hypothesis:open-string-odd-meter-shimmer"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 5,
+            "label": "Open Strings Ring",
+            "boxes": [
+              {
+                "ev_start": 3,
+                "ev_end": 3,
+                "strings": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "ev_start": 4,
+                "ev_end": 4,
+                "strings": [
+                  6
+                ]
+              },
+              {
+                "ev_start": 5,
+                "ev_end": 5,
+                "strings": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "guitar_mechanics": {
+    "tuning_and_architecture": {
+      "summary": "Standard E 調弦（String 1 = E4 至 String 6 = E2）免改調弦或 Capo 即可提供 2-Octave E 錨點，讓 Open Bass Drone 與中 Neck 延伸音共存。",
+      "tuning_name": "Standard E",
+      "open_string_affordances": "Strings 6（E2）、5（A2）、3（G3）、2（B3）、1（E4）全屬 E minor，讓 Open Ring 化為免費 Voice Leading 橋樑。",
+      "bars": [
+        1,
+        16
+      ],
+      "cited_frets": [
+        {
+          "string": 6,
+          "fret": 0
+        },
+        {
+          "string": 5,
+          "fret": 0
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "evidence_tags": [
+        "bar:1-16",
+        "pedal:s6f0",
+        "pedal:s5f0",
+        "fret:s1f0"
+      ]
+    },
+    "open_string_pedals": [
+      {
+        "string": 6,
+        "pitch": "E2",
+        "bars": [
+          1,
+          8
+        ],
+        "harmonic_role": "Tonic Drone，將 Em9、Dadd9/E、Cmaj7#11/E 定錨為 Slash-pedal Harmony 音響。",
+        "execution_tip": "Pulses 1、3、5 Picking 時手掌邊緣輕靠 Saddle，維持 Pedal 顆粒清晰 (articulate) 不糊掉高音延伸音。",
+        "cited_frets": [
+          {
+            "string": 6,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:1-8",
+          "pedal:s6f0",
+          "technique:palm_mute"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 1,
+            "label": "Low-E Pedal",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 0,
+                "strings": [
+                  6
+                ]
+              },
+              {
+                "ev_start": 2,
+                "ev_end": 2,
+                "strings": [
+                  6
+                ]
+              },
+              {
+                "ev_start": 4,
+                "ev_end": 4,
+                "strings": [
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "string": 5,
+        "pitch": "A2",
+        "bars": [
+          9,
+          11
+        ],
+        "harmonic_role": "Subdominant Pedal，將 Bass 抬升 4th 襯托 3+2+2 橋段中的 Am9。",
+        "execution_tip": "以拇指或左食指尖俐落 Mute String 6，確保 A2 下方不殘留 E2 Overtone。",
+        "cited_frets": [
+          {
+            "string": 5,
+            "fret": 0
+          }
+        ],
+        "evidence_tags": [
+          "bar:9-11",
+          "pedal:s5f0",
+          "chord:Am9"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 9,
+            "label": "Open-A2 Pedal",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 0,
+                "strings": [
+                  5
+                ]
+              },
+              {
+                "ev_start": 3,
+                "ev_end": 3,
+                "strings": [
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "shape_families": [
+      {
+        "id": "shape-em9-cluster",
+        "name": "Em9 Diagonal Open-Bass Cluster",
+        "description": "[Bars 1–4] 橫跨 Strings 4–1 的緊湊 (compact) 3-Fret 斜向按法，配 Open String 6。",
+        "bars": [
+          1,
+          4
+        ],
+        "fret_window": [
+          2,
+          5
+        ],
+        "positions": [
+          {
+            "string": 6,
+            "fret": 0,
+            "interval": "R"
+          },
+          {
+            "string": 4,
+            "fret": 5,
+            "interval": "b3"
+          },
+          {
+            "string": 3,
+            "fret": 4,
+            "interval": "5"
+          },
+          {
+            "string": 2,
+            "fret": 3,
+            "interval": "b7"
+          },
+          {
+            "string": 1,
+            "fret": 2,
+            "interval": "9"
+          }
+        ],
+        "cited_chords": [
+          "Em9"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "b3",
+          "5",
+          "b7",
+          "9"
+        ],
+        "evidence_tags": [
+          "bar:1-4",
+          "chord:Em9",
+          "fret:s4f5",
+          "fret:s1f2",
+          "stretch:3"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 1,
+            "label": "Em9 Cluster",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 6,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shape-dadd9-open",
+        "name": "Dadd9/E Open-String Slash Shape",
+        "description": "[Bars 1–4] 飄浮於 Open {{note:6:0:2}} 與 Open {{note:1:0:2}} 上的緊湊 (compact) Fret 2–4 Voicing。",
+        "bars": [
+          1,
+          4
+        ],
+        "fret_window": [
+          2,
+          4
+        ],
+        "positions": [
+          {
+            "string": 6,
+            "fret": 0,
+            "interval": "9"
+          },
+          {
+            "string": 4,
+            "fret": 4,
+            "interval": "3"
+          },
+          {
+            "string": 3,
+            "fret": 2,
+            "interval": "5"
+          },
+          {
+            "string": 2,
+            "fret": 3,
+            "interval": "R"
+          },
+          {
+            "string": 1,
+            "fret": 0,
+            "interval": "9"
+          }
+        ],
+        "cited_chords": [
+          "Dadd9/E"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "3",
+          "5",
+          "9"
+        ],
+        "evidence_tags": [
+          "bar:1-4",
+          "chord:Dadd9/E",
+          "pedal:s6f0",
+          "fret:s4f4",
+          "fret:s3f2",
+          "fret:s2f3",
+          "stretch:2"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 2,
+            "label": "Dadd9/E Shape",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 6,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shape-cmaj7s11-bloom",
+        "name": "Cmaj7#11/E Open-Middle Lydian Bloom",
+        "description": "[Bars 5–8] 以 Fret 3–4 Bass 轉軸經 Open Strings 3–2 串連 Fret 7 高音 B4 鐘聲 (bell tone)。",
+        "bars": [
+          5,
+          8
+        ],
+        "fret_window": [
+          3,
+          7
+        ],
+        "positions": [
+          {
+            "string": 6,
+            "fret": 0,
+            "interval": "3"
+          },
+          {
+            "string": 5,
+            "fret": 3,
+            "interval": "R"
+          },
+          {
+            "string": 4,
+            "fret": 4,
+            "interval": "#11"
+          },
+          {
+            "string": 3,
+            "fret": 0,
+            "interval": "5"
+          },
+          {
+            "string": 2,
+            "fret": 0,
+            "interval": "7"
+          },
+          {
+            "string": 1,
+            "fret": 7,
+            "interval": "7"
+          }
+        ],
+        "cited_chords": [
+          "Cmaj7#11/E"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "3",
+          "#11",
+          "5",
+          "7"
+        ],
+        "evidence_tags": [
+          "bar:5-8",
+          "chord:Cmaj7#11/E",
+          "interval:#11",
+          "fret:s5f3",
+          "fret:s4f4",
+          "fret:s1f7",
+          "stretch:4"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 5,
+            "label": "Cmaj7#11/E Bloom",
+            "boxes": [
+              {
+                "ev_start": 1,
+                "ev_end": 6,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shape-am9-barre",
+        "name": "Am9 Fifth-Position Partial Barre",
+        "description": "[Bars 9–11] 位於 Open {{note:5:0:9}} Pedal 上的緊湊 (tight) Fret 4–5 按法，驅動 3+2+2 橋段。",
+        "bars": [
+          9,
+          11
+        ],
+        "fret_window": [
+          4,
+          5
+        ],
+        "positions": [
+          {
+            "string": 5,
+            "fret": 0,
+            "interval": "R"
+          },
+          {
+            "string": 4,
+            "fret": 5,
+            "interval": "b7"
+          },
+          {
+            "string": 3,
+            "fret": 4,
+            "interval": "9"
+          },
+          {
+            "string": 3,
+            "fret": 5,
+            "interval": "b3"
+          },
+          {
+            "string": 2,
+            "fret": 5,
+            "interval": "5"
+          },
+          {
+            "string": 1,
+            "fret": 5,
+            "interval": "R"
+          }
+        ],
+        "cited_chords": [
+          "Am9"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "b3",
+          "5",
+          "b7",
+          "9"
+        ],
+        "evidence_tags": [
+          "bar:9-11",
+          "chord:Am9",
+          "pedal:s5f0",
+          "fret:s4f5",
+          "fret:s3f4",
+          "fret:s1f5",
+          "stretch:1"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 9,
+            "label": "Am9 Barre",
+            "boxes": [
+              {
+                "ev_start": 1,
+                "ev_end": 2,
+                "strings": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "ev_start": 3,
+                "ev_end": 3,
+                "strings": [
+                  3
+                ]
+              },
+              {
+                "ev_start": 4,
+                "ev_end": 5,
+                "strings": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shape-b7s9-box",
+        "name": "B7#9 Compact Dominant Box",
+        "description": "[Bar 12] Climax 位於 Strings 5–2 的緊湊 (tight) Fret 1–3 按法並延伸至 Fret 7（相對於 B Root）。",
+        "bars": [
+          9,
+          12
+        ],
+        "fret_window": [
+          1,
+          7
+        ],
+        "positions": [
+          {
+            "string": 5,
+            "fret": 2,
+            "interval": "R"
+          },
+          {
+            "string": 4,
+            "fret": 1,
+            "interval": "3"
+          },
+          {
+            "string": 3,
+            "fret": 2,
+            "interval": "b7"
+          },
+          {
+            "string": 2,
+            "fret": 3,
+            "interval": "#9"
+          },
+          {
+            "string": 1,
+            "fret": 7,
+            "interval": "R"
+          }
+        ],
+        "cited_chords": [
+          "B7#9"
+        ],
+        "cited_scale_degrees": [
+          "R",
+          "3",
+          "b7",
+          "#9"
+        ],
+        "evidence_tags": [
+          "bar:9-12",
+          "chord:B7#9",
+          "fret:s5f2",
+          "fret:s4f1",
+          "fret:s1f7"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 12,
+            "label": "B7#9 Box",
+            "boxes": [
+              {
+                "ev_start": 0,
+                "ev_end": 6,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ergonomic_notes": [
+      {
+        "id": "ergo-lydian-stretch",
+        "topic": "B 段 4-Fret Reach",
+        "detail": "[Bars 5–8] 由 String 5 Fret 3 跨越 Open 內聲部至 String 1 Fret 7，共跨 4 Fret。",
+        "fingering_solution": "藉 Beats 3–5 的 Open Strings（3、2、1）作支點，無名指或小指平順滑上 Fret 7。",
+        "max_stretch_frets": 4,
+        "techniques": [
+          "slide",
+          "hammer_on",
+          "let_ring"
+        ],
+        "bars": [
+          5,
+          8
+        ],
+        "cited_frets": [
+          {
+            "string": 5,
+            "fret": 3
+          },
+          {
+            "string": 4,
+            "fret": 4
+          },
+          {
+            "string": 1,
+            "fret": 7
+          }
+        ],
+        "evidence_tags": [
+          "bar:5-8",
+          "stretch:4",
+          "technique:slide",
+          "technique:hammer_on"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 5,
+            "label": "4-Fret Reach",
+            "boxes": [
+              {
+                "ev_start": 1,
+                "ev_end": 6,
+                "strings": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ergo-climax-shift",
+        "topic": "同步 5-Fret Octave Dyad & 6-Fret Climax Leap",
+        "detail": "[Bar 12] 在密集 16th-note 內結合同步 5-Fret Octave Dyad（Pulse 4 {{note:5:2:12}}+{{note:1:7:12}}，max_simultaneous_stretch=5）與 Fret 1→7 連續跳躍（跨度 6）。",
+        "fingering_solution": "拇指沉至 Fret 4 後方，用食指與小指乾淨按住 {{note:5:2:12}}+{{note:1:7:12}}（或用 Hybrid Picking）；躍至 Fret 7 前先釋放 Fret 1 手型，並用食中指支撐 {{note:2:3:12}} Bend/Vibrato。",
+        "max_stretch_frets": 6,
+        "techniques": [
+          "bend",
+          "vibrato",
+          "pull_off",
+          "accent"
+        ],
+        "bars": [
+          9,
+          12
+        ],
+        "cited_frets": [
+          {
+            "string": 5,
+            "fret": 2
+          },
+          {
+            "string": 4,
+            "fret": 1
+          },
+          {
+            "string": 2,
+            "fret": 3
+          },
+          {
+            "string": 1,
+            "fret": 7
+          }
+        ],
+        "evidence_tags": [
+          "bar:9-12",
+          "fret:s5f2",
+          "stretch:6",
+          "technique:bend",
+          "technique:vibrato",
+          "technique:pull_off"
+        ],
+        "tab_spotlights": [
+          {
+            "bar": 12,
+            "label": "5-Fret Octave Dyad",
+            "boxes": [
+              {
+                "ev_start": 6,
+                "ev_end": 6,
+                "strings": [
+                  5
+                ]
+              },
+              {
+                "ev_start": 6,
+                "ev_end": 6,
+                "strings": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "practice_drills": [
+    {
+      "id": "drill-7-8-pivot",
+      "title": "在 Open Drone 上內化 2+2+3 vs 3+2+2",
+      "move_stolen": "在恆定 7/8 Pulse 內無縫進行 Additive Regrouping",
+      "difficulty": "foundation",
+      "goal": "在 2+2+3（[Bars 1–4]）與 3+2+2（[Bars 9–12]）Accent 間俐落切換，Pulse 4 不搶拍、Tempo 不漂移。",
+      "bars": [
+        1,
+        12
+      ],
+      "tempo_ladder": {
+        "start_bpm": 82,
+        "mid_bpm": 110,
+        "target_bpm": 138
+      },
+      "steps": [
+        "Palm Mute Open String 6 {{note:6:0:1}} 練 4 Bars 2+2+3 Accent（Pulses 1、3、5）並數拍。",
+        "立刻切至 Open String 5 {{note:5:0:9}} 練 4 Bars 3+2+2 Accent（Pulses 1、4、6）。",
+        "右手 Accent 自動化後疊加 [Bars 1–4] 與 [Bars 9–11] 的高 Chord Dyad。"
+      ],
+      "transfer_prompt": "用 Drop D 或 Standard E 在 A minor 或 D minor 寫 4-Bar Riff，Bar 3 不改 BPM 翻轉 2+2+3 → 3+2+2。",
+      "success_criteria": [
+        "110 BPM 連續 3 次乾淨循環，Accent 毫無偏移。",
+        "138 BPM 下 Low E2 → A2 的 Mute 過渡乾淨俐落 (clean)。"
+      ],
+      "cited_frets": [
+        {
+          "string": 6,
+          "fret": 0
+        },
+        {
+          "string": 5,
+          "fret": 0
+        }
+      ],
+      "evidence_tags": [
+        "bar:1-12",
+        "meter:7/8(2+2+3)",
+        "meter:7/8(3+2+2)",
+        "pedal:s6f0",
+        "pedal:s5f0"
+      ],
+      "tab_spotlights": [
+        {
+          "bar": 1,
+          "label": "2+2+3 Low-E",
+          "boxes": [
+            {
+              "ev_start": 0,
+              "ev_end": 0,
+              "strings": [
+                6
+              ]
+            },
+            {
+              "ev_start": 2,
+              "ev_end": 2,
+              "strings": [
+                6
+              ]
+            },
+            {
+              "ev_start": 4,
+              "ev_end": 4,
+              "strings": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "bar": 9,
+          "label": "3+2+2 Open-A",
+          "boxes": [
+            {
+              "ev_start": 0,
+              "ev_end": 0,
+              "strings": [
+                5
+              ]
+            },
+            {
+              "ev_start": 3,
+              "ev_end": 3,
+              "strings": [
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-lydian-open-stretch",
+      "title": "Lydian #11 Open-String Shift Drill",
+      "move_stolen": "在延伸 Voicing 中運用共鳴 Open String 爭取換 Position 時間",
+      "difficulty": "intermediate",
+      "goal": "在 [Bars 5–8] 零雜音完成 Cmaj7#11/E Arpeggio，輕鬆觸及 Fret 7。",
+      "bars": [
+        5,
+        8
+      ],
+      "tempo_ladder": {
+        "start_bpm": 88,
+        "mid_bpm": 114,
+        "target_bpm": 138
+      },
+      "steps": [
+        "慢速循環 [Bar 5]，Fret 3→4 時保持 Open Strings 3、2、1 乾淨共鳴。",
+        "善用 Pulse 6 共鳴的 Open E4，輕鬆滑上 Pulse 7 的 B4（Fret 7）。",
+        "手腕放鬆，在 Cmaj7#11/E 與 Dadd9/E 間交替練習。"
+      ],
+      "transfer_prompt": "把同樣的 Open-String Shift 技巧套用到 5/8 或 7/8 Arpeggio 中的 Gmaj7#11/B 或 Fmaj7#11。",
+      "success_criteria": [
+        "Open Strings 3、2、1 零誤觸 Dead Note。",
+        "連續 8 次流暢 (smooth) Legato 進入 Fret 7。"
+      ],
+      "cited_chords": [
+        "Cmaj7#11/E",
+        "Dadd9/E"
+      ],
+      "cited_scale_degrees": [
+        "#11"
+      ],
+      "cited_frets": [
+        {
+          "string": 5,
+          "fret": 3
+        },
+        {
+          "string": 4,
+          "fret": 4
+        },
+        {
+          "string": 1,
+          "fret": 7
+        }
+      ],
+      "evidence_tags": [
+        "bar:5-8",
+        "chord:Cmaj7#11/E",
+        "interval:#11",
+        "stretch:4",
+        "technique:slide"
+      ],
+      "tab_spotlights": [
+        {
+          "bar": 5,
+          "label": "Open-String Shift",
+          "boxes": [
+            {
+              "ev_start": 1,
+              "ev_end": 6,
+              "strings": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-bar12-climax",
+      "title": "Bar 12 B7#9 Climax & 5-Fret Octave Stretch",
+      "move_stolen": "以 16th-note 3+2+2 Dominant 張力跑句直衝寬闊同步 Octave Dyad",
+      "difficulty": "advanced",
+      "goal": "138 BPM 下精準駕馭 [Bar 12] 16th-note B7#9 急流、同步 {{note:5:2:12}}+{{note:1:7:12}} Octave Dyad、{{note:2:3:12}} Bend/Vibrato 與 Pulse 7 Stab。",
+      "bars": [
+        12,
+        12
+      ],
+      "tempo_ladder": {
+        "start_bpm": 92,
+        "mid_bpm": 116,
+        "target_bpm": 138
+      },
+      "steps": [
+        "單練 [Bar 12] Pulse 4 同步 Octave Dyad（{{note:5:2:12}}+{{note:1:7:12}}），調整拇指直到無打品雜音。",
+        "92 BPM 練 3+2+2 16th-note，強調 {{note:5:2:12}}（Pulse 1）、Dyad（Pulse 4）及 {{note:1:7:12}} Vibrato（Pulse 6）接 Pull-off 至 {{note:1:2:12}}。",
+        "加上 {{note:2:3:12}} Bend 與 Vibrato 釋放，直接銜接 Pulse 7 Eighth-note B7#9 Stab（{{note:5:2:12}}、{{note:4:1:12}}、{{note:2:3:12}}）。"
+      ],
+      "transfer_prompt": "在其他 Key 的小調曲目寫 7/8（3+2+2）的 1-Bar V7#9 Climax，結合 Ascending Altered Arpeggio 與 Pulse 4 寬 Octave Accent。",
+      "success_criteria": [
+        "116 BPM 下 {{note:5:2:12}}+{{note:1:7:12}} 同步起音乾淨，無悶到 High E 或 Low B。",
+        "138 BPM 下連續 5 次，{{note:2:3:12}} Bend Intonation 準確且 Vibrato 穩落 Pulse 7。"
+      ],
+      "cited_chords": [
+        "B7#9"
+      ],
+      "cited_scale_degrees": [
+        "R",
+        "3",
+        "5",
+        "b7",
+        "#9"
+      ],
+      "cited_frets": [
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 1
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 7
+        }
+      ],
+      "evidence_tags": [
+        "bar:12",
+        "meter:7/8(3+2+2)",
+        "chord:B7#9",
+        "interval:#9",
+        "fret:s5f2",
+        "fret:s1f7",
+        "stretch:6",
+        "technique:bend",
+        "technique:pull_off",
+        "technique:vibrato"
+      ],
+      "tab_spotlights": [
+        {
+          "bar": 12,
+          "label": "Bend + Octave Dyad",
+          "boxes": [
+            {
+              "ev_start": 5,
+              "ev_end": 5,
+              "strings": [
+                2
+              ]
+            },
+            {
+              "ev_start": 6,
+              "ev_end": 6,
+              "strings": [
+                5
+              ]
+            },
+            {
+              "ev_start": 6,
+              "ev_end": 6,
+              "strings": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bar": 12,
+          "label": "Bend → B7#9 Stab",
+          "boxes": [
+            {
+              "ev_start": 9,
+              "ev_end": 9,
+              "strings": [
+                2
+              ]
+            },
+            {
+              "ev_start": 10,
+              "ev_end": 11,
+              "strings": [
+                1
+              ]
+            },
+            {
+              "ev_start": 12,
+              "ev_end": 12,
+              "strings": [
+                2,
+                4,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

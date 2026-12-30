@@ -1,0 +1,22 @@
+{
+  "site_title": "結他歌曲分析報告",
+  "site_subtitle": "專為 iPhone Safari 與桌面版設計的離線互動結他分析工作台：上方固定緊湊版 Fretboard 與 Mini-TAB（顯示 Bend 推弦、Tie Sustain 與精準 TAB 指引方框），下方支援左右滑動卡片閱讀與目前 Bar 對齊的樂理／指法分析，並可點擊內文音符與試聽整段 Phrase 或單一 Bar。",
+  "reports": [
+    {
+      "slug": "under-a-glass-moon-solo",
+      "category": "song",
+      "page_title": "Under A Glass Moon (mm. 161–192) — Dream Theater | Guitar Analyst",
+      "card_title": "Dream Theater — Under A Glass Moon (Lead Guitar Solo)",
+      "section_label": "John Petrucci • Score mm. 161–192",
+      "key_display": "B major / E Lydian"
+    },
+    {
+      "slug": "mock-report",
+      "category": "fixture",
+      "page_title": "Obsidian Pulse (7/8 Study) — Synthetic Fixture | Guitar Analyst",
+      "card_title": "Obsidian Pulse 7/8 (Synthetic 7/8 Fixture)",
+      "section_label": "7/8 (2+2+3 / 3+2+2) Odd-Meter Study",
+      "key_display": "E minor"
+    }
+  ]
+}
